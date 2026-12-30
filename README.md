@@ -1,4 +1,6 @@
-# Quantitative Reconstruction of Formal Theories
+# Distinction Geometry
+
+*Quantitative Reconstruction of Formal Theories (QRFT)*
 
 **Revised edition · December 2026** &nbsp; / &nbsp; 13 preprints &nbsp; / &nbsp; 171 pages
 
