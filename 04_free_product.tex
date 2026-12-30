@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[a4paper,hmargin=0.95in,vmargin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\Ga}{\Gamma}
+\newcommand{\id}{1}
+\newcommand{\Hs}{H^\times}
+\newcommand{\Prob}{\mathcal P}
+\title{Sharp total variation bounds for\\almost invariant probabilities on $C_2*H$}
+\author{\small Research initiated by RAY\\[2pt]
+\small Mathematical development and manuscript preparation by OpenAI's ChatGPT}
+\date{\small December 2026}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Sharp total variation bounds for almost invariant probabilities on C2 * H},pdfauthor={},pdfcreator={}}
+\begin{document}
+\righthyphenmin=3
+\lefthyphenmin=3
+\maketitle
+\begin{abstract}
+Let $H$ be a finite group of order $m\ge3$. On $C_2*H$ we minimize the
+largest total variation distance between a probability measure and its
+translates by a finite set of words. When all nonidentity elements of
+both factors have length one, we compute this minimum in the sense
+of an infimum for every word ball. The optimal overlap is multiplied by
+$1/(m-1)$ each time the radius increases by four. The infimum is never
+attained by a probability on the group at a positive radius. For
+one-step translations and a prescribed support budget $N\ge\lceil
+3m/2\rceil$, we give an exact formula including integer effects. This
+formula holds for every symmetric generating set of the finite factor.
+For the modular group the unrestricted one-step value is $1/7$.
+\end{abstract}
+
+\section{Two quantitative questions}
+Let $\Ga=\langle g\mid g^2=1\rangle*H$, $\Hs=H\setminus\{1\}$,
+$K=m-1=|\Hs|$ and $m\ge3$. Probabilities on discrete sets are
+countably additive. Write $w\nu(A)=\nu(w^{-1}A)$ and
+\[
+ \TV(\mu,\nu)=\sup_A|\mu(A)-\nu(A)|=\tfrac12\|\mu-\nu\|_1,
+ \qquad \ov(\mu,\nu)=1-\TV(\mu,\nu).
+\]
+First give $\Ga$ the word length associated to $\{g\}\cup\Hs$.
+How much overlap can a probability retain with \emph{all} its
+translates by words of length at most $t$? Define
+\[
+ R_t=\sup_{\nu\in\Prob(\Ga)}\ \min_{|w|\le t}\ov(\nu,w\nu).
+\]
+
+\begin{thm}\label{rad}For every integer $n\ge0$,
+\[
+\begin{array}{c|cccc}
+ t&4n&4n+1&4n+2&4n+3\\
+ \midrule
+ K^nR_t&1&\dfrac{2(K+1)}{3K+1}&\dfrac{K+1}{2K}&
+ \dfrac{2(K+1)}{K(K+3)} .
+\end{array}
+\]
+The same suprema hold for probabilities of finite support and for
+probabilities positive at every element. For $t>0$ no probability
+on $\Ga$ attains $R_t$.
+\end{thm}
+
+The second question is how many group elements one needs in the support.
+Now $S$ is any symmetric generating subset of $\Hs$. Set
+\[
+ e_N(S)=\inf_{\substack{\nu\in\Prob(\Ga)\\|\supp\nu|\le N}}
+          \max_{s\in\{g\}\cup S}\TV(\nu,s\nu).
+\]
+\begin{thm}\label{cap}For integers $N\ge\lceil3m/2\rceil$ put
+\[
+ x_N=\max_{\substack{f\in\mathbb Z_{\ge0}\\1+(m-1)f\le N}}
+       \min\left\{ f,\ \frac{2(N-(m-1)f)-2}{m}\right\}.
+\]
+Then
+\[
+ e_N(S)=F_m(x_N),\qquad
+ F_m(x)=\frac{(m-2)x+2}{(3m-2)x+2}.
+\]
+The infimum is attained. In particular, the unrestricted one-step
+infimum is $(m-2)/(3m-2)$ for every such $S$.
+\end{thm}
+
+The only candidate integers needed for the maximum are the feasible
+neighbours of $2(N-1)/(3m-2)$. This follows from the opposite slopes of
+the two functions in the minimum. The unrestricted statement follows by
+letting $N$ tend to infinity and using density of finitely supported
+probabilities in total variation.
+
+\paragraph{Relation to the literature.}
+The qualitative question of almost invariance is part of the
+theory of amenability. Arzhantseva et al.~\cite{arzh} compare
+F{\o}lner and Kazhdan constants. Here the generating set is fixed,
+weights on the support are arbitrary, and the loss is a maximum of
+half-$\ell^1$ distances taken separately for each translation.
+Sayag and Shalom~\cite{ss} treat minimal weighted divergences, with
+explicit entropy calculations for free groups. Sayag~\cite[Theorems
+4.3.1--4.3.2]{sayag} compares minimal weighted $f$-divergences for the
+regular action and amenable compact actions, in particular hyperbolic
+groups acting on their boundaries. The choice $f(u)=|u-1|/2$ gives
+total variation. A maximum over finitely many translations can also be
+written as a supremum over weights. Our focus is the explicit optimum
+at every radius for the stated free product, and the separate effect
+of support size. The proofs use only normal forms, a finite graph cut
+bound, and elementary comparisons of measures.
+
+\section{An obstruction from two small sets}
+We work first with an action of $\Ga$ by automorphisms of a nontrivial
+Boolean algebra. Suppose it has an element $C$ with
+\begin{equation}\label{split}
+ gC=C^c,\qquad hC\quad(h\in H)\quad\text{pairwise disjoint}.
+\end{equation}
+Such a $C$ exists in the power set of $\Ga$ under left translation.
+Take all reduced words beginning with $g$. The complement of the
+union of the $hC$ is then $H$. For a finitely additive probability
+$\mu$ on the algebra put
+\[
+ E_t(\mu)=\max_{|w|\le t}\sup_A|\mu(wA)-\mu(A)|,\quad
+ p=\mu(C),\quad q=(1-p)/K,\quad
+ \epsilon=1-\sum_{h\in H}\mu(hC).
+\]
+
+\begin{lem}\label{bounds}
+For $t=4n+j>0$ the following are upper bounds on
+$K^n(1-E_t(\mu))$:
+\[
+ \begin{array}{c|c|c}
+ j&\text{pairs used}&\text{bound}\\
+ \midrule
+ 0&A_n,B_{n-1}&1\\
+ 1&A_n,A_n\quad B_n,B_{n-1}&\min\{2p,(K+1)q\}\\
+ 2&A_n,B_n\quad B_n,B_{n-1}&\min\{p+q,(K+1)q\}\\
+ 3&A_n,A_{n+1}\quad B_n,B_n&\min\{(K+1)p/K,2q\}.
+ \end{array}
+\]
+If $\epsilon>0$, each bound can be made strictly smaller than its
+maximum over $p\in[0,1]$.
+\end{lem}
+\begin{proof}
+The $K$ maps $gh$, $h\in\Hs$, send $C$ to disjoint parts of $C$.
+Thus at depth $b\ge0$ some image $A_b=uC$ has measure at most
+$p/K^b$ and $|u|\le2b$. Similarly, prefixing the depth-$b$ words by
+elements of $\Hs$ gives an image $B_b=uC$ of measure at most
+$(q-\epsilon/K)/K^b$ with $|u|\le 2b+1$. Put $B_{-1}=gC$, of
+measure $Kq$.
+If $uC,vC$ are two selected images, $ugv^{-1}$ maps $(vC)^c$
+to $uC$. Hence
+\[
+ 1-E_t(\mu)\le\mu(uC)+\mu(vC)
+ \qquad\text{if } |ugv^{-1}|\le t.
+\]
+The listed pairs give the table, dropping $\epsilon$ for the moment.
+For $B_0,B_{-1}$ the two $g$'s cancel. In all other cases the length
+bound follows by adding the lengths.
+
+In row zero a positive $\epsilon$ decreases the bound by
+$\epsilon$. In rows one through three the two affine functions
+have opposite nonzero slopes and intersect in $(0,1)$. At that
+intersection the decreasing function strictly decreases upon
+retaining $\epsilon$, since it uses $B_n$. Elsewhere the old minimum
+was already strictly below its maximum. This proves the strict claim.
+\end{proof}
+
+The maxima in Lemma~\ref{bounds} give exactly the four entries of
+Theorem~\ref{rad}. In the order of the rows choose
+\begin{equation}\label{pchoice}
+ p=\frac{1}{K+1},\quad \frac{K+1}{3K+1},\quad
+ \frac12,\quad \frac{2}{K+3},
+\end{equation}
+respectively. In particular $q\le p\le Kq$.
+For the regular action a probability $\nu$ has some atom $v$.
+Use $Cv$ in place of $C$, which still satisfies \eqref{split}.
+The unused set $Hv$ then has positive measure. The strict part proves
+nonattainment, including for probabilities of infinite support.
+
+\section{Constructing matching probabilities}
+For $h\in H$ put $\lambda_h=h\lambda$, where $\lambda$ is a
+finitely additive probability supported on $C$ satisfying
+\begin{equation}\label{station}
+ \lambda=T\lambda,\qquad
+ T\lambda=K^{-1}\sum_{h\in\Hs}gh\lambda .
+\end{equation}
+Such a probability exists under \eqref{split}. Indeed $T$ preserves
+the compact space of finitely additive probabilities giving $C$
+measure one, in the topology of pointwise convergence on the algebra.
+It is nonempty by an ultrafilter containing $C$.
+A cluster point of Ces\`aro averages of an orbit is fixed, as is seen
+by telescoping. Set
+\[
+ \mu=p\lambda_1+q\sum_{h\in\Hs}\lambda_h.
+\]
+Here $\mu(C)=p$. We prove matching bounds for every
+$1/(K+1)\le p\le1/2$, and then pass to genuine point probabilities.
+
+A nonidentity word in $H$ permutes these weights and retains overlap
+$1-p+q=(K+1)q$. If $w$ contains $\ell\ge1$ copies of $g$, write
+\[
+ w=h_0gh_1g\cdots gh_\ell,\qquad
+ h_i\in H,\quad h_i\ne1\ (0<i<\ell).
+\]
+Then $|w|=2\ell-1+\mathbf1_{h_0\ne1}+\mathbf1_{h_\ell\ne1}$.
+Let $\alpha=p$ for $h_0=1$ and $q$ otherwise, and define $\beta$
+similarly using $h_\ell$. Put $v_0=1$, $v_{j+1}=v_j h_jg$ and
+$\lambda_{j,h}=v_j\lambda_h$. Equation~\eqref{station} and
+$g^2=1$ give
+\[
+ \lambda_{j,h_j}=K^{-1}\sum_{h\ne1}\lambda_{j+1,h},\qquad
+ \lambda_{j+1,1}=K^{-1}\sum_{h\ne h_j}\lambda_{j,h}.
+\]
+At the left end expand the first identity forwards, starting with
+the coefficient $\alpha$. At the right end expand the second
+identity backwards, starting with the coefficient $\beta$ at
+$\lambda_{\ell,1}$ in $w\mu$. The remaining components have the
+following coefficients \emph{per index}:
+\[
+\begin{array}{c|c|c|c}
+ j&\text{indices kept}&\mu&w\mu\\
+ \midrule
+ 0&h\ne h_0&p\text{ or }q&\beta/K^\ell\\
+ 0<j<\ell&h\notin\{1,h_j\}&\alpha/K^j&\beta/K^{\ell-j}\\
+ \ell&h\ne1&\alpha/K^\ell&p\text{ or }q .
+\end{array}
+\]
+Taking the smaller coefficient at each index yields a measure
+dominated by both probabilities. Its mass is a lower bound on their
+overlap, even without disjointness. At either end the coefficient
+sent from the opposite end is smaller or equal since $p\le Kq$.
+In the interior $\alpha/\beta\in[1/K,K]$ places the change of order
+at the middle. Summing the geometric series yields
+\begin{equation}\label{series}
+ 1-\TV(\mu,w\mu)\ge
+ \begin{cases}
+ (\alpha+\beta)/K^z&\ell=2z+1,\\
+ (\max\{\alpha,\beta\}+K\min\{\alpha,\beta\})/K^z&\ell=2z.
+ \end{cases}
+\end{equation}
+Here $\TV$ for Boolean probabilities means the supremum over events.
+For example, in the even case the two sides of the middle contribute
+$\alpha/K^z$ and $\beta/K^z$, and the middle contributes
+$(K-1)\min\{\alpha,\beta\}/K^z$.
+
+For fixed $\ell$ the bound is increasing in both arguments.
+Below the maximal feasible $\ell$, both end factors may be nonidentity. When $2\ell+1\le t$ use $(q,q)$. The corresponding bounds decrease
+with $\ell$, including the value $(K+1)q$ at $\ell=0$.
+At the largest $\ell$ allowed by $t$, use $(p,p)$ for odd $t$
+and $(p,q)$ for even $t$. Substitution gives the two lower bounds
+in the next table, in units of $K^{-n}$:
+\[
+\begin{array}{c|cc}
+ t&\text{largest }\ell&\text{all smaller }\ell\\
+ \midrule
+ 4n\ (n\ge1)&p+Kq&2Kq\\
+ 4n+1&2p&(K+1)q\\
+ 4n+2&p+q&(K+1)q\\
+ 4n+3&(K+1)p/K&2q .
+\end{array}
+\]
+Taking the smaller entry reproduces Lemma~\ref{bounds}, since
+$2Kq\ge1$. With \eqref{pchoice} this proves equality for Boolean
+probabilities on every action satisfying \eqref{split}.
+
+For point probabilities on $\Ga$, replace $\lambda$ by
+$\lambda^{(L)}=L^{-1}\sum_{i=0}^{L-1}T^i\delta_g$.
+This has finite support and $\TV(\lambda^{(L)},T\lambda^{(L)})\le1/L$.
+Each expansion then changes a probability by at most $1/L$ in
+total variation, because its replaced coefficient is at most one.
+The two expansions make at most $2t$ replacements altogether.
+Thus the resulting minimal overlap is at least $R_t-2t/L$, with
+$R_t$ as in the table of Theorem~\ref{rad}.
+Mixing in an arbitrarily small proportion of a fixed everywhere
+positive probability gives the full-support assertion by continuity.
+This completes the proof of Theorem~\ref{rad}.
+
+\section{The support constraint}
+We prove Theorem~\ref{cap}. Contract each orbit of left
+multiplication by $H$ to a vertex. Its $m$ elements become the
+positions at that vertex. Each position is matched by left
+multiplication by $g$ to a position of another vertex. The resulting
+graph is an $m$-regular tree. A nonbacktracking cycle, including
+a loop or a double edge, would give a nonempty alternating reduced
+word acting trivially on a group element. Connectedness follows
+because the two factors generate the group.
+
+\begin{lem}\label{cut}
+At one vertex let $a_h\ge0$ be the weights at the positions indexed
+by $h\in H$, with maximum $A$ and minimum $B$. Then
+\[
+ \frac1{2|S|}\sum_{s\in S}\sum_{h\in H}|a_h-a_{sh}|\ge A-B.
+\]
+\end{lem}
+\begin{proof}
+We recall Mader's edge-connectivity bound for finite connected
+vertex-transitive simple graphs (see \cite[Theorem 4.1]{mader}).
+For completeness, suppose the graph is $d$-regular and $U$ has
+smallest size among nonempty proper vertex sets with minimum
+edge boundary $b$. Then $|U|$ is at most half the order.
+Two intersecting automorphic copies of $U$ have proper union.
+Submodularity of edge boundary, also obtained by counting each
+edge, shows that their intersection has boundary $b$ and thus
+the copies coincide. Consequently the stabilizer of $U$ acts
+transitively on $U$. Each vertex of $U$ has the same external
+degree $c\ge\max\{1,d-|U|+1\}$. Hence $b=c|U|\ge d$.
+
+Apply this to the Cayley graph of $H$ with edges $h,sh$.
+Right multiplication is transitive. Each nontrivial upper level
+set of the weights has at least $|S|$ crossing edges.
+Each edge counts twice in the double sum. Integrating in the
+level from $B$ to $A$ proves the lemma.
+\end{proof}
+
+\subsection{Two constraints on the loss}
+Scale nonzero weights so their maximum is one and denote their
+sum by $T$. At occupied vertex $i$ let $A_i,B_i$ be the largest
+and smallest weights, respectively, including zeros. Let $n$ count
+occupied vertices, and $f$ vertices where every position is occupied.
+Define
+\[
+ a=\sum_i A_i,\qquad b=\sum_i B_i,\qquad z=\frac{T-a}{m-1}.
+\]
+Then $b\le z$, $b\le f$, $a\le n$ and $n+(m-1)f\le N$.
+Root the tree at a vertex containing a weight one. The sum of
+the smaller endpoint weights over the matching edges is at most
+$a-1$, by charging each edge to its child. Each such minimum counts
+twice towards the overlap with the translate by $g$. The average
+over $S$ is controlled by Lemma~\ref{cut}, applied separately
+at each occupied vertex. Therefore the largest translation loss
+$E$ satisfies
+\begin{equation}\label{caplower}
+ E\ge\frac{\max\{T-2a+2,a-b\}}{T},\qquad T=a+(m-1)z.
+\end{equation}
+
+At fixed $b,z$ the first ratio decreases with $a$ and the second
+is nondecreasing. Intersecting them, without further restrictions
+on $a$, yields
+\begin{equation}\label{inter}
+ E\ge\frac{(m-1)z-b+2}{3(m-1)z+b+2}.
+\end{equation}
+If $b\le1$, the last expression is at least $1/3=F_m(1)$,
+which suffices since $f=1$ in the maximization gives $x_N\ge1$.
+If $b>1$, the expression is nondecreasing in $z$. Taking $z=b$
+gives $E\ge F_m(b)\ge F_m(f)$.
+
+For the second constraint, use $b\le z$ in \eqref{inter} to get
+$E\ge F_m(z)$. Also $a\le n$ in the first term of \eqref{caplower}
+gives
+\[
+ E\ge \frac{(m-1)z+2-n}{(m-1)z+n}.
+\]
+This nondecreasing function intersects the decreasing $F_m(z)$ at
+$z=2(n-1)/m$. Thus $E\ge F_m(2(n-1)/m)$. Combining with
+$n\le N-(m-1)f$ gives the claimed lower bound.
+
+\subsection{Attaining the bound}
+Set $x=x_N\ge1$. Construct weights with
+\[
+ b=z=x,\qquad a=1+mx/2.
+\]
+At each occupied vertex all positions except possibly one of
+maximum weight will have equal weights. Hence every $s\in S$
+has loss $(a-b)/T$ since it moves the exceptional position.
+The occupied subtree will be connected, with every nonroot
+vertex placing its maximum at the position attached to its
+parent and the paired position carrying at least this weight.
+Then \eqref{caplower} is an equality, and the two entries
+in its maximum coincide. The resulting loss is $F_m(x)$.
+
+If $x$ is integral, take a path of $x$ vertices, each with every
+weight one. There are $(m-2)x+2$ unused outward positions.
+Put $u=1+(m-2)x/2$. Attach $\lceil u\rceil$ leaves having only
+their inward position occupied, with weights at most one summing
+to $u$. This uses $mx+\lceil u\rceil$ positions. Indeed, for a
+maximizing $f$ one has $f\ge x$ and $N\ge(m-1)f+1+mx/2$,
+so the support fits.
+
+If $x$ is nonintegral, $n=1+mx/2$ is integral and
+$n+(m-1)\lceil x\rceil\le N$ because the second term in the
+minimum defines $x$. Put $h=\lfloor x\rfloor\ge1$. Take a path
+of $h$ full unit-weight vertices and attach $n-h$ leaves. This
+is possible since
+\[
+ n<1+m(h+1)/2\le(m-1)h+2.
+\]
+Give each leaf inward weight one. At one leaf also fill the other
+$m-1$ positions with weight $x-h$, leaving unmentioned positions
+zero. This realizes the prescribed $a,b,z$. In both constructions
+the ambient regular tree provides the required leaves independently
+at each unused position. This proves Theorem~\ref{cap}.
+
+\subsection{Small examples and the role of the generators}
+For $m=3$ the values at $N=5,6,7,8$ are $1/3,1/3,5/17,1/4$.
+The equality for $N=5,6$ illustrates that additional support need
+not improve the optimum.
+
+For $H=C_4=\langle r\rangle$ and $N=3$ the choice of generators
+matters. With $S=\{r,r^{-1}\}$ a positive common overlap forces a
+$g$-edge and one $r$-neighbour of an endpoint. If the shared
+endpoint has weight $x$ and the two other weights are $y$ on the
+$g$-edge and $z$ on the $r$-edge, the overlaps are $2\min(x,y)$
+and $\min(x,z)$. A common overlap $u$ therefore requires
+$x,z\ge u$ and $y\ge u/2$. The optimum $u=2/5$ is attained at
+$x=z=2/5$, $y=1/5$. Thus $e_3(S)=3/5$. With $S=H^\times$
+positive $g$-overlap leaves at most one pair of positions in the
+same $H$-orbit. This pair realizes at most two nonidentity
+differences, so some translation in $S$ has zero overlap and
+$e_3(S)=1$.
+
+\begin{thebibliography}{9}
+\bibitem{arzh} G.~N. Arzhantseva, J. Burillo, M. Lustig, L. Reeves,
+H. Short and E. Ventura, Uniform non-amenability,
+\emph{Advances in Mathematics} \textbf{197} (2005), 499--522.
+\href{https://doi.org/10.1016/j.aim.2004.10.013}{doi:10.1016/j.aim.2004.10.013}.
+\bibitem{mader} \emph{Graphs in Additive Number Theory},
+lecture notes, Theorem 4.1 (Mader).
+\url{https://mathsci.kaist.ac.kr/~sangil/seminar/wp-content/uploads/2014/08/lec4.pdf}.
+\bibitem{ss} E. Sayag and Y. Shalom, Entropy, Ultralimits and the
+Poisson boundary, \href{https://arxiv.org/abs/2202.06607}{arXiv:2202.06607}.
+\bibitem{sayag} E. Sayag, Ultralimits, Amenable actions and Entropy,
+\href{https://arxiv.org/abs/2204.11112}{arXiv:2204.11112v2}.
+\end{thebibliography}
+
+\section*{Disclosure and acknowledgment}
+RAY proposed the research questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the
+literature, drafted the manuscript and checked proofs and examples.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+
+\end{document}
+

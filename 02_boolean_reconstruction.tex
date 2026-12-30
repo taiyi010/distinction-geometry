@@ -1,0 +1,382 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\out}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{in}}
+\newcommand{\mix}{\mathrm{mix}}
+\newcommand{\clop}{\operatorname{Clop}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Op}{\mathcal{O}}
+\newcommand{\Inp}{\mathcal{I}}
+\newcommand{\sub}{\preccurlyeq}
+\newcommand{\comp}[1]{\overline{#1}}
+\newcommand{\Ol}{\mathcal{L}}
+\newcommand{\wt}{\mathcal{W}}
+\title{Reconstructing Boolean algebras from collinear triples\\in completions of decision metrics}
+\author{\small Research initiated by RAY\\[2pt]
+\small Mathematical development and manuscript preparation by OpenAI's ChatGPT}
+\date{\small December 2026}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Reconstructing Boolean algebras from collinear triples in completions of decision metrics},pdfauthor={},pdfcreator={}}
+\begin{document}
+\righthyphenmin=3
+\lefthyphenmin=3
+\maketitle
+\begin{abstract}
+A Boolean premise settles a question when it entails the question or its negation. Sampling a premise or a question defines two disagreement pseudometrics. On a countable atomless Boolean algebra with strictly positive sampling masses, we prove that the completion of any positive linear combination of the two metrics recovers the original algebra from the unordered triples attaining equality in a triangle inequality. The original points are unmarked and the middle vertex is unspecified. There are no collinear triples of distinct original points. We describe both one-sided completions, identify the masses visible in each direction, and prove uniqueness of the decomposition into nonconstant binary cuts even for a weighted sum with missing coordinates on the labelled algebra. For finitely supported laws we construct support-dependent finite distance matrices that determine the mass multiset. A measurement on a mixture then tests total variation convergence across independently anonymized matrices.
+\end{abstract}
+
+\section{The inverse problem}
+
+Let $B$ be a countable nontrivial atomless Boolean algebra and $\mu$ a probability distribution on its elements. In particular, $\mu(p)$ denotes the probability of selecting $p$, with no additivity hypothesis on disjoint Boolean elements. Write
+\[
+ D(p,q)=\ind\{p\le q\ \text{or}\ p\le\neg q\}.
+\]
+For $X$ of law $\mu$ put
+\begin{align*}
+ d_{\out}(p,q)&=\Pr[D(p,X)\ne D(q,X)],\\
+ d_{\inn}(p,q)&=\Pr[D(X,p)\ne D(X,q)],\\
+ d_{\mix}&=a d_{\out}+b d_{\inn},\qquad a,b>0.
+\end{align*}
+Each completion is taken after identifying zero-distance points. Write $K_{\out},K_{\inn},K_{\mix}$ for the three completions.
+For a metric space $K$ let $C_K$ be the symmetric ternary relation on distinct points in which some ordering $x,y,z$ satisfies $d(x,y)+d(y,z)=d(x,z)$. Write $I_K(x,y,z)$ for this last equality with the arguments ordered, allowing repetitions.
+
+\begin{theorem}\label{main}
+Suppose $\mu(p)>0$ for every $p\in B$.
+\begin{enumerate}
+\item From $(K_{\mix},C_{K_{\mix}})$ one can uniformly define without parameters the original points and their Boolean operations, the points and open sets of the Stone space with incidence, and both extended decision profiles. Every isomorphism of these ternary structures is induced by a unique Boolean isomorphism, and conversely.
+\item The same conclusion holds for $(K_{\inn},C_{K_{\inn}})$ with original points recorded as unordered complementary pairs and with the incoming profiles alone. For the outgoing completion the conclusion holds using the ordered relation $I_{K_{\out}}$, with the Stone points interpreted by equivalence classes of finite tuples.
+\item The numerical metric on either $K_{\inn}$ or $K_{\mix}$ determines $\mu$ up to the recovered Boolean isomorphism, with $a,b$ fixed in the mixed case. The metric on $K_{\out}$ determines exactly the masses of complementary pairs. In these statements it suffices to know the metric on any dense subset.
+\end{enumerate}
+Neither the incoming nor the mixed space has a collinear triple of distinct original points.
+\end{theorem}
+
+Here definability refers to ordinary first-order logic in the indicated ternary language. The reconstruction of real masses may use countable limits. In particular, the theorem gives no finite-time procedure for deciding logical entailment. The recovered embeddings and the induced maps on all completion points matter, since all countable atomless Boolean algebras are abstractly isomorphic.
+
+For example, in a sentence algebra modulo provable equivalence over a theory $T$, $D(p,q)$ says that $T+p$ proves or refutes $q$. At $p=0$ we use the formal Boolean convention. A single row has a simple statistic $r(p)=\Pr[D(p,X)=1]$. If $p\le q$, inclusion of the sets of settled questions gives $d_{\out}(p,q)=r(p)-r(q)$. Our inverse problem uses the disagreements for all pairs. It recovers neither syntactic names nor any operation whose graph is absent from the observations and not determined by the Boolean structure.
+
+\paragraph{Related work.}
+On the Stone space, $D$ is the support condition for a polar question on a clopen information state, as in inquisitive semantics \cite[pp.~154--155]{co}. The disagreement formula is the two-role analogue of the neighbourhood metric for graphons \cite[Sec.~2.3]{ls}. In general a neighbourhood isometry need not preserve a kernel \cite[Example~8]{ls}. We use the metric hypergraph convention of \cite{ck}, extended here to infinite metric spaces. The description by closed covers is a two-valued instance of approximation of relations by graphs of continuous functions \cite{hm}. For a real-valued approximating graph lying close enough to levels zero and one, rounding to the nearer level is continuous. We give a direct argument. The inverse step is to identify the roles, the original points and the Stone incidence structure using only unlabelled collinearity.
+
+Binary cut decompositions and their rigidity have a substantial literature, including the finite cut cone criterion in \cite{dl}. On a known finite ground set, split weights can also be recovered from a diversity on subsets \cite{bt}. In our problem the ground set of Stone points is initially unknown. Section~\ref{sec:cuts} treats arbitrary alternative binary representations on the original countable set, and Section~\ref{sec:finite} applies a finite cut argument to mixtures. The entropy inequalities used there are classical \cite{lin,sason}.
+
+\section{A description of the completions}\label{s:models}
+
+Use Stone duality \cite{stone} to write $B=\clop(S)$, with $S$ compact, zero-dimensional, Hausdorff and without isolated points. We identify elements with clopen sets. A support will mean the set of coordinates with binary value $1$. In a summably weighted binary cube with every weight positive, the weighted Hamming metric induces the product topology. Indeed, each finite list of coordinates is eventually fixed under metric convergence, and a finite list can leave arbitrarily little total weight outside it. The cube is compact. Its ordered betweenness relation is
+\begin{equation}\label{bet}
+ I(x,y,z)\ \Longleftrightarrow\
+ A_x\cap A_z\subseteq A_y\subseteq A_x\cup A_z
+\end{equation}
+for supports $A$. This follows by adding nonnegative coordinate triangle defects. Thus the unweighted incidence arguments also apply to the product closures for arbitrary atomless Boolean algebras, when betweenness is defined by \eqref{bet}.
+
+Use failure to settle as the value $1$, omitting constant coordinates. Let $(U,V)$ range over disjoint open subsets of $S$, either possibly empty. Set
+\[
+ F=S\setminus V,\qquad G=S\setminus U .
+\]
+These closed sets cover $S$. Define the two sorts of coordinates by
+\begin{align*}
+ \Op_Q&=\ind\{F\cap Q\ne\varnothing,\ F\setminus Q\ne\varnothing\}
+           &&(0<Q<1,\ Q\text{ identified with }\neg Q),\\
+ \Inp_R&=\ind\{R\cap F\ne\varnothing,\ R\cap G\ne\varnothing\}
+           &&(0<R\le 1).
+\end{align*}
+For an original clopen $P$ take $(U,V)=(P,S\setminus P)$. The weights are $a(\mu(Q)+\mu(\neg Q))$ and $b\mu(R)$, respectively. For one-sided metrics use only the corresponding sort with coefficient one.
+
+\begin{lemma}\label{cover}
+The mixed completion consists of exactly these ordered pairs, without repetitions. The incoming completion consists of unordered pairs $\{U,V\}$, with the empty pair of parts allowed. The outgoing completion consists of closed $F\subseteq S$ with all sets of size at most one identified.
+\end{lemma}
+\begin{proof}
+For compactness, encode each closed set by the clopens it meets. Such codes form a closed subset of the binary cube, since they are precisely the functions preserving zero and finite joins into $\{0,1\}$. Indeed the complement of the union of all zero clopens gives the required closed set by compactness. The condition that $F,G$ cover $S$ requires that every nonempty clopen meet at least one of them, hence is closed. The coordinates are continuous on these codes.
+
+For a finite list of coordinates, partition $S$ by the atoms of the finite subalgebra generated by the clopens in that list. Assign each atom meeting only $F$ to $P$ and each meeting only $G$ to its complement. Split each atom meeting both into two nonempty clopens and assign one to each side. This realizes the list exactly. Thus the indicated image is the closure.
+
+If $|F|\ge2$ and $s\in F\setminus F'$, separate $s$ from $F'$ and another point of $F$ by a clopen. Its outgoing coordinate is one on $F$ and zero on $F'$. This proves the claimed outgoing identification, as well as the test for inclusion of outgoing supports.
+
+For the incoming coordinates use their zero set
+\[
+ J(U,V)=\{R\in B\setminus\{0\}:R\subseteq U\ \text{or}\ R\subseteq V\}.
+\]
+Inclusion $J(U,V)\subseteq J(U',V')$ holds exactly when each part of $(U,V)$ lies in one part of $(U',V')$, allowing both parts to lie in the same part. If a part fails this test, choose in it a point outside $U'$ and a point outside $V'$, possibly equal. A clopen neighbourhood of this finite set inside the part witnesses failure of inclusion. Mutual inclusion determines the unordered pair, since the nonempty parts are disjoint. For the mixed space a swap would also have to identify $F$ with $G$ in the outgoing description. They cover the infinite space $S$, so this can happen only for $F=G=S$.
+\end{proof}
+
+\begin{lemma}\label{empty}
+The original incoming points, and likewise the original mixed points, have no collinear triple of distinct points.
+\end{lemma}
+\begin{proof}
+If $Y$ lies between $X,Z$ on incoming coordinates, then $Y$ is constant on each nonempty cell of their joint clopen partition. On two opposite cells (both bits reversed), the values of $Y$ must differ, by testing the union of the cells. Such an assignment extends to the four binary pairs with opposite pairs oppositely coloured. The four possible total colourings are the two projections and their complements. Thus $Y$ coincides with $X$ or $Z$ up to complement.
+
+In the mixed case suppose $Y=\neg X$ and $Y\ne Z$. For $X=0$ the outgoing condition forces $Z$ to split every nontrivial test, so $Z=1$. For $X=1$ it forces $Z$ to split none, so $Z=0$. Both contradict $Y\ne Z$. For nontrivial $X$, if $X\cap Z$ is nonempty then a proper nonempty clopen subblock splits both and misses $Y$. Otherwise $Z\subsetneq Y$. When $Z\ne0$, use the test $Z$ itself, and when $Z=0$ use any proper nonempty clopen subblock of $Y$. Either splits $Y$ and neither endpoint. This contradicts \eqref{bet}.
+\end{proof}
+
+
+\section{The mixed geometry}\label{sec:mixed}
+
+Work in $K_{\mix}$. For the proof let $x\sub y$ mean $A_x\subseteq A_y$ for the union of the two sorts of supports, kept distinct. By Lemma~\ref{cover} this means that
+\begin{enumerate}
+\item $|F_x|\le1$ or $F_x\subseteq F_y$, and
+\item each of $U_y,V_y$ lies in one of $U_x,V_x$.
+\end{enumerate}
+The observer initially knows neither the order nor the supports. Define
+\[
+ o=(\varnothing,S),\qquad e=(S,\varnothing),\qquad
+ t=(\varnothing,\varnothing).
+\]
+Their supports are respectively empty, all outgoing coordinates, and all coordinates. Every nonzero original point $P$ is an atom for $\sub$. Indeed, for $x\sub P$ each nonempty side of the clopen partition of $P$ must be contained in a part of $x$. This forces $x$ to be $o,e,P$ or $\neg P$. The outgoing condition leaves only $o,P$. Also, infinitely many original points have value one on any prescribed finite list of coordinates, by splitting each atom of a finite clopen partition.
+
+\begin{lemma}\label{end}
+The pair $\{o,t\}$ is the unique pair collinear with every third point.
+\end{lemma}
+\begin{proof}
+Equation~\eqref{bet} gives the assertion for $\{o,t\}$. Suppose $x,y$ are incomparable. Collinearity with both $o$ and $t$ requires supports that are disjoint and cover all coordinates. The coordinate $\Inp_S$ vanishes only at $o,e$. The complement of the support of $e$ would have all outgoing coordinates zero and all incoming coordinates one. The former forces $|F|\le1$, and the latter forces $U=V=\varnothing$, an impossibility.
+
+For $o\prec y\prec t$, choose one coordinate inside and one outside $A_y$. Take a nonzero original point $q\ne y$ with ones at both positions. The first witness rules out $o$ as middle of $o,y,q$ and the second rules out $q$. A middle $y$ would satisfy $o\prec y\prec q$, contrary to atomicity.
+
+For $o\prec x\prec y\sub t$ let $E=A_y\setminus A_x$. We construct a nonzero original $q$ taking \emph{both} values on $E$. If $\Inp_R\in E$, choose a nonempty proper clopen part $R'$ of $R$ containing points of $R\cap F_y$ and $R\cap G_y$. The two points may coincide. Since $S$ has no isolated point, we can omit another point of $R$. Then $\Inp_{R'}\in E$, since $R$ lies entirely in one open part of $x$. Take $q=R'$ to get different values on these coordinates. Otherwise take $\Op_Q\in E$, naming the side $Q$ missed by $F_x$. Take $0<Q'<Q$ meeting $F_y$. Then $\Op_{Q'}\in E$ as $F_y$ also meets the complement of $Q$. Take $q=Q$. A one on $E$ rules out $x$ as middle and a zero rules out $y$. If $q$ were middle, we would have $o\prec x\prec q$, impossible. In particular the constructed $q$ differs from both endpoints.
+\end{proof}
+
+\begin{proof}[Proof of the mixed reconstruction]
+Delete the two endpoints for the moment. Form a graph for each endpoint by joining pairs collinear with it and not with the other. By \eqref{bet} and exclusion of complementary supports in Lemma~\ref{end}, the graph for $o$ records disjoint supports and the graph for $t$ records supports whose union is full.
+
+The former graph consists of a star and isolated vertices. Indeed all remaining points except $e$ have $\Inp_S=1$. A neighbour of $e$ must have $|F|\le1$, and the only possibilities left are
+\[
+ l_s=(\varnothing,S\setminus\{s\}),\qquad s\in S,
+\]
+because the open part $U\subseteq F$ cannot be a singleton. These all work. The latter graph contains a triangle. For three disjoint nonempty clopens $W_i$, the points $b_{W_i}=(W_i,\varnothing)$ have full outgoing supports and pairwise disjoint incoming zero sets. So $o$ is detected by triangle-freeness, $e$ by having at least two neighbours in its star, and the leaves recover $S$.
+
+Two distinct remaining points are comparable precisely when collinear with both endpoints. Reinstate the endpoints as comparable with all points. Those comparable with $e$, except $o$, are exactly
+\[
+ b_W=(W,\varnothing),\qquad W\text{ open in }S.
+\]
+In fact $e$ is an atom and $e\sub y$ requires $F_y=S$. The support criterion now gives
+\[
+ l_s\text{ comparable with } b_W\quad\Longleftrightarrow\quad s\notin W .
+\]
+This interprets the topology by incidence. It defines clopens as open sets admitting a set complement among the open sets.
+
+For $y$ outside the family of all $b_W$, we cannot have $b_W\sub y$. Thus $y$ is comparable with $b_W$ exactly when $W$ lies in one of the open parts of $y$. The maximal nonempty such $W$ are those parts. If there is only one, the point is $\bar b_W=(\varnothing,W)$. This identifies all $\bar b_W$ for nonempty $W$. If both parts are nonempty, the part $W=V_y$ is the unique one for which $y$ is comparable with $\bar b_W$. Indeed $y\sub\bar b_{V_y}$. For $W=U_y$, the set $F_y$ contains $U_y$ and has at least two points, excluding $y\sub\bar b_{U_y}$. The reverse inclusion would place both parts inside $U_y$.
+
+We have recovered both parts of every point. Original points are exactly those for which the parts cover $S$. Their first parts give their Boolean coordinates. All tests used here are first-order, since points, open sets, incidence, containment and maximality are available in the recovered sorts. Every collinearity isomorphism therefore induces a homeomorphism and acts by it on each ordered pair of opens. Conversely, any Boolean isomorphism induces a Stone homeomorphism and transports the two sorts of supports, preserving \eqref{bet}.
+\end{proof}
+
+
+\section{One-sided reconstruction}\label{s:onesided}
+
+\subsection{Sampling premises}
+In $K_{\inn}$ use $J_y=J(U_y,V_y)$ as the support, switching all coordinates. The relation \eqref{bet} is unchanged. Order by inclusion of $J$ and write
+\[
+ u=\{\varnothing,\varnothing\},\qquad v=\{S,\varnothing\}.
+\]
+These have empty and full supports. Only $J_v$ contains the clopen $S$.
+
+\begin{lemma}
+The pair $\{u,v\}$ is the unique pair collinear with every third point. The two endpoints can be distinguished by the unordered ternary relation.
+\end{lemma}
+\begin{proof}
+Two incomparable points and $v$ cannot be collinear since both supports miss $S$. For $x<y<v$ choose at most two points of a nonempty part of $y$ witnessing its failure to lie in either part of $x$. Choose at most two more points witnessing failure of $S$ to lie in either part of $y$. Take a clopen $W$ containing these witnesses and missing some other point of that nonempty part of $y$. Put $z=\{W,\varnothing\}$. The first witnesses, enclosed in a clopen inside $W$ and the chosen part of $y$, give an element of $(J_y\cap J_z)\setminus J_x$. The second witnesses give $W\in J_z\setminus J_y$, and enclosing the first witnesses together with the omitted point in a clopen inside the chosen part of $y$ gives an element of $J_y\setminus(J_x\cup J_z)$. These three tests exclude every possible middle.
+
+For $u<x<v$ make $W$ contain witnesses to the failure of $S$ to lie in either part of $x$, while omitting another point of a nonempty part of $x$. Then $x,\{W,\varnothing\}$ are incomparable, excluding collinearity with $v$. This leaves $\{u,v\}$. Among nonendpoints, any pair collinear with $v$ is comparable and hence collinear with $u$. A pair with disjoint nonempty supports, obtained from two disjoint nonempty clopens as single parts, is collinear with $u$ alone. This orients the pair.
+\end{proof}
+
+\begin{proof}[Proof of the incoming reconstruction]
+Among distinct nonendpoints comparability is collinearity with $v$. Disjointness of supports, written $\perp$, is collinearity with $u$ alone. For comparable distinct nonendpoints $z,y$, write $P(z,y)$ when there is a nonendpoint $w$ with $z\perp w$ and $y\not\perp w$. This implies $z<y$. For comparable distinct nonendpoints $x,y$,
+\[
+ x<y\quad\Longleftrightarrow\quad
+ \exists z\ \big(z\text{ incomparable with }x \ \land\ P(z,y)\big).
+\]
+The reverse implication is transitivity. For the other, choose in a part of $y$ up to two witnesses to its failure to lie in either part of $x$. Enclose them in a clopen $R$ inside that part, avoiding some other point of a nonempty part of $x$. Such a point belongs to a part of $y$ as $x<y$. Then $z=\{R,\varnothing\}$ is below $y$ and incomparable with $x$. A small clopen neighbourhood of the omitted point in a part of $y$ disjoint from $R$, used as a single part, gives $w$.
+
+An element $x$ has two nonempty parts exactly when two incomparable strict predecessors $y,z$ are collinear with $x$. Only $x$ can then be middle, requiring $J_x=J_y\cup J_z$. For two parts take them separately. For a single nonempty part $U$, none of the at most four parts of the strict predecessors contains $U$. Enclose a witness against each inside one clopen in $U$. It is in $J_x$ and in neither predecessor support.
+
+Thus the points with at most one nonempty part give the lattice of open sets. Complemented elements give clopens. The immediate predecessors of $S$ in this lattice are $S\setminus\{s\}$ for $s\in S$, providing the points and their incidence with opens. Both parts of any two-part point are its maximal single-part predecessors. The original unordered partitions are precisely those covering $S$. The isomorphism and definability assertions now follow as in the mixed case.
+\end{proof}
+
+\subsection{Sampling questions}
+For $K_{\out}$ we use the ordered relation $I$. Let $o$ denote the collapsed point and $e$ the whole Stone space. They are the unique unordered pair whose interval is all of $K_{\out}$. If both endpoints are noncollapsed, choose a pair of distinct points in each. A two-colouring separating the points in each pair exists even if the pairs overlap. Extend the colouring to a clopen split by zero-dimensionality. Both endpoints split this test and $o$ does not. If one endpoint is $o$ and the other a proper closed set, a nontrivial clopen containing the latter shows that $e$ is outside the interval.
+
+Based at $o$, the order $I(o,x,y)$ is the inclusion order of closed sets of size at least two with a bottom element adjoined, by Lemma~\ref{cover}. Based at $e$ we get its reverse. The former has atoms, namely two-point sets, and no coatoms, since any nonempty open complement contains at least two points. This distinguishes the orientation. Two distinct atoms share a point precisely when their join has three atoms below it, as opposed to six. A family of four distinct pairwise intersecting two-point sets has a common point. Indeed an edge meeting two intersecting edges off their common vertex must complete a triangle, which has no fourth edge meeting all three. The family of all atoms meeting those four is exactly the star of their common point. Taking quadruples modulo equality of such stars interprets $S$.
+
+For each noncollapsed element, the stars incident to atoms below it recover the members of the corresponding closed set. Adding singletons and the empty set gives the full closed-set lattice by incidence. The clopens are thereby defined, as is the original zero at $o$. This gives the claimed natural reconstruction and the corresponding isomorphism statement.
+
+\section{Recovering the weights}\label{s:weights}
+In the mixed geometry, the distance $d_{\mix}(b_R,t)$ for clopen $R$ equals
+\[
+ b\sum_{0<P\le R}\mu(P).
+\]
+In the incoming geometry, the distance from $\{R,\varnothing\}$ to $u$ gives the same expression with $b=1$. Principal downsets of nonzero elements are closed under intersections up to the empty set. For any $P>0$ remove from its downset the union of the downsets of all strictly smaller elements. Finite inclusion-exclusion followed by countable continuity gives $b\mu(P)$. Normalization supplies the remaining mass at $0$.
+
+For $0<P<1$ the outgoing metric yields
+\begin{equation}\label{polar}
+ \mu(P)+\mu(\neg P)
+ =\tfrac12\big(d_{\out}(P,1)+d_{\out}(\neg P,1)-d_{\out}(P,\neg P)\big).
+\end{equation}
+The right side counts the nontrivial questions settled by both $P$ and $\neg P$. These can only be $P$ and $\neg P$. The remaining pair has mass $1-d_{\out}(0,1)$. Conversely, moving mass within any complementary pair preserves this metric. One can avoid the original countable set of weight values when splitting a positive pair mass into two positive parts, giving nonisomorphic weighted sets. Every isometry of dense subsets extends to an isometry of completions. This completes the proof of Theorem~\ref{main}.
+
+
+\section{Uniqueness against arbitrary binary representations}\label{sec:cuts}
+
+Now keep the labels in $B$, dropping all positivity requirements. A binary representation of a pseudometric $\delta$ consists of measurable $g_p\colon\Omega\to\{0,1\}$ on a measure space $(\Omega,\nu)$ such that
+\[
+ \delta(p,q)=\int |g_p-g_q|\,d\nu .
+\]
+Each $\omega$ defines a cut up to simultaneous complementation. Constant cuts are invisible.
+
+\begin{theorem}\label{cut}
+Give the nontrivial complementary pairs $[Q]$ and the nonzero $R$ arbitrary summable nonnegative weights $u_{[Q]},v_R$. Let
+\[
+ \delta(p,q)=\sum_{[Q]} u_{[Q]} |D(p,Q)-D(q,Q)|
+          +\sum_{R>0} v_R |D(R,p)-D(R,q)|.
+\]
+In any binary representation, orient cuts so $g_0=0$ and discard constant cuts. Up to null sets the remaining columns are exactly the positive-weight columns $1-D(p,Q)$ and $1-D(R,p)$, with their specified total weights.
+\end{theorem}
+
+\begin{proof}
+Orienting at zero amounts to replacing $g_p$ by $|g_p-g_0|$. First suppose all $v_R=0$. Every point lies between $0$ and $1$, so every nonconstant column $g$ has $g(1)=1$ almost everywhere. The following further rules hold almost everywhere simultaneously by countability:
+\[
+ p\le q\ \Longrightarrow\ g(p)\le g(q),\qquad
+ p\wedge q>0\ \Longrightarrow\ g(p\vee q)=\max\{g(p),g(q)\}.
+\]
+Indeed the original columns are monotone and the union of overlapping unsplit elements is unsplit. Thus $p$ lies between $0$ and $q$ in the first case and $p\vee q$ lies between $p,q$ in the second. Zero triangle defects hold coordinatewise almost everywhere in any representation.
+
+For each $0<Q<1$, the mass of columns with $g(Q)=g(\neg Q)=0$ is $u_{[Q]}$ by the polarization in \eqref{polar}. Such a column vanishes below each side. If $r$ meets both sides and $g(r)=0$, join $r$ first to $Q$ and then to $\neg Q$. Both joins have overlapping arguments, forcing $g(1)=0$. Thus the entire column equals $1-D(\cdot,Q)$. The different pairs give disjoint classes of columns whose masses sum to $\delta(0,1)$, proving the outgoing case.
+
+For the full formula, use $o=0,e=1$ and adjoin the countably many points $b_W=(W,\varnothing)$ for clopen $W$, including $t=b_\varnothing$. The approximation in Lemma~\ref{cover} works with zero weights. Each such point is the $\delta$-limit of a sequence of original points under the given cut formula. In an arbitrary representation the corresponding functions are Cauchy in $L^2$ since squared $L^2$ distance equals $\delta$. They have binary limits almost everywhere along subsequences, giving the same extended distances. The countable collection suffices to impose all subsequent identities off a single null set.
+
+Every point lies between $o,t$ and $e$ lies between $o,b_W$. Thus nonconstant columns have $g(t)=1$, and $g(e)\le g(b_W)$. Put $H_W=\{g(b_W)=0\}$ on these columns. Their total mass is $\delta(o,t)$, and $H_S$ is the set where $g(e)=0$. Writing $h(W)=\sum_{0<R\le W}v_R$, we have
+\begin{align*}
+ \nu(H_W)&=h(W),&
+ \nu(H_W\cap H_Z)&=h(W\cap Z),\\
+ \nu(H_W\cap\{g(p)=1\})&=\sum_{0<R\le W}v_R(1-D(R,p)).
+\end{align*}
+In fact each left side is determined by pairwise distances and the endpoints. For example the last one is
+$\big(\delta(b_W,p)+\delta(o,p)-\delta(o,b_W)\big)/2$.
+Hence they agree with the original representation. These identities imply
+$H_{W\cap Z}=H_W\cap H_Z$ modulo null sets by applying the second identity also to nested arguments.
+
+The disjoint sets
+\[
+ T_R=H_R\setminus\bigcup_{Z<R} H_Z,\qquad R>0,
+\]
+have masses $v_R$, and $\nu(T_R\cap\{g(p)=1\})=v_R(1-D(R,p))$ by finite inclusion-exclusion and passage to countable unions. They exhaust $H_S$ up to null sets, and each carries the stated incoming column simultaneously on all of $B$. Subtract their contributions. What remains is the outgoing case already proved.
+\end{proof}
+
+The restriction to countably many rows avoids a problem with uncountable unions of null sets. No conclusion about simultaneous pointwise agreement on every point of an uncountable completion is needed.
+
+\section{Finite anonymous tests and mixtures}\label{sec:finite}
+
+In applications a measure can have finite support and fail to separate the completion points. A small set of questions chosen with knowledge of that support suffices for a numerical invariant. The receiver need not know the support, the questions or even their ordering.
+
+\begin{theorem}\label{short}
+Let $\lambda$ be a finitely supported probability on $B$ and let $m$ count the nonzero Boolean elements having positive mass. There exist $m+1$ questions whose incoming distance matrix, given up to simultaneous permutation, determines the multiset of all positive masses including $\lambda(0)$ if positive. Identification here is among outputs of the support-dependent construction specified below.
+\end{theorem}
+\begin{proof}
+Let $P$ be this $m$-element set. Split every atom of the finite Boolean algebra it generates into two nonempty parts and let $y_*$ be the join of one part from each split. Put $y_p=y_*\wedge\neg p$ for $p\in P$. For $s\in P$,
+\[
+ D(s,y_*)=0,\qquad D(s,y_p)=\ind\{s\le p\}.
+\]
+Indeed $s\setminus p$, if nonempty, meets both sides of $y_*$. The premise $0$ contributes only a constant column. For $m=0$ all mass is there. Otherwise, on ordering $P$ by a linear extension, the questions give a zero row and the rows of a unit lower triangular binary matrix $M$.
+
+We prove that every alternative binary representation has the same nonconstant cut masses. Orient that representation at the true zero row and let $f$ be the column vector of its $m$ other row functions. Put $h=M^{-1}f$. These functions are integer valued. Pairwise distances determine the Gram matrix of $f$ by polarization at the zero row. Consequently
+\[
+ \int h_s h_r\,d\nu=\ind\{s=r\}\lambda(s),\qquad
+ \int h_s f_i\,d\nu=M_{is}\lambda(s).
+\]
+For any $i$ with $M_{is}=1$ the integer inequality $h_s^2-h_sf_i\ge0$ has integral zero. Thus $h_s$ takes only zero and one, and on its one set every such $f_i$ equals one. Where $M_{is}=0$, the second integral forces $f_i=0$ on that same set. Orthogonality makes these sets disjoint modulo null sets. Off their union all rows vanish, since $f=Mh$.
+
+Distinct columns of $M$ yield distinct unoriented cuts after adding the zero row. The input distances therefore determine all their masses even with unknown root. Concretely one can enumerate the finitely many unoriented nonconstant cuts and solve the nonnegative linear equations for their masses. Their sum subtracted from one gives $\lambda(0)$.
+\end{proof}
+
+\begin{cor}
+Let $p,q$ be two finitely supported probabilities on the same $B$. Form three matrices as above, independently permuted, for $p,q$ and $s=(p+q)/2$. These determine a number $J$ with
+\[
+ \tfrac12 v^2\le J\le (\log 2)v,\qquad v=\|p-q\|_{\TV}.
+\]
+For a sequence of such laws, convergence in total variation is equivalent to $J_{n,m}\to0$ as $n,m$ tend independently to infinity.
+\end{cor}
+\begin{proof}
+Take $J=H(s)-(H(p)+H(q))/2$, with $H$ Shannon entropy in nats. This is the Jensen--Shannon divergence \cite{lin}. For completeness, let $t_x=|p_x-q_x|/(p_x+q_x)$ on the support of $s$. Then
+\[
+ v=\sum_x s_x t_x,\qquad J=\sum_x s_x f(t_x),\qquad
+ f(t)=\tfrac12\big((1+t)\log(1+t)+(1-t)\log(1-t)\big)
+\]
+with $0\log0=0$. Convexity and $f''(t)\ge1$ on $[0,1)$ give
+$v^2/2\le f(v)\le J\le(\log 2)v$ as in the classical sharp lower bound \cite[Prop.~3]{sason}, where the capacitory discrimination is twice our $J$. Completeness of the space of probabilities in total variation finishes the proof.
+\end{proof}
+
+A fixed finite list of questions cannot distinguish arbitrary alternative laws. All nonzero premises within any one atom of the finite subalgebra generated by the list settle every question on it. Splitting a unit mass between two such premises leaves the distance matrix zero. The support-dependent choice in Theorem~\ref{short} is essential.
+
+Mixing must respect the common Boolean identities before anonymization. For two unit masses at distinct nonzero elements the individual two-question matrices agree, while their mixture has entropy $\log 2$. For identical unit masses that entropy is zero. Also, comparing only consecutive indices can fail. The uniform laws on the first $n$ distinct elements have successive total variation distance $1/(n+1)$ but distance $1/2$ between indices $n$ and $2n$.
+
+\paragraph{Scope.}
+Theorem~\ref{short} is an existence statement with exact distances and support-dependent questions. It gives neither a statistical error bound from a finite random sample nor a decision procedure for the sentence algebra of a recursively axiomatized theory. The mixture test characterizes convergence without establishing it for any particular syntax-based sampling sequence.
+
+
+
+\begin{thebibliography}{10}
+
+\bibitem{bt}
+D.~Bryant and P.~F. Tupper.
+\newblock Diversities and the geometry of hypergraphs.
+\newblock \href{https://arxiv.org/abs/1312.5408}{arXiv:1312.5408}, Prop.~10.
+
+\bibitem{ck}
+V.~Chv\'atal and I.~Kantor.
+\newblock Metric hypergraphs and metric-line equivalences.
+\newblock \href{https://arxiv.org/abs/2207.11811}{arXiv:2207.11811}, 2022.
+
+\bibitem{co}
+I.~Ciardelli and M.~Otto.
+\newblock Bisimulation in inquisitive modal logic.
+\newblock \emph{Electron. Proc. Theor. Comput. Sci.} \textbf{251} (2017), 151--166.
+\newblock \href{https://doi.org/10.4204/EPTCS.251.11}{doi:10.4204/EPTCS.251.11}.
+
+\bibitem{dl}
+M.~Deza and M.~Laurent.
+\newblock $\ell_1$-rigid graphs.
+\newblock \emph{J. Algebraic Combin.} \textbf{3} (1994), 153--175, Fact~4.3.
+
+\bibitem{hm}
+L.~Hol\'a and R.~A. McCoy.
+\newblock Relations approximated by continuous functions in the Vietoris topology.
+\newblock \emph{Fund. Math.} \textbf{195} (2007).
+\newblock See the account of the theorem of Hol\'a, McCoy and Pelant on
+\href{https://www.impan.pl/shop/en/publication/transaction/download/product/88239}{p.~206}.
+
+\bibitem{lin}
+J.~Lin.
+\newblock Divergence measures based on the Shannon entropy.
+\newblock \emph{IEEE Trans. Inform. Theory} \textbf{37} (1991), 145--151.
+
+\bibitem{ls}
+L.~Lov\'asz and B.~Szegedy.
+\newblock The automorphism group of a graphon.
+\newblock \href{https://arxiv.org/abs/1406.4958}{arXiv:1406.4958}, 2014.
+
+\bibitem{sason}
+I.~Sason.
+\newblock Tight bounds for symmetric divergence measures and a new inequality relating $f$-divergences.
+\newblock \href{https://arxiv.org/abs/1502.06428}{arXiv:1502.06428}, 2015.
+
+\bibitem{stone}
+M.~Tressl.
+\newblock \href{https://personalpages.manchester.ac.uk/staff/marcus.tressl/papers/StoneDualityBooleanAlgebras.pdf}{Stone duality for Boolean algebras}. Notes.
+
+\end{thebibliography}
+
+\section*{Disclosure and acknowledgment}
+RAY proposed the research questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the
+literature, drafted the manuscript and checked proofs and examples.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+
+\end{document}
+
