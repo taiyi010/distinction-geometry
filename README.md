@@ -4,7 +4,7 @@
 
 How many distinct claims can short sentences express? Can we recover a logical operation after erasing the table that defined it? These papers study how much information survives when we keep only lengths, probabilities or relations.
 
-[All 13 papers](#papers-by-subject) · [Revision notes](revised/README.md) · [Find an earlier paper](INDEX.md) · [Run the checks](revised/README.md#reproduction)
+[All 13 papers](#papers-by-subject) · [Theorem guide](revised/README.md) · [Proof checks](INDEX.md) · [Run the checks](revised/README.md#reproduction)
 
 ## Three starting points
 
@@ -56,4 +56,4 @@ The ordinary fixed-syntax ZFC decision-rate limit remains open here. The grammar
 
 Research initiated by **RAY**. Mathematical development and manuscript preparation by **OpenAI's ChatGPT**. These independent preprints have not undergone external peer review. They carry no institutional endorsement.
 
-The 20 earlier papers remain at their original paths for citation and reproduction. Use the **R** versions above for current statements, proofs and qualifications. [Earlier editions and section map](INDEX.md)
+For a precise citation, include the paper identifier and theorem number. The [theorem guide](revised/README.md) gives the assumptions and scope of selected results. The [reproduction guide](INDEX.md) identifies the programs used in the proofs.
