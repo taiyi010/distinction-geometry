@@ -1,0 +1,70 @@
+Raw: nine assumptions, collinearity, original goals and four-slot syntax
+Second kernel: 3791 steps verified
+exact specification: 5 premises, raw CrossingGraph, KSub, Sub, row_equality, answer_inclusion, 30 final statements
+syntax verified: source pin ddedda40b390e110dc7eb692fa0b5f5bc4aab99639c695e899baff685ca0d627
+both DAGs: 14050 14066 nodes, 30 30 roots, 1337 calls, 55674 visits
+linked definitions: 415 arity counts {0: 70, 1: 184, 2: 161}
+linked lexical operations (T written as !F) {'!': 1252, '#': 36, '&': 4958, '=': 9, '@': 7854, 'A': 305, 'E': 1159, 'F': 12, '|': 2538}
+start independent replay of 723 theorems
+verified 5 hypotheses, 511 definitions, 723 theorems, 79848 steps
+proof rules {'allE': 17607, 'allI': 3870, 'assume': 12464, 'bool': 33858, 'someE': 4240, 'someI': 5737, 'substitute': 2072}
+local consequences 33858 propositional 29524 cell checks 4334 largest cell count 32768
+union of proof reference closures, premises / definitions / theorems 5 511 713
+Second kernel: 79848 steps verified
+malformed copies or local mutations rejected 479 {'derivation': 2, 'each GP': 415, 'each goal': 32, 'formula file': 5, 'goals': 4, 'input': 8, 'observation': 3, 'program': 10}
+Triple output sizes: 14492 14516
+Starting both independent proof replays for W
+5 hypotheses, 35 definitions, 244 theorems, 7280 proof steps
+New definitions, theorems, steps 23 127 4662
+Proof rules {'allE': 3563, 'allI': 600, 'assume': 522, 'bool': 2242, 'someE': 197, 'someI': 129, 'substitute': 27}
+Oracle, propositional, max cells 2242 1427 32768
+Closed dependencies ir_final axioms / definitions / proofs 5 30 219
+Closed dependencies ir_equal axioms / definitions / proofs 5 16 145
+Closed dependencies all eight roots axioms / definitions / proofs 5 32 223
+Rejected mutations 66 {'alphabet': 4, 'capture': 2, 'cells': 4, 'cycle': 2, 'endpoint': 1, 'fourth slot': 2, 'kernel': 4, 'missing pair': 2, 'premise': 6, 'semantic link': 23, 'source': 1, 'substitution': 1, 'syntax root': 1, 'target': 8, 'wrong W': 2, 'wrong actuals': 2, 'wrong raw graph': 1}
+Algebraic and syntactic certificates accepted under the stated premises.
+Graph checks 5 [144, 40, 5, 1] total 190
+Graph checks 6 [1496, 480, 70, 6, 1] total 2053
+Graph checks 7 [17952, 8976, 1320, 112, 7, 1] total 28368
+Excess bound 8 59
+Excess bound 9 98
+Excess bound 10 216
+Excess bound 11 488
+Excess bound 12 948
+Excess bound 13 1684
+Excess bound 14 2996
+Excess bound 15 5512
+Excess bound 16 9953
+Excess bound 17 19050
+Excess bound 18 36754
+Excess bound 19 71580
+All finite checks passed.
+Distortion: admissible integral profiles by period bound [1, 2, 3, 7, 13, 37, 83]
+Four anchors by number of complementary pairs [159, 30, 3]
+Five anchors, supports tested 63384
+Support, target and translation [(8548, 2, 7), (8800, 1, 13), (9748, 2, 7)]
+Cube automorphisms in dimension 3 and star centres in dimension 4 1152 5
+trees OK
+bounds OK
+inversion OK
+collisions OK
+Injective control tables, words tested: 4094
+Tree and depth pairs with matching hitting and packing numbers: 7277
+Cloned graphs with the expected diagrams and control bits: 4656
+singleton indices, free sets, distinct solutions 1 4 16
+singleton indices, free sets, distinct solutions 2 8 256
+singleton indices, free sets, distinct solutions 3 8 256
+pairs, values, diameter on marks 1 3 1
+pairs, values, diameter on marks 2 7 2
+pairs, values, diameter on marks 3 23 3
+pairs, values, diameter on marks 4 87 4
+pairs, values, diameter on marks 5 343 5
+pairs, values, diameter on marks 6 1367 6
+Ternary tables, non-Horn / other Horn / IHSB-minus: [134, 16, 106]
+Odd and even slot selection OK
+Word powers and proper suffixes OK
+Queries: 6050 uniform pairs, 247 nontrivial lists, parity and tail bounds OK
+Rectangles: 189 cell patterns, 192 tables, 40018 swap tests
+64 four-vertex graphs, event identities and first-order terms verified
+edge/cycle collision, P numerators 264 336
+16384 extensions, matches by test family [4, 4, 4]

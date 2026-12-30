@@ -1,0 +1,479 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Boolean betweenness from perturbed parity observations},pdfauthor={},pdfcreator={}}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\title{Boolean betweenness from perturbed parity observations}
+\author{\small Research initiated by RAY\\[2pt]
+\small Mathematical development and manuscript preparation by OpenAI's ChatGPT}
+\date{\small December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+On a subset meeting every open order interval of an atomless Boolean
+algebra, observe the parity of the number of collinear triples in
+each $n$-set. Allow arbitrary perturbations indexed by sets of size at
+most two. We determine the minimum number of first-order variables
+for uniformly defining ordered betweenness from this single predicate.
+It is $\max(6,n+2)$ for $n\ge3$ and drops to five for triples on
+complement-closed samples. The bounds persist with finitely many
+errors per line and an appropriate unary counting quantifier.
+Two finite diagram tests in the proof are computer assisted.
+Separately, we classify embeddings preserving unordered collinearity
+on entire Boolean algebras. In dimension at least four, each finite
+coordinate system of such an embedding is a star.
+\end{abstract}
+
+\section{Observation and results}
+Write $+$ for symmetric difference in a Boolean algebra $B$, and set
+\[
+ I(b,a,c)\ \Longleftrightarrow\ (a+b)\wedge(a+c)=0 .
+\]
+This says that $a$ is between $b$ and $c$. For distinct arguments let $U$
+mean that one of them is between the others. Set $U=0$ on repetitions.
+Translation preserves both relations. On a cube $U$ is the collinearity
+hypergraph of the Hamming metric. It forgets which point is in the middle.
+
+Suppose $B$ is nontrivial and atomless and $W\subseteq B$ meets every
+$(p,q)=\{u:p<u<q\}$ for $p<q$. Nothing requires $W$ to be closed under
+any Boolean operation. Fix $n\ge3$. On $n$-subsets of $W$ observe
+\begin{equation}\label{obs}
+ X(S)=\bigoplus_{A\in[S]^3}U(A)\ \oplus
+ \bigoplus_{A\subseteq S,\ |A|\le 2}e(A)\ \oplus\ \eta(S).
+\end{equation}
+Here $e$ is arbitrary, including its value on the empty set. A line
+fixes $n-1$ points and varies the last one. We use the language of $X$
+and equality, with $X$ symmetric and false on repetitions.
+
+\begin{thm}\label{width}
+The minimum number of reusable variable names for a parameter-free
+uniform definition of $I$ on $W$ is $\max(6,n+2)$. The same holds for
+$U$. On the subclass of complement-closed samples the answer is $n+2$.
+These assertions hold in each of the following regimes.
+\begin{enumerate}
+\item No errors $\eta$, ordinary first-order logic.
+\item A fixed bound $k$ on the number of errors per line, first-order
+logic with unary finite threshold counting.
+\item Finitely many errors on each line, first-order logic with the
+unary quantifier for infinitely many witnesses.
+\end{enumerate}
+In all cases the full affine Boolean geometry and the individual errors
+$\eta$ can be interpreted. The variable bounds concern $I$ and $U$.
+\end{thm}
+
+Threshold quantifiers bind one variable. Expanding them into ordinary
+first-order formulas can cost additional names. A complementary pair
+need not occur in $W$ at all. In a countable atomless algebra one can
+enumerate the intervals and meet each while avoiding the finitely many
+previous points and their complements.
+
+\paragraph{Related work.}
+Bodor, Kalina and Szab\'o \cite[Theorem~15]{bks} determine the
+automorphism group of the full median function on the countable
+atomless Boolean algebra. Here we ask for definitions in a reduct
+on a possibly incomplete sample. The first sum in \eqref{obs} on a finite
+set is an inclusion matrix over $\F$. For the diagonal form approach
+to its rank see Friedl and R\'onyai \cite{fr}. Our observation allows
+the entire lower-order term as a nuisance. The local cancellation used
+below is ordinary switching of a graph together with complementation.
+The work is in identifying the attainable switched diagrams, then
+proving matching variable lower bounds. Section~\ref{emb} addresses the
+separate question of embeddings of the unperturbed ternary relation.
+Its finite automorphism groups agree in dimensions at least four with
+the known groups of folded cubes \cite{mir}. The embedding statement
+also allows arbitrarily many output coordinates.
+
+\section{A finite test with five anchors}
+Choose distinct anchors $a,b,c,d,e_*$ indexed $0,1,2,3,4$. If $n=3$,
+form $G_{ij}=X(i,j,v)$ for a new point $v$. If $n\ge4$, add $n-4$
+further points to obtain a set $F$ of size $n+1$ and put
+\[
+ G_{ij}=X((F\setminus\{i,j\})\cup\{v\})\qquad(0\le i<j\le4).
+\]
+In this formula indices stand for the corresponding points. Always exclude
+all old points from the choices of $v$.
+
+For $m=4,5$ anchors, encode an edge vector $G$ by the bits
+$G_{ij}+G_{0i}+G_{0j}$ for $1\le i<j<m$ in lexicographic order,
+most significant first, with addition in $\F$. Complement all bits if
+the first is one. Call this linear map $h$. Its kernel is exactly
+$G_{ij}=r_i+r_j+s$. Indeed, if the triangle bits are all $s$,
+take $r_0=0$ and $r_i=G_{0i}+s$ for $i>0$.
+
+Outside at most ten lines' error sets, $h(G)$ differs from
+$h((U(i,j,v))_{ij})$ by a single translation independent of $v$.
+For triples the terms of $e$ involving $v$ are in the kernel.
+For larger $n$, let $T$ sum $U(u,w,v)$ over all pairs in $F$ and
+let $L_i$ be the sum over pairs incident with $i$. The contribution
+of triples containing $v$ is
+$T+L_i+L_j+U(i,j,v)$.
+The terms $e$ involving $v$ again have the kernel form. All remaining
+terms are constant as functions of $v$.
+
+Translate $a$ to zero. The cells of the finite subalgebra on the anchors
+are specified by the patterns of their bits after deleting anchor zero.
+Write $K=\sum_c2^c$ over the realized patterns, encoding anchor $i>0$
+by bit $i-1$ of $c$. For the true edge vector $U(i,j,v)$ let
+$R_0(K)$ be the set of codes realized when $v$ splits at least one cell,
+and $R_1(K)$ the set allowing all choices of $v$ distinct from the anchors.
+Each cell permits the values $0$, $1$, or both. Any pattern with a split
+is attained infinitely often in $W$. Within each split cell force a
+nonzero part of each value, leaving a nonzero subblock free. The
+constraints give a closed interval with distinct endpoints. Undoing the
+translation still gives an interval with distinct endpoints, since only
+the prescribed bits change. It contains infinitely many disjoint open
+subintervals by atomlessness. This justifies any finite exclusions.
+
+Retain observed codes attained at least once, more than $10k$ times,
+or infinitely often, respectively. For the resulting set $R$ there is a
+translation $t$ with
+\begin{equation}\label{sand}
+ R_0(K)\subseteq R+t\subseteq R_1(K).
+\end{equation}
+The inclusion form accounts for missing isolated answers.
+
+\begin{lem}[Finite diagram test]\label{finite}
+A code set $M$ is encoded by $\sum_{h\in M}2^h$. For five anchors, the
+following are all solutions of $R_0(K)\subseteq M+t\subseteq R_1(K)$
+with $M$ one of the two hexadecimal masks in the first column.
+Both inclusions are equalities in every listed case.
+\[
+\begin{array}{c|r|r|l}
+ M&K&t&\text{realized patterns}\\ \midrule
+ \mathtt{171EBCFB}&8800&13&5,6,9,13\\
+ \mathtt{3FFDFDFD}&8548&7&2,5,6,8,13\\
+ \mathtt{3FFDFDFD}&9748&7&2,4,9,10,13
+\end{array}
+\]
+For four anchors $R_0=R_1$ and the number of codes is three when the
+anchors form two complementary pairs and four otherwise.
+\end{lem}
+
+\begin{proof}[Finite verification]
+The accompanying program \texttt{check\_geometry.py} implements the
+following exhaustive test. For $m$ anchors use all nonempty supports
+among the $2^{m-1}$ patterns. Drop supports with two identical anchor
+columns. This leaves $63{,}384$ supports for five anchors. For four
+anchors the counts with zero, one and two complementary pairs are
+$159,30,3$.
+
+For each support use disjoint submasks $D,W_1$ of $K$. They record the
+split cells and the cells constantly one for the probe. When $D=0$,
+skip $W_1$ equal to an old column. To compute a code, start with no
+excluded centres for each pair. For every realized cell and every allowed
+probe bit there, exclude the unique minority position of the three bits
+when there is one. Set the edge to one if fewer than three positions
+have been excluded, then apply $h$. Insert the code in $R_1$ and also in
+$R_0$ if $D\ne0$. Compare the masks with each translate individually.
+These instructions involve only finite loops and Boolean operations.
+
+For reproducibility, the implementation combines exclusions by bitwise
+union on the two masks $K\setminus W_1$ and $W_1\cup D$. The first
+contains cells permitting probe zero, the second cells permitting one.
+It tests simple single-cell splits first. A forced code outside a
+candidate translate discards that translate permanently. Only if every
+candidate is discarded does it skip a support. For each surviving support
+all admissible extensions are checked. The four-anchor test uses no
+pruning.
+\end{proof}
+
+For three distinct points we can now define $I(b,a,c)$ by asking for
+$d,e_*$ and the fillers such that $R$ is a translate of either target.
+Indeed, projecting the listed patterns to their low two bits gives
+$\{1,2\}$ or $\{0,1,2\}$. In either case $b,c$ are disjoint after
+translation. Conversely these are the only possibilities when $a$
+is between $b,c$. Use support $8800$ in the first case and $8548$
+in the second. Adding first $d$, then $e_*$, splits at least one old
+cell at each step, as is seen by successively keeping three and four
+low bits. Hence witnesses exist in $W$. Choose any further distinct
+fillers. Equalities in the lemma force exactly the desired translate.
+For repeated points use equality.
+
+Membership in a finite list of translates requires only a finite Boolean
+combination of the threshold tests. The same $v$ is reused, giving
+$\max(6,n+2)$ names. Taking the disjunction over the possible middles
+defines $U$.
+
+\section{Five variables for a complement-closed sample}
+Here $n=3$. The four-anchor test, now counting beyond $6k$ if
+appropriate, recognizes two complementary pairs. Thus $a,b$ are
+complementary exactly when they are distinct and for each third point $c$
+there exists a fourth point $d$ making this test succeed. If they are
+not complementary, choose $c$ outside both complementary classes.
+This uses five variables.
+
+Write $[a]=\{a,\neg a\}$ and use three distinct classes. At a Boolean
+cell the bits of $a,b,c$ up to simultaneous reversal have four possible
+patterns, all equal or one of three minorities. At least three occur,
+since otherwise two points agree or are complementary. Let $V$ mean
+exactly three occur. This is independent of the representatives.
+Writing $a^0=a,a^1=\neg a$, we have
+\[
+ V(a,b,c)=\bigoplus_{i,j\in\{0,1\}}U(a^i,b^j,c).
+\]
+Indeed the four flips permute the missing pattern through all four
+possibilities when there is one, and $U$ fails precisely when all
+three minorities occur.
+
+For a pair $E=\{[a],[b]\}$ replace $U$ in the sum by $X$, obtaining
+$Z_E(c)=V_E(c)+g_E+N_E(c)$. Here $g_E$ sums the four cross-edge
+terms and $N_E$ sums four errors. As a function of any one variable
+the errors have at most $4k$ exceptions, or finitely many in the
+unbounded regime. This follows because complementation is a permutation.
+
+For distinct pairs $E,F$, the joint answers $(V_E(c),V_F(c))$
+include $00,10,01$ infinitely often, outside the classes in use.
+For each $E$ there is an $F$ for which $11$ never occurs.
+To see this, $E$ partitions the unit into $a+b$ and its complement.
+The answer is one exactly when $c$ equals $a$ or $\neg a$ throughout
+one of the parts. Splitting every common cell gives $00$.
+For $10$ prescribe $a$ on one $E$-part and split every common cell
+outside. If this forces $V_F=1$, an entire $F$-part lies in the
+prescribed part with its representative equal there to $a$ or its
+complement. Failure with both choices would give the same two parts
+and the same two classes, contrary to $E\ne F$. Reverse roles for $01$.
+Finally choose $f,g\in W$ successively so each $E$-part
+realizes all four patterns of $(f+a,g+a)$, by splitting every current
+cell at each step. Use $F=\{[f],[g]\}$. Each intersection of an
+$E$-part with an $F$-part is nonzero with $f+a$ nonconstant there.
+No simultaneous affirmative answer is possible.
+
+Read the joint $Z$ answers on a variable $c$, with threshold $8k$
+or the corresponding occurrence test. Choose $F$ giving exactly three
+retained answers. This is possible by the preceding construction.
+The missing answer has first bit $1+g_E$, since the other three
+translated answers are compulsory. Thus $V$ is recovered up to $N_E$.
+
+For distinct classes put
+\[
+ H_a(b,c)=U(a,b,c)+U(\neg a,b,c)
+\]
+and use $Y$ for the same expression with $X$. The low-order contribution
+to $Y$ has the form $s_a+r_a(b)+r_a(c)$. Use
+\[
+ Y_a(b,c)+Y_a(d,c)+Y_a(b,f)+Y_a(d,f).
+\]
+First vary $d$ with recovered $V(a,c,d)=0$, then $f$ with recovered
+$V(a,b,f)=V(a,d,f)=0$, avoiding all class repetitions. Splitting all
+cells supplies infinitely many choices. Except on at most $6k$ outer
+choices and, for each remaining choice, $12k$ inner choices, the three
+auxiliary terms have true $H=0$ and no $Y$ errors. Indeed each uses one
+$V$ and one $Y$ with at most $4k$ and $2k$ exceptions. Hence the unique
+answer attained beyond those nested thresholds is $H_a(b,c)$ plus its
+two original errors. Use existence twice in the clean case or infinitely
+many twice for finite exception sets.
+
+The three true cyclic $H$ bits are $000$ for four patterns, $111$ for
+missing all-equal and a single one at the missing minority otherwise.
+Consequently the approximate test for $a$ in the middle uses $100$.
+It has at most $6k$ exceptions per line or finitely many. Repetitions
+and complementary pairs can be handled exactly, as the third point
+between complementary endpoints is always the middle.
+Finally $I(o,x,y)$ holds precisely if there are at most $12k$ points $u$
+with approximate $I(o,u,x)$ true and approximate $I(o,u,y)$ false.
+Use zero or finiteness as appropriate. In coordinates translated by $o$
+a failure of $x\le y$ supplies infinitely many such true counterexamples
+inside $x\setminus y$.
+At most five names are live at a time. The joint test needs four
+representatives and a probe, the rectangular sum three representatives
+and two probes. In each individual $X$ atom, complements of its three
+arguments can be bound one at a time using spare names, shadowing
+an original name after its replacement. A complement test itself
+needs just two free names.
+
+\section{Lower bounds, missing points and errors}
+On a countable sample, we arrange $e$ so that for any set of at most
+$m$ old points every prescribed pattern of $X$ on $n$-sets involving
+one new point and $n-1$ old ones occurs infinitely often. Take $\eta=0$.
+List the finite requests with repetitions. At each stage fix any
+necessary old bits and choose a point untouched by earlier assignments.
+Terms on the new singleton and its incident pairs are free.
+
+For $n\ge4$ take $m=n$ and $W=B$. At the maximum size, the changes
+on the $n$ queries omitting old point $i$ are $s+\sum_{j\ne i}r_j$.
+Any prescribed change vector is obtained by setting $r_i$ to its
+$i$-th entry and $s=\sum r_i$. Smaller requests extend to this size.
+For $n=3$ and $W=B$ take $m=3$. Every vector on three edges has the
+form $s+r_i+r_j$. On a sample containing no complementary pair
+take $m=4$. The four-anchor lemma supplies infinitely many new points
+for every required coset of the switches and complementation.
+Then choose the free bits to achieve the requested vector.
+
+By induction on formulas, at most $m+1$ variables can distinguish
+tuples only by their atomic diagrams in this structure. Rebinding a
+name leaves at most $m$ old distinct points. Repetitions correspond
+one to one, while each fresh atomic extension occurs infinitely often
+on both sides. This also handles finite thresholds, the infinity
+quantifier and infinitary Boolean combinations. For $n\ge4$ all
+distinct triples have the same atomic diagram. For $n=3$ prefix the
+construction with two disjoint triples, one with a specified middle
+and one noncollinear, prescribing a free edge on each to make their
+$X$ bits agree. Such triples exist by successive splitting or by
+choosing a disjoint pair after translation. This proves all lower bounds.
+
+To interpret the missing points, use a sample origin $o$. Translated
+order is $I(o,x,y)$. Each algebra element is a join of two sample
+elements in these coordinates. For $p>0$ choose $0<u<p$ and
+$p\setminus u<v<p$ from the translated sample. Represent zero by
+two copies of the origin. The order of two joins is tested by inclusion
+in reverse order of their sets of sample upper bounds. Indeed, given
+a nonzero excess, split it into two positive parts, exclude one from
+an upper bound of the other join and allow the second to vary.
+Interval density supplies a separating sample upper bound.
+This interprets the algebra by pairs modulo equal joins. Changing
+origin is translation by the new origin in the old coordinates.
+The interpretations thus agree up to the prescribed affine change,
+and a sample isomorphism has a unique affine extension.
+
+Subtract the recovered $U$ contribution from \eqref{obs}. For any
+given $S$, replace three of its members independently by fresh points,
+taking the sum of all eight evaluations. Each low-order term cancels.
+In order of the three new choices there are at most $k,2k,4k$ exceptional
+values for the last new point of the corresponding terms, conditional
+on earlier choices. Successive nested counting beyond these thresholds
+therefore recovers exactly $\eta(S)$. The finite-per-line version uses
+three infinity quantifiers. This also gives the aggregate contribution
+of $e$. Its individual bits need not be identifiable, as flipping
+all pair terms at one vertex changes no triple sum for $n=3$.
+This completes the proof of Theorem~\ref{width}.
+
+\section{Embeddings of the unordered relation}\label{emb}
+We now drop atomlessness but use all points, without perturbations.
+An embedding below is an injection preserving both truth and falsity
+of $U$. Normalize it by translating the image of zero to zero. For
+a finite cube the output columns are the bits read on the atoms of
+the finite subalgebra generated by the image. Duplicate columns are
+allowed. A triple fails $U$ exactly when all three positions appear
+as minorities.
+
+\begin{thm}\label{star}
+On the $d$-cube with $d\ge4$, set $v_0=0$. In any normalized
+embedding into a Boolean algebra the distinct nonconstant columns
+are precisely
+\[
+ v_i+v_k\qquad (0\le i\le d,\ i\ne k)
+\]
+for a unique centre $k$. Conversely each such family, with arbitrary
+repetitions and optional zero columns, gives an embedding.
+\end{thm}
+
+\begin{proof}
+In dimension three the noncollinear triples are precisely the triples
+of equal parity. Each minority must occur exactly once for a
+noncollinear triple, making all pair distances two. Conversely, after
+translation to include zero, two distinct weight-two words overlap
+and are incomparable.
+
+In an embedding of this cube, any output column is constant or is
+balanced on both parity classes. Translate one odd image to zero.
+The four even images are pairwise comparable or disjoint, by considering
+each pair with zero. If three contain one atom, they form a chain,
+contrary to noncollinearity. Thus at most two even images disagree
+in that column with any specified odd image. Interchanging parities
+gives the same bound. A nonconstant column must now be balanced on
+both classes.
+
+For $d\ge4$, write a column as a multilinear polynomial over $\F$.
+Every three-face has even column sum by the preceding fact, so every
+mixed third difference vanishes. The degree is at most two, since
+a monomial involving any fixed three indices contributes its own
+distinct residual monomial to that difference. Write $q_{ij}$ for
+quadratic coefficients. Summing over the even half of an $i,j,k$ face,
+with the other bits zero, gives
+\[
+ q_{ij}+q_{ik}+q_{jk}=0.
+\]
+Repeating with coordinates $k,l$ tied together gives
+$q_{ij}+q_{ik}+q_{il}+q_{jk}+q_{jl}=0$, since duplicating a coordinate
+preserves $U$. Combining with the equations for $ijk$ and $ijl$
+gives $q_{ij}=0$. Normalization removes the constant. Three or more
+linear terms would give a parity column on some three-face, impossible
+by balance.
+
+Each nonconstant column is therefore an edge on indices $0,\ldots,d$.
+The graph is connected, since flipping a component away from zero would
+otherwise preserve every bit. A simple three-edge path would allow us to
+write the pairs of bits of $x,y$ successively as $00,10,01,00$ along
+it, and $00$ elsewhere. Translate all pairs by the pair at index zero.
+Only three patterns occur, including $00$, so $0,x,y$ are collinear.
+Yet the path edges see $10,11,01$, contradicting collinearity in the
+image. Thus the graph is a star. Indeed every vertex outside a two-edge
+path must attach directly to its centre and no two leaves can meet.
+
+Conversely, adjoining column zero ensures the all-equal pattern occurs.
+Noncollinearity means that all four triple patterns modulo simultaneous
+reversal occur. Adding the column at the centre to all columns merely
+permutes these patterns. The centre becomes zero and all other bits
+are exactly the star edges. They determine the input uniquely.
+\end{proof}
+
+Thus the automorphism group in dimension $d\ge4$ is
+$(\F^{d+1}/\langle\mathbf1\rangle)\rtimes S_{d+1}$. Choosing which
+coordinate to normalize and ordering the remaining coordinates
+amounts to permuting the $d+1$ positions modulo simultaneous reversal.
+The action is faithful by considering singleton vectors. In dimension
+three arbitrary permutations within the two parity classes and their
+interchange give $(S_4\times S_4)\rtimes C_2$, since noncollinear triples
+identify the two classes.
+
+\begin{thm}
+Let $A$ have at least sixteen elements. A normalized injection $f:A\to B$
+is an embedding precisely when
+\[
+ f(a)=\varphi(a)+\kappa(a)1_B
+\]
+for unique Boolean ring homomorphisms $\varphi:A\to B$ and
+$\kappa:A\to\F$, neither required to preserve one.
+\end{thm}
+
+\begin{proof}
+Each finite set lies in a finite subalgebra with at least four atoms,
+by refining its partition. The star theorem gives additivity. A formal
+centre means that atom images are disjoint. A real centre means that
+one atom image contains all others, which are pairwise disjoint,
+and the remainder is $f(1)\ne0$. On coarsening a partition the formal
+centre stays formal, and a real centre passes to its containing block,
+because the sum defining that block removes only the other images
+within the block. Common refinements therefore give either a consistently
+formal centre or an ultrafilter selecting one block in each partition.
+Use zero or its indicator for $\kappa$. Complementing the selected
+image makes all atom images disjoint. Hence
+$\varphi=f+\kappa 1_B$ is additive and preserves intersections.
+
+Conversely, on each finite partition a nonzero $\kappa$ selects one
+atom. Its image under $f$ then contains all other atom images, with
+remainder $f(1)\ne0$. For zero $\kappa$ they are disjoint.
+Injectivity ensures the required nonzero columns in both cases.
+The star theorem proves the assertion and uniqueness.
+\end{proof}
+
+In particular a bijection from an atomless $A$ must have $\kappa=0$.
+Otherwise a preimage of $1_B$ lies in the kernel of $\varphi$, which has
+at most one nonzero element by injectivity of $f$. Such an element is
+an atom. Thus every bijective preservation of unordered collinearity
+on the entire atomless algebra recovers the ordered relation.
+
+\begin{thebibliography}{9}
+\bibitem{bks} B. Bodor, K. Kalina and C. Szab\'o.
+Functional reducts of the countable atomless Boolean algebra.
+\href{https://arxiv.org/abs/1506.01314}{arXiv:1506.01314v2}.
+\bibitem{fr} K. Friedl and L. R\'onyai. Order shattering and Wilson's theorem.
+\emph{Discrete Math.} 270 (2003), 127--136.
+\href{https://doi.org/10.1016/S0012-365X(02)00869-5}{doi:10.1016/S0012-365X(02)00869-5}.
+\bibitem{mir} S. M. Mirafzal. Some other algebraic properties of folded
+hypercubes. \href{https://arxiv.org/abs/1103.4351}{arXiv:1103.4351}.
+\end{thebibliography}
+\section*{Disclosure and acknowledgment}
+RAY proposed the research questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the
+literature, drafted the manuscript and checked proofs and examples.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+
+\end{document}

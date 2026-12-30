@@ -1,0 +1,431 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\title{Negative cycles in a two-block fragment\\of a Boolean algebra with prefix maps}
+\author{\small Research initiated by RAY\\[2pt]
+\small Mathematical development and manuscript preparation by OpenAI's ChatGPT}
+\date{\small December 2026}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\REC}{\operatorname{REC}}
+\newcommand{\Tot}{\operatorname{Tot}}
+\newcommand{\cols}{\mathcal C}
+\newcommand{\bS}{\Sigma}
+\newcommand{\atom}{\mathrm{atom}}
+\allowdisplaybreaks[2]
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Negative cycles in a two-block fragment of a Boolean algebra with prefix maps},pdfauthor={},pdfcreator={}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For any oracle $y$ we construct a countable atomless Boolean algebra
+with finitely many prefix maps. Observe only whether some prefix
+image of one element lies below a second. For existential-universal
+sentences without equality prescribe a directed graph of allowed
+negative atoms between universal variables. The truth set is
+$\Sigma^0_2(y)$-complete for every nonempty acyclic variable graph
+and $\Sigma^0_3(y)$-complete as soon as one directed cycle is allowed.
+A single negative self-loop suffices. The existential theory of the
+observed relation is decidable. The construction realizes all
+disjoint pairs of $y$-computably enumerable languages as observations
+at finite words.
+\end{abstract}
+
+\section{Statement}
+Fix a finite alphabet $\Sigma$ of size $k\ge2$. In a countable
+atomless Boolean algebra $B$ let each $T_i$, $i\in\Sigma$, be an
+isomorphism onto the principal interval below $c_i$. Assume the
+$c_i$ are disjoint with nonzero remainder $r$. Compose in word
+order, so $T_{uv}=T_u T_v$ and $T_\eps$ is the identity for the empty
+word. Require an embedding $E$ of the Boolean algebra of regular
+languages over $\Sigma$ with $T_i E(L)=E(iL)$. Thus
+$b_w=T_w r=E(\{w\})$ and $c_w=T_w1=E(w\Sigma^*)$.
+
+The single observed relation is
+\[
+                 P(x,z)\iff(\exists i\in\Sigma)\ T_i x\le z .
+\]
+For a directed graph $H$ on $h\ge1$ vertices, consider sentences
+in this relation alone without equality or parameters, consisting of
+an existential block and a universal block $v_1,\ldots,v_h$ with
+quantifier-free matrix in negation normal form. An occurrence of
+$\neg P(v_i,v_j)$ is allowed only for an edge $i\to j$ of $H$.
+Positive atoms and atoms involving an existential variable are
+unrestricted. Loops are allowed.
+
+\begin{theorem}\label{main}
+For every oracle $y$ there is one such algebra with the following
+properties simultaneously for every $H$.
+\begin{enumerate}
+\item The fragment truth set is $\Sigma^0_2(y)$-complete for acyclic
+$H$, and $\Sigma^0_3(y)$-complete otherwise. In the second case any
+chosen simple cycle suffices, using each of its negative atoms once.
+Reductions from the respective jumps are computable without $y$.
+\item The existential theory of $P$ is decidable. With explicit
+Boolean operations and letter maps the existential theory is
+$\Sigma^0_2(y)$-complete.
+\item For both signatures a copy with atomic diagram computable in
+$d$ exists exactly when $y'\le_T d$. The trace pairs
+\[
+       (\{w:b_w\le x\},\ \{w:b_w\wedge x=0\}),\qquad x\in B,
+\]
+are precisely the disjoint pairs of $y$-computably enumerable languages.
+\end{enumerate}
+\end{theorem}
+
+These are truth problems on a fixed structure for each $y$.
+We use the classical Stone representation of regular languages
+\cite{pip} as a base. Additional compact pieces over infinite points
+encode the two jumps. Independent Boolean coordinates allow arbitrary
+enumerable traces while retaining a separation property. No realization
+with prescribed proof operators on an algebra of sentences is asserted.
+
+\section{General upper bounds}
+Assume the explicit operations and order computable in $y'$.
+This gives the $\Sigma^0_3(y)$ upper bound directly. For acyclic
+$H$ fix values for the existential variables and negate the matrix.
+Distribute into conjunctions, splitting positive $P$ into choices
+of a letter and negative $P$ into all failures. Write
+$\partial_i x=T_i^{-1}(x\wedge c_i)$, computable by search.
+A branch consists of constant tests and conditions of the forms
+\[
+ a_j\le v_j\le d_j,\quad \alpha\nleq v_j,\quad v_j\nleq\beta,
+ \qquad T_i v_p\le v_q,\quad T_u v_p\nleq v_q.
+\]
+Multiple bounds are combined and one-sided conditions may repeat.
+Positive inclusions between unknowns form a labeled acyclic graph.
+Along paths compose the maps with the last edge on the left.
+Include empty paths. Set
+\[
+ L_j=\bigvee_{p\xrightarrow{w}j}T_w a_p,\qquad
+ U_j=\bigwedge_{j\xrightarrow{w}q}\partial_w d_q,
+ \qquad\partial_w x=T_w^{-1}(x\wedge c_w).
+\]
+After checking constants the branch is solvable precisely when
+\begin{align*}
+ L_j&\le U_j,\quad \alpha\nleq L_j,\quad U_j\nleq\beta,\\
+ T_u U_p&\nleq L_q\quad\text{and no path }p\to q
+       \text{ has label }u
+       \quad\text{for each negative inclusion.}
+\end{align*}
+Necessity follows by propagation. For sufficiency take the Stone
+space. Each $T_i$ acts by direct image under a homeomorphism
+$h_i$ onto the cylinder $c_i$. For a point $t$, distinct words
+give distinct $h_w(t)$. Incomparable prefixes land in disjoint
+cylinders. A nonempty word of length $n$ has no fixed point, since
+it shifts the regular partition by length modulo $n+1$.
+
+For $\alpha\nleq v_j$ choose a point in $\alpha\setminus L_j$
+to exclude. For $v_j\nleq\beta$ choose one in $U_j\setminus\beta$
+to include. For a negative inclusion choose $t$ in $U_p$ with
+$h_u(t)$ outside $L_q$. Include $t$ at $p$ and exclude $h_u(t)$
+at $q$. Propagate inclusions along all paths. Within one request
+the two points cannot conflict by the path test. Between requests
+avoid finitely many choices by injectivity and atomlessness.
+Take clopen neighborhoods of included points within their $U_j$
+so all propagated images still avoid the excluded points. Join
+these images to the forced $L_j$. These values solve the branch.
+The criterion uses finite tests in $y'$, so searching the existential
+block gives the $\Sigma^0_2(y)$ upper bound.
+
+For pure existential sentences every finite directed graph, including
+loops, occurs as an induced graph. Choose distinct words $d_v$
+beginning with $ba$ for fixed distinct letters $a,b$. For a graph
+$J$ put
+\[
+ L_v=\{d_v\}\cup\{a d_u:J(u,v)\}\cup aa\Sigma^*.
+\]
+Only the prefix $a$ can work on $d_u$ and the other parts of
+$aL_u$ lie in $aa\Sigma^*$. Thus $P(E(L_u),E(L_v))$ says $J(u,v)$.
+Enumerating equality patterns and finite graphs proves decidability.
+
+\section{Compact pieces over infinite words}
+Fix two letters $A,B_0$. In canonical binary notation for $m$
+(zero written as one digit) replace digits zero and one by $AA$
+and $AB_0$, giving $\beta(m)$. Use the code
+\[
+ V_m=B_0 B_0 AA\,\beta(m)\, A B_0,\qquad
+ \Gamma_m=\{A,V_m\}.
+\]
+A head is a word not ending in either codeword, including $\eps$.
+The first and last letters each distinguish the two codewords.
+Prepending a letter $i$ to a head $u$ leaves a head unless $iu$
+is itself a codeword.
+For $m\ne n$ every positive power of $V_m$ is a head for $\Gamma_n$.
+Indeed $B_0 B_0 A$ occurs only at starts of copies, including
+at seams where only the last two of three consecutive $B_0$ letters
+are followed by $A$. A suffix equal to $V_n$ would therefore be the
+last copy since it contains just one such start. Replacing $B_0$
+throughout $V_m$ by a third letter gives powers that are heads for
+every group by their final letter.
+
+Take fixed oracle-decidable matrices in the normal forms
+\[
+ e\in y''\iff\exists j\,\forall l\ R_2(e,j,l,y),\qquad
+ e\in y'''\iff\exists j\,\forall q\,\exists l\ R_3(e,j,q,l,y).
+\]
+Use compact zero-dimensional spaces $K_{m,j}$ as follows.
+For $m=2e$ take a singleton if the universal condition for $j$
+holds, empty otherwise. For $m=2e+1$ take the closed subset of
+$2^{\N\times\N}$ in which a bit $(q,t)$ can be one only if
+every $l$ fails $R_3(e,j,q,l,y)$. All permitted bits are free.
+This space is a singleton if the condition for $j$ holds, and
+has no isolated points otherwise because each failed $q$ gives
+infinitely many free bits. Nonemptiness of each specified finite
+cylinder is decidable in $y'$.
+
+Let $X$ be the Stone space of regular languages, writing $[L]$ for
+the clopen of $L$. Finite words form a dense set of isolated
+points, since every nonempty language has a word. Put
+$X_\infty=X\setminus\Sigma^*$. A regular clopen meets $X_\infty$
+exactly when its language is infinite, by compactness. Prefixing
+on $X$ is a homeomorphism onto the corresponding cylinder, since
+the inverse operation on regular languages is left quotient.
+
+Form a countable disjoint sum of the compact spaces $K_{m,j}$,
+one copy per triple $(m,j,u)$ with $u$ a head for $\Gamma_m$.
+Take its one-point compactification, with added point $*$. In the
+product of $X$ with this compactification retain all $X\times\{*\}$
+and, in each indexed copy, the block
+\[
+   p_{m,j,u}=
+   \big([u\Gamma_m^*]\cap X_\infty\big)\times K_{m,j}.
+\]
+The resulting space $Z$ is closed and zero-dimensional. Its clopens
+form a countable algebra $D$. A clopen agrees outside finitely many
+blocks with the pullback of a regular language, and on each exceptional
+block it is a finite union of rectangles of regular tests and clopens
+of $K_{m,j}$. This follows from the product clopen basis and compactness.
+On a block, a rectangle is nonempty exactly when the regular language
+intersects $u\Gamma_m^*$ infinitely and the compact-coordinate test
+is nonempty. These tests and ordinary regular language emptiness
+decide equality of clopens with $y'$.
+
+Prepend $i$ on $X$, leaving $*$ unchanged. On blocks keep $m,j$
+and the internal $K$ coordinate. Send head $u$ to $iu$ if a head,
+and to $\eps$ when a codeword is completed. This is a homeomorphism
+of $Z$ onto the $i$-cylinder. Indeed a nonempty target head beginning
+with $i$ has a unique source by stripping $i$. In an empty-head block,
+the $i$-cylinder uses the unique codeword starting with $i$, if any,
+and its source head is that word with its initial letter removed.
+These identities of regular languages hold also on $X_\infty$.
+Only finitely many source blocks enter any fixed finite family
+of target blocks, proving continuity at the base. The maps on
+clopens and relative inverses are effective on finite descriptions.
+
+\section{Independent bits and finite traces}
+Let $F$ be the free group on $\Sigma$, identifying words in
+$\Sigma^*$ with positive words including the identity. Enumerate
+uniformly all disjoint pairs $(U_e,V_e)$ of $y$-computably enumerable
+languages, resolving any enumeration conflicts by taking the first
+side, and repeating the empty pair infinitely often.
+
+Over each point $z\in Z$ add bits $\xi(e,g)$ for $(e,g)\in\N\times F$.
+At a finite word $w$ impose
+\[
+ \xi(e,g)=1\ \text{if }gw\in U_e,\qquad
+ \xi(e,g)=0\ \text{if }gw\in V_e,
+\]
+where multiplication and reduction take place in $F$. A result
+outside $\Sigma^*$ imposes no constraint. At all other points impose
+no constraints. This defines a closed subspace $Y$ of the product
+since finite words are isolated. Each fiber is a product of
+individual allowed bit sets with infinitely many free coordinates.
+Thus $B=\operatorname{Clop}(Y)$ is countable and atomless.
+Lift the prefix action from $Z$ to $Y$ by sending
+$\xi$ to $\xi'$ with $\xi'(e,g)=\xi(e,gi)$. The identity
+$g(iw)=(gi)w$ makes this permutation a homeomorphism of fibers.
+Regular pullbacks give the required $E$.
+
+Every clopen is specified by finitely many base clopens and bits.
+For a rectangle over a base clopen meeting any infinite point, every
+consistent bit pattern is possible. Otherwise the base clopen is
+a finite list of words by compactness, found from the regular part.
+Whether an infinite point occurs is decidable in $y'$ by the block
+tests and regular infinitude. At a finite word each bit constraint
+is decidable in $y'$. This gives a $y'$-computable presentation by
+retaining first representatives of descriptions. Boolean operations,
+prefix images and inverse readings are effective on descriptions.
+
+At a fixed word simplify a clopen to a Boolean formula in the
+finitely many bit coordinates used. Enumerate forced substitutions
+by the pair enumerations. Being identically true or identically
+false can each be recognized as soon as forced, and all relevant
+substitutions eventually occur. These two conditions give the
+trace pair. Conversely $\xi(e,1_F)$ realizes exactly $(U_e,V_e)$.
+
+For the presentation lower bound note that
+$P(x,\bigvee_i T_i L)$ says $x\le L$ for any fixed $L$.
+For a word $u$ the test $T_u x\le L$ has an existential formula
+using a fixed finite list of constants. Traverse $u$ from right
+to left, guessing a new upper bound $z$ at each letter $i$ with
+$P(x,z)$ and $z\le c_i$, starting the next step from $z$.
+Disjointness forces $T_i x\le z$ and the exact path witnesses
+the converse. Finish with containment in $L$. Use an element $f$
+whose positive trace on $A^n$ codes $y'$. Then
+\[
+ n\in y'\iff T_A^n r\le f,\qquad
+ n\notin y'\iff\exists x\ (0<x\le r\ \land\ T_A^n x\le\neg f).
+\]
+The latter equivalence uses surjectivity onto the principal interval.
+In any copy fix the finitely many indices for these constants.
+Searching both existential tests computes $y'$ from $P$.
+
+We will use the following separation fact for $D$, viewed as
+pullbacks from $Z$. For any $x,z\in B$ and all sufficiently long $u$,
+\[
+             T_u x\le z\quad\Longrightarrow\quad
+             T_u x\le d\le z\quad\text{for some }d\in D. \tag{1}
+\]
+Indeed the bit support of $T_u x$ is obtained by replacing each
+$g$ in the support of $x$ by $gu^{-1}$. It is disjoint from that of
+$z$ for large word length. If the projections of $T_u x$ and
+$\neg z$ met in the base, the product form of the fiber would
+combine their assignments, a contradiction. Separate the two
+disjoint compact projections by a clopen. In particular any element
+fixed by a nonempty word belongs to $D$, by applying (1) to powers.
+
+\section{Detecting nonempty blocks}
+For a given $m$ choose distinct directions $a,b$ and write $w$
+for $V_m$ with $A,B_0$ replaced by $a,b$. Seek $J,Z_0,z$ with
+\begin{equation}\label{open}
+ \begin{gathered}
+ 0<z\le r,\quad z\le Z_0,\quad T_i Z_0\le Z_0\quad(i\in\Sigma),\\
+ 0<J,\quad J\wedge Z_0=0,\quad T_a J\le J,\quad T_w J\le J .
+ \end{gathered}
+\end{equation}
+We claim that such a choice exists exactly when some $K_{m,j}$
+is nonempty. Given that space take $a=A,b=B_0,J=p_{m,j,\eps}$.
+Let $Z_0$ be the complement of the union of the blocks for this
+$m,j$ indexed by the empty head and all nonempty proper suffixes
+of $V_m$. These suffixes are heads since they end in $B_0$ and are
+shorter than $V_m$. Each inverse letter reading of the union lies
+in it by the head rule, so $Z_0$ works with $z=r$.
+
+Conversely $Z_0$ meets every $b_v$ since it contains $T_v z$.
+Hence $J$ contains no whole $b_v$. By (1) take $N$ and $d\in D$
+with $T_a^N J\le d\le J$. The regular part of $d$ must be empty
+or it would contain a whole position. Thus $d$ is covered by finitely
+many blocks, and so is $J$ by inverse reading. Because $T_a^n J\le J$
+for every $n$, some such block meeting $J$ meets arbitrarily long
+$a$-power cylinders. This forces $a=A$ and an empty head. Indeed
+in codeword streams runs of $B_0$ have length at most three and
+a nonempty head cannot consist solely of $A$.
+
+For any empty-head block meeting $J$, say with group index $n$,
+if $b\ne B_0$ or $n\ne m$ then all positive powers of $w$ are
+heads of group $n$. Prefixing the nonzero intersection by these
+powers places nonzero elements below $J$ in infinitely many
+distinct blocks, impossible. This proves the claim. Taking $m=2e$
+proves hardness for the explicit existential theory.
+
+\paragraph{Translation without constants or equality.}
+All auxiliary objects in the translation are existentially quantified.
+Use the same universal variable $t$ for each universal test.
+Find zero $o$ by requiring $P(o,t)$ for all $t$, express positivity
+by $\neg P(x,o)$, and express $x\le z$ by
+$\forall t\,[P(z,t)\Rightarrow P(x,t)]$, testing $t=T_i z$
+for the converse. Express disjointness of $x,z$ by guessing
+$d,f$ with $P(x,d),P(z,f)$ and requiring
+\[
+ \forall t\,[(P(t,d)\land P(t,f))\Rightarrow P(t,o)] .
+\]
+A positive common lower bound would violate this. For disjoint
+inputs use $d=\bigvee_i T_i x$ and similarly for $f$. To test
+$z\le r$ require $P(t,z)\Rightarrow P(t,o)$ for every $t$,
+using surjectivity onto each interval.
+
+Guess a positive $s$ and $k$ pairwise disjoint markers $M_i$
+with $P(s,M_i)$. Each contains exactly one of the $k$ nonzero
+images of $s$, up to permutation. For a positive input $q\le s$
+a step to an upper bound $u\le M_i$ with $P(q,u)$ then forces
+$T_i q\le u$. Chain such steps right to left with each input
+below $s$ and the final upper bound below the target. All paths
+in \eqref{open} have positive inputs. Conversely use $s=1$,
+the actual letter cylinders and the exact intermediate values.
+Taking two distinct markers as $a,b$ thus expresses \eqref{open}
+using no atom between universal variables. The universal tests
+are used positively, so they combine into one universal block
+using a single variable, with unused variables allowed.
+
+\section{One cycle}
+Take $m=2e+1$ and keep \eqref{open} and its translation. For a
+chosen cycle of length $\ell$ use $v_0,\ldots,v_{\ell-1}$ in cyclic
+order. Guess a nonzero $x\le J,s,M_a$. Require a path of $\ell$
+steps in direction $a$ from $x$ to an upper bound below $x$.
+Write $x'$ for the input to the last step, equal to $x$ for
+$\ell=1$. Thus with $S=T_a^\ell$ we have
+$Sx\le T_a x'\le x$. Guess $d$ with $P(x,d)$ and add just
+\[
+ \left(P(v_0,d)\land\bigwedge_{i<\ell}P(v_i,v_{(i+1)\bmod\ell})\right)
+ \Rightarrow P(v_0,o)\lor P(x',v_0).                         \tag{3}
+\]
+Use $v_0$ for the other universal tests. In negation normal form
+the cycle supplies exactly the stated negative atoms.
+
+For necessity, if $0<v\le x$ and $Sv\le v$, use the successive
+$a$ images of $v$ around the cycle. Its first test follows from
+$P(x,d)$. By (3) and the markers, $Sx\le T_a x'\le v$.
+Taking $v=S^2x$ gives $Sx=S^2x$, hence $x=Sx$ by injectivity,
+and every such $v$ must equal $x$.
+
+Now $x\in D$ by (1) and it lies in every $a$-power cylinder.
+By the finite block argument it lies in finitely many empty-head
+blocks of group $m$ and $a=A$. If all their $K_{m,j}$ have no
+isolated points, choose a block meeting $x$ and split a nonempty
+compact-coordinate clopen on a rectangle in $x$ into two nonempty
+clopens. Restrict $x$ to that block and the first of these clopens.
+This gives a proper positive part preserved by $S$: on this block
+$A$ preserves the head and compact coordinate, and takes the block
+onto its intersection with $c_A$. This contradicts minimality.
+Hence some $K_{m,j}$ is a singleton.
+
+Conversely take this singleton and its witnesses for \eqref{open}.
+Use exact paths, $s=1$, the true markers, $d=\bigvee_i T_i x$ and
+\[
+                 x=J\wedge E((A^\ell)^*).
+\]
+This is nonzero and $Sx=x$, since removing the initial empty word
+has no effect on an infinite point. If the antecedent of (3) holds
+with $v_0>0$, then $v_0\le x$ and $T_u v_0\le v_0$ for some
+length-$\ell$ word $u$. Since $x\le c_{A^\ell}$ the word is
+$A^\ell$. Whenever $0<v\le x$ and $Sv\le v$, (1) gives
+$S^N v\le d_0\le v$ with $d_0\in D$ for large $N$.
+In the interval below $x$, elements of $D$ read regular tests on
+$A^{j\ell}$ modulo finite differences. Indeed the compact coordinate
+is a singleton, and two regular tests agree there exactly when
+their disagreement among these powers is finite. Such tests are
+eventually periodic in $j$ by finite automata. Thus $S$ acts as
+a cyclic shift on the residue table for each period.
+Since $S^N d_0\le d_0$, periodicity gives equality. Injectivity
+now yields $v=d_0$, and $Sv\le v$ forces the nonempty residue
+table to be full. Hence $v=x$. Applying this to $v_0$ gives
+$P(x',v_0)$ as required.
+
+The sentence therefore expresses $e\in y'''$. All words and
+finite paths in the reduction are computed from $e$ and the chosen
+cycle. This proves Theorem~\ref{main}.
+
+\begin{thebibliography}{9}
+\bibitem{pip} N. Pippenger, Regular languages and Stone duality,
+\emph{Theory of Computing Systems} \textbf{30} (1997), 121--134.
+\href{https://scholarship.claremont.edu/hmc_fac_pub/248/}{Author copy}.
+\end{thebibliography}
+\section*{Disclosure and acknowledgment}
+RAY proposed the research questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the
+literature, drafted the manuscript and checked proofs and examples.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

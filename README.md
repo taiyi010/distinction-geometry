@@ -4,6 +4,10 @@ Research initiated by RAY
 Mathematical development and manuscript preparation by OpenAI's ChatGPT  
 December 2026
 
+[Second collection](INDEX.md) · [Run the second collection checks](verify_v2.py)
+
+## First collection
+
 How much mathematical structure can we recover by observing which questions a premise settles? The first three papers study this question through distances, Boolean algebras and probability laws. The fourth is a separate problem in group theory. It asks how close a probability can stay to all its translates.
 
 These are independent research preprints. Each PDF and its matching LaTeX source contain the mathematical arguments, proofs, references and a disclosure of AI involvement. The manuscripts have not undergone external peer review. This collection is independent of OpenAI and carries no institutional endorsement.
