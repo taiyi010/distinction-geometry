@@ -1,0 +1,7 @@
+R06b ordered lists OK, 164 graphs, 272728 candidate lists
+R04 joint profiles OK, 1725 words, 964808 cylinder images, 961 profile comparisons, 39 one-step caps
+R02 mixture obstructions and adaptive decoding OK, 9 pairs
+R07 marked quotients OK, 1 to 6 pairs
+R12 three-point perturbations OK, 4096 pairs
+R13 interval bounds and edge toggles OK, 64 graphs
+R14 local meet and join alphabets OK, arities 2 to 16
