@@ -1,76 +1,59 @@
 # Quantitative Reconstruction of Formal Theories
 
-Research initiated by RAY  
-Mathematical development and manuscript preparation by OpenAI's ChatGPT  
-December 2026
+**Revised edition · December 2026** &nbsp; / &nbsp; 13 preprints &nbsp; / &nbsp; 171 pages
 
-[Second collection](INDEX.md) · [Run the second collection checks](verify_v2.py)
+How many different statements fit in a short sentence? If we forget which question a premise settled, can the pattern of agreements still reveal the original algebra? These papers study the information retained by a length bound, a probability law or an unlabelled relation.
 
-## First collection
+[Revision notes](revised/README.md) · [Find an earlier paper](INDEX.md) · [Run the checks](revised/README.md#reproduction)
 
-How much mathematical structure can we recover by observing which questions a premise settles? The first three papers study this question through distances, Boolean algebras and probability laws. The fourth is a separate problem in group theory. It asks how close a probability can stay to all its translates.
+## Three starting points
 
-These are independent research preprints. Each PDF and its matching LaTeX source contain the mathematical arguments, proofs, references and a disclosure of AI involvement. The manuscripts have not undergone external peer review. This collection is independent of OpenAI and carries no institutional endorsement.
+**Counting statements.** In [R06b](revised/R06b-budgets.pdf), let $S(n,q)$ count first-order meanings expressible with at most $n$ symbols and $q$ quantifiers, with equality and a single binary relation. The paper proves the following uniform estimate for large budgets.
 
-## Papers and proofs
+$$
+\log(1+S(n,q))\asymp \min\{n,2^{q^2}\}.
+$$
 
-| Paper | PDF | Complete source |
-| --- | --- | --- |
-| 1. A density metric on first-order theories from shortest representatives | [8 pages](01_theory_metric.pdf) | [LaTeX](01_theory_metric.tex) |
-| 2. Reconstructing Boolean algebras from collinear triples in completions of decision metrics | [10 pages](02_boolean_reconstruction.pdf) | [LaTeX](02_boolean_reconstruction.tex) |
-| 3. Sharp detection of total variation oscillation by clopen restrictions | [7 pages](03_clopen_restrictions.pdf) | [LaTeX](03_clopen_restrictions.tex) |
-| 4. Sharp total variation bounds for almost invariant probabilities on C₂ ∗ H | [6 pages](04_free_product.pdf) | [LaTeX](04_free_product.tex) |
+The onset of exponential growth is near $\sqrt{\log_2 n}$. Describing a typical class within the length budget takes linearly many quantifiers. [R06](revised/R06-growth.pdf) changes the equivalence relation to provable equivalence over a theory and studies signed quantifier runs.
 
-### 1. How far apart are two theories?
+**Forcing a unique geometry.** [R12](revised/R12-rigidity.pdf) starts with $m$ points in a specified family of Boolean disagreement spaces. How many points in total force a unique representation by weighted binary cuts? For $m=6$ the worst case is 77. For all $m\ge6$ it is $5\cdot 2^{m-2}-3$.
 
-[Section 2](01_theory_metric.tex#L96) uses the shortest sentence distinguishing two theories to bound their distance from below. [Section 3](01_theory_metric.tex#L198) proves infinite Hausdorff dimension for the space of complete extensions of a consistent computably axiomatizable extension of ZF in this metric. [Sections 4–5](01_theory_metric.tex#L320) give a criterion for total variation convergence. Whether the ZFC decision rate converges under this sampling rule remains open here.
+**Recovering an operation.** [R14](revised/R14-crossing.pdf) forgets an entire table except for which pairs of columns realize all four binary patterns. Under a separation axiom, the resulting graph defines the Boolean order and modal operator with three variable names. Naming the result of a binary meet or join takes four.
 
-### 2. Can a ternary relation recover the algebra?
+## Papers by subject
 
-For a countable atomless Boolean algebra with positive mass on every element, the mixed completion records enough information in its unordered collinear triples to recover the original algebra. [Sections 2–4](02_boolean_reconstruction.tex#L72) give the reconstruction, including which one-sided case uses ordered betweenness. [Sections 5–7](02_boolean_reconstruction.tex#L209) address weights, uniqueness of cuts and finite tests. The finite questions depend on the support.
+### Logic, syntax and computability
 
-### 3. When do local observations detect global changes?
+| Preprint | Length | Source |
+| --- | ---: | --- |
+| [R06b · Quantifier budgets and the growth of first-order equivalence classes](revised/R06b-budgets.pdf) | 9 pp. | [TeX](revised/R06b-budgets.tex) |
+| [R06 · Exponential growth gaps for quantifier fragments over set theory](revised/R06-growth.pdf) | 15 pp. | [TeX](revised/R06-growth.tex) |
+| [R01 · Distances and information in laws of shortest sentences](revised/R01-theory-laws.pdf) | 15 pp. | [TeX](revised/R01-theory-laws.tex) |
+| [R05 · Realization and recoding of shortest-sentence laws](revised/R05-grammars.pdf) | 17 pp. | [TeX](revised/R05-grammars.tex) |
+| [R11 · Presentations and quantifier fragments for languages and Boolean algebras with prefix maps](revised/R11-prefixing.pdf) | 14 pp. | [TeX](revised/R11-prefixing.tex) |
 
-[Sections 1–4](03_clopen_restrictions.tex#L50) characterize the families of clopens that detect convergence. They must cover the space, and for each finite clopen partition some one member must meet every cell. In the [three-region example](03_clopen_restrictions.tex#L369), the detection constant at half escape rises from 2/5 to 7/16 if all pointwise subsequential limits lose the same mass. [Section 7](03_clopen_restrictions.tex#L442) interprets restriction as adding axioms.
+### Geometry and reconstruction
 
-### 4. How much overlap survives translation?
+| Preprint | Length | Source |
+| --- | ---: | --- |
+| [R12 · Sharp bounds for rigid extensions inside Boolean disagreement spaces](revised/R12-rigidity.pdf) | 15 pp. | [TeX](revised/R12-rigidity.tex) |
+| [R14 · Reconstructing modal algebras from crossing graphs with few variables](revised/R14-crossing.pdf) | 12 pp. | [TeX](revised/R14-crossing.tex) |
+| [R02 · Reconstructing Boolean algebras from decision metrics](revised/R02-decision-metrics.pdf) | 11 pp. | [TeX](revised/R02-decision-metrics.tex) |
+| [R07 · Boolean betweenness, disjoint labels and local comparisons](revised/R07-betweenness.pdf) | 16 pp. | [TeX](revised/R07-betweenness.tex) |
+| [R10 · Recovering a Boolean algebra from unlabelled rectangle parities](revised/R10-rectangles.pdf) | 7 pp. | [TeX](revised/R10-rectangles.tex) |
 
-For finite H of order m ≥ 3, [Sections 1–3](04_free_product.tex#L40) compute the optimal overlap on every word ball when all nonidentity elements of each factor have length one. For C₂ ∗ C₃ the unrestricted one-step total variation infimum is 1/7 and is unattained. [Section 4](04_free_product.tex#L279) gives an exact one-step formula for support budgets N ≥ ⌈3m/2⌉.
+### Probability, sampling and group actions
 
-## Reproduce the finite checks
+| Preprint | Length | Source |
+| --- | ---: | --- |
+| [R03 · Total variation under restrictions and batched queries](revised/R03-restrictions.pdf) | 14 pp. | [TeX](revised/R03-restrictions.tex) |
+| [R13 · Identifying countable graphs by finite sampling laws on a prescribed mass list](revised/R13-sampling.pdf) | 13 pp. | [TeX](revised/R13-sampling.tex) |
+| [R04 · Variation and distortion for translations of C₂ ∗ H](revised/R04-translations.pdf) | 13 pp. | [TeX](revised/R04-translations.tex) |
 
-Download the complete directory. Run the following command in it with Python 3.9 or later. Only the standard library is used. The checks run offline.
+## How to read the results
 
-```sh
-python3 verify.py
-```
+The ordinary fixed-syntax ZFC decision-rate limit remains open here. The grammar constructions allow explicit changes to the cost of a sentence. The graph-sampling results use exact probabilities on a prescribed mass list. The arithmetic applications of R14 require the stated external soundness and reflection assumptions.
 
-The runner first compares the distributed files with [SHA256SUMS](SHA256SUMS). It runs each program with assertions enabled and compares the combined output with [expected.txt](expected.txt). A successful run ends with `All four finite checks match the release record.` The checks detect changes in the tested arithmetic and examples. The general theorems require the proofs in the papers.
+Research initiated by **RAY**. Mathematical development and manuscript preparation by **OpenAI's ChatGPT**. These independent preprints have not undergone external peer review. They carry no institutional endorsement.
 
-| Program | Scope of the recorded run |
-| --- | --- |
-| [check_boolean.py](check_boolean.py) | Papers 1–2. Finite identities on 2–5 atoms, 4,080 ordered row pairs, polarization and inversion tests, and 127 triangular questionnaires. |
-| [check_restrictions.py](check_restrictions.py) | Paper 3. A rational grid of 60,750 overlap cases, the three-region constants and 510 parity projection masks. |
-| [check_free_product.py](check_free_product.py) | Paper 4. Checks 55,296 endpoint cases for K = 2,…,25 and radii 1,…,48, plus 32,284 support cases for m = 3,…,75 and ⌈3m/2⌉ ≤ N ≤ 500. |
-| [forest.py](forest.py) | Paper 4. Run with argument `18` for C₂ ∗ C₃. At N = 18 the enumeration has 45,906 forest signatures. Arbitrary weights on at most N points and uniform weights on exactly N points are reported separately. The uniform column is supplementary. |
-
-The finite programs do not decide provability, test atomlessness or certify limiting arguments. No proof assistant is required or claimed.
-
-## Build the PDFs
-
-Use a TeX distribution with pdfLaTeX, the AMS packages, geometry, hyperref, booktabs and microtype. The bibliography is included in each source. Run the following in a separate build directory to keep the distributed copies intact.
-
-```sh
-mkdir -p build
-cp *.tex build/
-cd build
-for paper in *.tex
-do
-  for pass in 1 2 3
-  do
-    pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode "$paper" || exit 1
-  done
-done
-```
-
-Pagination and PDF checksums may vary across TeX distributions.
+The 20 earlier papers remain at their original paths for citation and reproduction. Use the **R** versions above for current statements, proofs and qualifications. [Earlier editions and section map](INDEX.md)
