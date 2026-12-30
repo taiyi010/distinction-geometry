@@ -2,23 +2,23 @@
 
 **Revised edition · December 2026** &nbsp; / &nbsp; 13 preprints &nbsp; / &nbsp; 171 pages
 
-How many different statements fit in a short sentence? If we forget which question a premise settled, can the pattern of agreements still reveal the original algebra? These papers study the information retained by a length bound, a probability law or an unlabelled relation.
+How many distinct claims can short sentences express? Can we recover a logical operation after erasing the table that defined it? These papers study how much information survives when we keep only lengths, probabilities or relations.
 
-[Revision notes](revised/README.md) · [Find an earlier paper](INDEX.md) · [Run the checks](revised/README.md#reproduction)
+[All 13 papers](#papers-by-subject) · [Revision notes](revised/README.md) · [Find an earlier paper](INDEX.md) · [Run the checks](revised/README.md#reproduction)
 
 ## Three starting points
 
-**Counting statements.** In [R06b](revised/R06b-budgets.pdf), let $S(n,q)$ count first-order meanings expressible with at most $n$ symbols and $q$ quantifiers, with equality and a single binary relation. The paper proves the following uniform estimate for large budgets.
+**What can one more quantifier buy?** [R06b](revised/R06b-budgets.pdf) counts first-order sentences up to logical equivalence, using equality and one binary relation. Let $S(n,q)$ count the classes expressible with at most $n$ symbols and at most $q$ quantifier occurrences. For each fixed index encoding in the paper, Theorem 1.1 gives a uniform estimate for large $n$ and $q$.
 
 $$
-\log(1+S(n,q))\asymp \min\{n,2^{q^2}\}.
+\log(1+S(n,q))\asymp \min(n,2^{q^2}).
 $$
 
-The onset of exponential growth is near $\sqrt{\log_2 n}$. Describing a typical class within the length budget takes linearly many quantifiers. [R06](revised/R06-growth.pdf) changes the equivalence relation to provable equivalence over a theory and studies signed quantifier runs.
+For example, take $n=2^{t^2}$ as the integer $t$ grows. With $t-1$ quantifiers the number of classes grows subexponentially in $n$. With $t$ it grows exponentially. [R06](revised/R06-growth.pdf) studies what happens when equivalence is measured by provability over a theory.
 
-**Forcing a unique geometry.** [R12](revised/R12-rigidity.pdf) starts with $m$ points in a specified family of Boolean disagreement spaces. How many points in total force a unique representation by weighted binary cuts? For $m=6$ the worst case is 77. For all $m\ge6$ it is $5\cdot 2^{m-2}-3$.
+**When do distances determine a unique geometry?** In [R12](revised/R12-rigidity.pdf), each distance is the sum of the weights of binary cuts that separate two points. Different weights can give the same distances. Start with six points in one of the Boolean disagreement spaces studied there. In the worst case it takes 77 points in total to force unique weights on the enlarged set. For $m\ge 6$ starting points the sharp bound is $5\cdot 2^{m-2}-3$.
 
-**Recovering an operation.** [R14](revised/R14-crossing.pdf) forgets an entire table except for which pairs of columns realize all four binary patterns. Under a separation axiom, the resulting graph defines the Boolean order and modal operator with three variable names. Naming the result of a binary meet or join takes four.
+**Can we recover an operation after erasing its table?** Keep only the pairs of columns in a binary table that exhibit all four patterns, 00, 01, 10 and 11. Flipping an entire column leaves that information unchanged. Yet for the modal tables in [R14](revised/R14-crossing.pdf), under a separation axiom, three variable names suffice to define the Boolean order and modal operation on the observed vertices. Defining the graph of binary meet or join takes exactly four.
 
 ## Papers by subject
 
