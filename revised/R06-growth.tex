@@ -1,0 +1,1151 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Exponential growth gaps for quantifier fragments over set theory},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Growth over set theory}
+\fancyhead[R]{\small\sffamily\color{teal}R06}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Nat}{\mathbb N}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\Lev}{\mathcal L}
+\newcommand{\sat}{\operatorname{Sat}}
+\newcommand{\hole}{\square}
+\newcommand{\bit}{\operatorname{bit}}
+\newcommand{\TV}{\operatorname{TV}}
+\title{Exponential growth gaps for quantifier fragments over set theory}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R06\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Exponential growth gaps for quantifier\\fragments over set theory\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+Fix a consistent computably axiomatizable extension of ZF and charge
+unary de Bruijn indices. We count equivalence classes of formulas by
+the length of a shortest representative in a specified fragment.
+With at most $s$ runs of signed unbounded quantifiers per path,
+open classes have an exponential growth rate $\alpha_s$. Guarded
+quantification and the number of free variables are unrestricted.
+For a constant $c$ independent of $s$, sentences with $s+c$ runs
+already have lower exponential rate strictly above $\alpha_s$.
+The rates increase to the full sentence rate. The proof cuts at
+the first possible change of quantifier and uses the growth gap
+at the preceding level to control large lists of free variables.
+For consecutive blocks in the printed tree we also give a finite
+budget estimate. Outside an exponentially small fraction of sentence
+classes, every nearly shortest representative contains linearly many
+disjoint paths exceeding any prescribed fixed block depth.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Revises preprint 06\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{Two measures of quantifier complexity}
+
+Fix a consistent computably axiomatizable theory $T$ extending $\ZF$ in
+the language of membership. No soundness assumption is imposed. Write
+formulas in prefix notation with unit costs for
+\[
+ \in,\quad =,\quad\neg,\quad\land,\quad\lor,\quad
+ \leftrightarrow,\quad\exists,\quad\forall,\quad S,\quad 0.
+\]
+Each quantifier occupies one place. The term $x_i=S^i0$ selects position
+$i$ on the stack, starting at zero with the nearest binder. Open formulas
+read the remaining positions from an external assignment. Equivalence
+means agreement in every model of $T$ at every assignment. For sentences
+this is provable equivalence by completeness. Let $N(n)$ count sentence
+classes with a representative of length at most $n$.
+
+A \emph{guarded node} denotes one of the literal patterns
+\[
+ \exists x\,(x\in y\land F),\qquad
+ \forall x\,(\neg(x\in y)\lor F),
+\]
+including exchange of the two Boolean children, with $y$ an older
+variable. We may contract any such pattern to one unary node reading
+the parameter $y$, keeping the full printed cost. Other quantifiers
+are called unbounded. Read a downward path starting with positive
+sign. Negation reverses the sign. At a biconditional we allow either
+retaining or reversing the sign in either child. The remaining nodes
+preserve it. Record the unbounded quantifiers, dualizing those reached
+with negative sign. A run is a maximal constant part of this record.
+Write $\Lev_s$ for formulas admitting contractions with at most $s$
+runs along every path for \emph{every} allowed choice of signs.
+Changing the entry sign exchanges both quantifier types throughout a
+path, preserving its run count. Hence the bound is hereditary for
+subtrees of the contracted tree. Write $A_s(n),C_s(n)$
+for the counts of open formulas and of sentences, respectively, up to
+equivalence with a representative in $\Lev_s$ of length at most $n$.
+Open counts include sentences.
+
+\begin{theorem}\label{gap}
+The limits
+\[
+ \beta=\lim_{n\to\infty} N(n)^{1/n},\qquad
+ \alpha_s=\lim_{n\to\infty} A_s(n)^{1/n}\quad(s\ge0)
+\]
+exist. There is an integer $c\ge1$ depending only on $T$ and the
+syntax such that, for every $s\ge0$,
+\[
+ 1<\alpha_s<\liminf_{n\to\infty} C_{s+c}(n)^{1/n}
+ \le \alpha_{s+c}<\beta\le 10.
+\]
+Moreover,
+$\sup_s\alpha_s=\sup_s\liminf_n C_s(n)^{1/n}=\beta$.
+\end{theorem}
+
+The length bound and the run bound apply to the same representative.
+A low-level definition of unrestricted length alone does not
+qualify a class for this count. The theorem gives a uniform bound on the
+number of levels needed for a strict increase. It leaves the
+comparison of adjacent levels open.
+
+For the second result use the uncontracted syntax tree. A block is
+a nonempty maximal consecutive string of identical quantifiers on
+a path. A Boolean node interrupts a block. Delete $t$ quantifier
+nodes and incident edges in the tree, retaining all references in
+the original formula. A deletion is solely a way of measuring the
+tree. Let $M(n,d,t)$ count sentence classes with a representative of
+length at most $n$ for which deleting \emph{at most} $t$ such nodes
+leaves at most $d$ blocks on each downward path of each component.
+Put $E_0(x)=x$ and $E_{i+1}(x)=2^{E_i(x)}$.
+
+\begin{theorem}\label{budget}
+There are positive integers $c_1,c_2,c_3$ depending only on $T$ and
+the syntax such that, with $k=c_1(d+1)^2$ and $L=E_{d+1}((k+d+c_2)^6)$,
+\[
+ n\ge L^3,\qquad t+u+1\le\frac{n}{c_3(d+1)^2 L}
+ \quad\Longrightarrow\quad
+ \frac{M(n+u,d,t)}{N(n)}\le\exp(-n/(4L))
+\]
+for nonnegative integers $d,t,u$. In particular, for each fixed $d$
+there is $\epsilon>0$ such that, except for a fraction at most
+$e^{-\epsilon n}$ of the classes in the ball of radius $n$, every
+representative of length at most $(1+\epsilon)n$ has at least
+$\epsilon n$ vertex-disjoint downward segments each with more than
+$d$ blocks, for all sufficiently large $n$.
+\end{theorem}
+
+The two bounds measure different features of the tree. A deep alternating chain of
+guarded quantifiers may use no unbounded run at all. The second
+theorem permits separated violations and compares two finite budgets
+directly. Throughout, logarithms without subscripts are natural.
+
+\paragraph{Context.}
+Bendkowski \cite{bend} studies asymptotic densities for syntactically
+counted sentences of set theory. Here each element of the Lindenbaum
+algebra receives one vote. Work on succinctness compares the lengths
+of equivalent formulas in different fragments, for instance on linear
+orders \cite{grohe}. Our estimates concern the fraction of an entire
+semantic ball admitting a short expression in a fragment. The
+self-referential argument below belongs to the tradition of flexible
+predicates \cite{kripke}. Compare also the universal extension
+phenomenon in \cite{hw}. We use compatibility with every consistent
+condition in a fixed complexity range, with no demand that the
+witnessing models form an extension chain. Short partial truth
+definitions have an extensive proof-theoretic literature, e.g.\
+\cite{truth}. We give the required cost estimates in this syntax.
+
+\section{A test chosen inside the model}
+
+We write $\bar a$ for a standard natural number specified by a
+numeral predicate in set theory. Thus an expression such as
+$J_s(\bar a)$ abbreviates an existential binding with that predicate.
+Truth constants in auxiliary syntax are evaluated directly. When
+a formula using them must occur in a proof or printed sentence,
+expand them to $\forall x\,(x=x)$ and its negation. This adds at
+most one run on any path and does not change the syntax being
+counted.
+
+\begin{lemma}\label{choice}
+For fixed $s$ there is a satisfaction formula for $\Lev_s$ correct
+in $\ZF$ instance by instance for standard codes and arbitrary
+assignments. There is a formula $J_s(v)$ with at most one output,
+a natural number, in each $T$-model, such that for any standard
+$\Lev_s$ sentence $\delta$ consistent with $T$ and any standard $a$,
+\[
+ T+\delta+J_s(\bar a)\quad\text{is consistent}.
+\]
+We may also include as conditions the existential closures of arbitrary
+finite Boolean combinations of $\Lev_s$ formulas. Both the test and
+selector have printed length $O_T(s+1)$ and at most $s+c_*$ signed
+runs for some $c_*$ independent of $s$. Auxiliary truth constants
+are allowed in the input syntax of the tests.
+\end{lemma}
+
+\begin{proof}
+Mark an admissible contraction, finding one by finite search if
+needed. Expand biconditionals and push signs inward for purposes of
+testing truth only. Every path of the expanded formula has at most
+$s$ unbounded runs. It fits the same alternating pattern of length
+$s+1$ starting existentially, allowing initial and terminal empty
+blocks. A prefix can be collected with this pattern, leaving a bounded
+matrix. Indeed, independent bound variables of the two children of a
+conjunction or disjunction can be renamed and their matching blocks
+merged, with empty blocks padded by dummy variables. An unbounded
+quantifier joins its own block. For a bounded universal quantifier
+outside an existential block use Collection in the form
+\[
+ \forall u\in b\,\exists x\,\psi(u,x)
+ \ \longleftrightarrow\
+ \exists X\,\forall u\in b\,\exists x\in X\,\psi(u,x).
+\]
+One set can contain all needed components of a finite tuple of
+witnesses by collecting tuples and taking their ranges. Move a bounded
+existential into the first existential block, leaving its guard in the
+matrix. For universal first blocks use the dual operations. These
+steps induct on the available pattern length and, at fixed length,
+on the formula. More precisely, assign each unbounded quantifier
+the earliest compatible slot weakly after that of its predecessor.
+A switch forces the next slot. Under a guard one first normalizes
+the child. After Collection the new bounded quantifiers surround
+only the suffix following the collected block, so the induction
+on pattern length applies. At length zero the expression is already
+bounded. All transformations are effective on standard codes.
+An extra existential closure needs at most one more block.
+
+A bounded matrix is evaluated in a transitive set containing the
+entries of the finite assignment, using set-sized satisfaction. Bounded
+absoluteness gives the required standard instances. For each prefix
+block quantify one tuple of the indicated length. The formula handling
+a block can pass one coded state (remaining syntax and extended
+assignment) to one occurrence of the next formula. For example,
+an existential step has the form
+$\exists p'\,(\operatorname{Next}(p,p')\land\sat_{j-1}(p'))$,
+where $\operatorname{Next}$ accepts exactly the states obtained
+by adjoining any tuple for the next block. The universal clause
+requires the remaining test at every such state. The state includes block
+data, and the new input is always the nearest variable. Each layer
+costs a constant even with unary indices. The initial conversion,
+syntax check and reading of the bound $s$ cost $O(s+1)$.
+On a path following the recursive calls, only the tuple quantifiers
+are met. For a universal step the implication is written as a
+disjunction with the negated transition test. A path leaving the
+recursion enters one fixed formula for the transition or for bounded
+truth. Thus the signed run count is at most $s+O(1)$, even counting
+all quantifiers as unbounded in the checking formula.
+
+Use the parameterized diagonal lemma to make $J_s(v)$ assert that
+the least eligible record has output $v$. A natural number codes
+a record consisting of a condition $\delta$ in the stated format,
+an output $a$ and a $T$-proof of $\delta\to\neg J_s(\bar a)$.
+Include finite computation witnesses for enumerated axioms.
+Eligibility requires a valid record and a positive truth test on its
+condition. For the length argument, give each syntax symbol a
+fixed-width binary code. In the template with an extra parameter
+$p$, use a fixed arithmetic operation to compute the code obtained by
+binding the parameter of the template coded by $p$ to its own numeral.
+Then bind $p$ to the actual template code by an existential quantifier
+and its numeral predicate. A binary numeral predicate of $l$ bits
+takes $O(l+1)$ symbols by successive doubling and addition of a bit,
+each intermediate value reading only its predecessor, starting from
+the desired output and specifying predecessors inwards. This avoids
+copying the numeral at every reference. The correctness check and
+minimality use a fixed number of copies of the test, so the length
+bound persists. A numeral can use the recursive clause
+$\exists y\,(D_b(y,x)\land U(y))$, where $D_b$ asserts
+$x=2y+b$ on naturals and $U$ describes the preceding numeral.
+This adds only a bounded number of runs along any path, independently
+of the bit length. The proof verification, code substitution and
+least-record conditions use fixed formulas around the tests. A path
+enters at most one copy of a test. This gives the asserted uniform
+additive run allowance for $J_s$.
+
+If compatibility fails, a standard record excluding the specified
+output is eligible in a model of $T+\delta$. The least eligible
+record is then bounded by a standard integer, hence standard too.
+Its possibly different condition is true there by the test. Its
+proof is genuine, so the model excludes the very output it gives.
+This contradiction proves the assertion.
+\end{proof}
+
+For a list of $l$ Boolean expressions, merge adjacent pairs in
+rounds, passing an unpaired expression to the next round. In round
+$j\ge1$ merge by
+\[
+                    U\leftrightarrow (b_j\land V).
+\]
+The same control bit is used throughout a round. As a function of
+all the bits the result determines the entire list of original truth
+values. At the last merge the two settings return $\neg U$ and
+$U\leftrightarrow V$, determining both children as functions of the
+earlier bits. Continue down the tree. There are at most $l/2^j+1$
+merges in round $j$, and at most $\lceil\log_2 l\rceil$ rounds.
+
+\begin{lemma}\label{base}
+The limit $\beta$ in Theorem~\ref{gap} exists, $1<\beta\le10$,
+and $\sup_s\liminf_n C_s(n)^{1/n}=\beta$. Each $\alpha_s$ exists
+and exceeds one.
+\end{lemma}
+\begin{proof}
+Fix one representative of length at most $m$ of each of the $N(m)$
+sentence classes. Encode words of length $l$ on this alphabet by the
+merge tree with $b_j$ the open atom $x_j=x_0$. Each merge adds $j+5$
+symbols. In an outer conjunction require these equality bits to equal
+the corresponding bits of one output of Lemma~\ref{choice}, using a
+level high enough for the alphabet. Existentially close the stack.
+Every desired bit vector is realizable with any consistent letter
+truth pattern, since the domain has at least two elements. The
+output is unique, so all qualifying assignments read identical bits.
+If two words differ at one position, take a consistent pattern
+distinguishing those two letters and then a control vector separating
+the words. The resulting sentences differ in one model.
+
+The total cost is at most $(m+7)l+O_m((1+\log l)^4)$, since
+$\sum_{j\ge1}(j+5)2^{-j}=7$. The outer test can use one selector
+formula and a conjunction of bit tests with numeral predicates for
+$j$. Even a chain of $j+1$ existentially quantified successive ordinals
+with a conjunction of local successor tests suffices. This entire
+construction has a fixed run bound depending on $m$ alone. Thus the
+lower exponential rate of some $C_s$ is at least $N(m)^{1/(m+7)}$.
+Indeed for every sufficiently large budget one may take the largest
+$l$ for which the displayed upper cost bound fits, so $l/n$ tends
+to $1/(m+7)$. Take $m$ along a subsequence realizing the upper rate
+of $N$. Two distinct letters already give a rate above one, for
+example $\forall x\,(x=x)$ and its negation. The strings for complete
+formulas are prefix-free, so at most $10^n$ of them have length
+at most $n$.
+
+For the open rate fix $s$ and choose one representative for each
+class counted by $A_s(m)$. Its set of free positions $D$ satisfies
+$\sum_{i\in D}(i+1)\le m$. In particular $|D|\le\sqrt{2m}$, and the
+number of possible sets is at most
+\[
+ e^{tm}\prod_{j\ge1}(1+e^{-tj})\le e^{tm+1/t}=e^{2\sqrt m}
+ \qquad(t=m^{-1/2}).
+\]
+Keep a largest family with identical $D$, and rename this common set
+in order to positions $0,\ldots,q-1$. This preserves distinctness,
+since every assignment to the old positions can be reproduced.
+Use $x_{q+j}=x_q$ for control $j$. The new controls are free and
+independent, so a distinguishing assignment for any differing letter
+extends to one separating the merged words. No closure is needed.
+All words remain at level $s$ since the added gates are Boolean.
+Each merge costs $2q+j+5$, giving
+\[
+ \liminf_n A_s(n)^{1/n}\ge
+ \exp\!\left(\frac{\log A_s(m)-2\sqrt m}
+                        {m+2\lceil\sqrt{2m}\rceil+7}\right)
+\]
+whenever the numerator is nonnegative. Directly using the two letters
+$x_0=x_0$ and $\neg(x_0=x_0)$ with the same controls gives a lower
+rate greater than one even for $s=0$. Passing to a subsequence
+realizing the upper rate now proves existence.
+\end{proof}
+
+Two finite upper bounds follow from the word constructions. For
+$m\ge1$ they give
+\[
+ N(m)\le\beta^{m+7},\qquad
+ A_s(m)\le e^{2\sqrt m}\alpha_s^{m+2\lceil\sqrt{2m}\rceil+7}.
+\]
+The second inequality is automatic when $A_s(m)\le e^{2\sqrt m}$.
+
+\section{Critical weights and one-hole contexts}
+
+For an integer $c$ to be fixed uniformly below put
+\[
+ \gamma_s=\liminf_n C_{s+c}(n)^{1/n},\qquad R_s=1/\gamma_s.
+\]
+By Lemma~\ref{base} we can require $c$ large enough that
+$1<\gamma_0\le\gamma_s\le\beta$. We will prove $\alpha_s<\gamma_s$
+by induction on $s$. Fix $s$ and write $R=R_s$ for this step.
+An object of cost $m$ has weight $z^m$. A series over semantic classes
+uses one term per minimum cost. We may count a class once at
+\emph{each attainable cost} instead. At $0<z<1$ this increases the
+series by at most the factor $(1-z)^{-1}$. We specify when the
+attainable-cost convention is important.
+
+The width at a subtree is the number of distinct stack positions
+read free relative to its entrance, including parameters in
+contracted guards. Width decreases weakly going to a Boolean child
+and increases by at most one going to a quantifier child.
+For an ordered list $a_0<\cdots<a_{q-1}$ of nonnegative positions put
+\[
+                 w(a)=\sum_{i<q}(a_i-i).
+\]
+For fixed $q$ there are at most $p(j)$ lists of cost $j$,
+where $p$ is the partition number, since the differences are
+nondecreasing. We will use
+$\sum_{j\ge0}p(j) z^j=\prod_{i\ge1}(1-z^i)^{-1}<\infty$ for $0<z<1$.
+
+A context has one hole. At that hole a list $a$ connects the first
+$q$ external positions of a test formula $X$ to the indicated stack
+positions. We write $C[X]$ for this substitution, with internal
+bindings preserved. For width purposes the list reads all $q$ positions,
+even if a particular test ignores some of them. Charge the context
+its printed symbols outside
+the hole plus $w(a)$. Its level bound applies on all paths ending
+either at the hole or elsewhere. For a fixed test level $t$ identify
+contexts of the same $q$ if all fillings by $\Lev_t$ formulas on the
+first $q$ positions give equivalent outputs. Allow truth constants anywhere in auxiliary test formulas, at zero run cost. Lists at the holes need not be identical. A Boolean
+context has a purely Boolean path to the hole, with $q=0$.
+Its values at the two constants determine its effect pointwise on
+any Boolean input, even one sharing variables with the side branches.
+
+\begin{lemma}\label{sum}
+At $R$ the following series converge, including with attainable costs.
+\begin{enumerate}
+\item $F$ for all open $\Lev_s$ classes.
+\item $B$ for Boolean contexts at this level.
+\item $P_h^t$ for contexts at this level with $q\le h$, for
+any fixed $h$ and $0\le t\le s+1$, subject to the following
+additional requirement. In the witnessing contraction the path
+to the hole has at most one run for every sign choice.
+\end{enumerate}
+There is no width bound on the interiors or entrances. The same
+choice of $c$ works for all $s,h,t$ in these ranges.
+\end{lemma}
+
+\begin{proof}
+For contexts fix $q$ and choose a minimum-cost representative
+from each class in a finite dictionary of distinct classes.
+For each pair choose a distinguishing test. Include a dummy test if
+necessary. Tabulate the formulas $C[X]$ for all letters and tests.
+They have at most $\max(s,1+t)\le s+2$ runs, because a path
+entering the test has traversed at most one run. A realizable
+truth vector of this
+finite table is expressed by the existential closure of its signed
+conjunction. Use $J_{s+2}$ of Lemma~\ref{choice} for these
+conditions. Its output codes a test, a vector number, and merge bits.
+
+Inside every letter fill the hole by a formula reading the selected
+test code and evaluating it via $\sat_t$ at the $q$ indicated
+arguments. Copy these arguments into $q$ fresh variables by equality
+constraints, reading each original argument just once. The cost is
+at most $\sum a_i+O_{s,t,h,T}(1)=w(a)+O_{s,t,h,T}(1)$, irrespective
+of nesting depth. The selector is interpreted by a fixed formula
+at each use. On the standard outputs of interest its reading is the
+specified test. Merge the letters using closed bit tests on the
+selector output. The $j$th bit costs $O_{s,t,h,T}(j+1)$, so the
+extra cost per letter is bounded independently of the dictionary,
+up to an additive $o(l)$ for a word of $l$ letters.
+
+Finally require that the selected vector be realized by the common
+external assignment, and existentially close it. This test may list
+all feasible vectors explicitly. Its cost depends on the dictionary
+alone. This argument is a counting proof and requires no algorithm
+for deciding which vectors are feasible. Two different words of the
+same length are distinguished by
+choosing a test and realizable vector at a differing position, then
+the merge bits. The selector makes these choices compatible with
+that vector. Every assignment satisfying the outer test in this model
+has the same vector, which proves separation after closure.
+The proof for $F$ omits the filling, and for $B$ uses just the two
+constant tests.
+
+We check the uniformity in $c$. The table can be printed in the
+outer test by a Boolean disjunction over vectors of a code check and
+a signed conjunction of its entries. All numeral tests have bounded
+run count. The common external assignment and each list of argument
+copies can be bound in one existential block apiece, regardless of
+their lengths. For instance one can copy the $q$ arguments, then
+require a tuple with these coordinates by a conjunction of coordinate
+checks. Bind the code of the test and the tuple together, and use
+a single state variable as the input to the satisfaction formula.
+This uses a fixed number of blocks outside the checks. All merges
+are Boolean. A path reaching a filled hole has used at most one run
+in the context. Inside the filling the selector and satisfaction
+test occur on separate branches. Thus every path uses at most
+$s+O_T(1)$ runs, independently even of $h$, the dictionary and the
+word length. Fix $c$ once to cover this overhead and the earlier
+lower bound on $\gamma_0$.
+
+Write $m_i$ for minimum letter costs and $b$ for the uniform extra
+cost per letter, which may depend on $s,t,h,T$. Form words with
+rational frequencies $p_i$, taking $l$ through multiples of the
+common denominator. The cost is at most
+$l(b+\sum_i p_i m_i)+o(l)$ for the fixed dictionary. Given any
+$\epsilon>0$, take the largest such multiple below
+$n/(b+\sum_i p_i m_i+\epsilon)$. The multinomial coefficient then
+bounds $C_{s+c}(n)$ from below for every sufficiently large $n$.
+Taking the lower rate and letting $\epsilon$ decrease to zero gives
+\[
+         -\sum_i p_i\log p_i\le(b+\sum_i p_i m_i)\log\gamma_s.
+\]
+By continuity take $p_i$ proportional to $R^{m_i}$. This bounds
+$\sum_i R^{m_i}$ by $\gamma_s^b$ for every finite dictionary.
+The stated convergences follow by summing over the finitely many
+possible hole arities.
+\end{proof}
+
+We use a cost rule throughout. At a cut, compress the ordered set of
+free positions used by the detached subtree to consecutive positions
+starting at zero. The saving is at least $w(a)$, since each free
+position occurs at least once and the same reduction occurs under
+internal binders. This remains true for a piece already containing
+a hole. A free position used only in its list saves the corresponding
+difference in the list cost. Cut from above downwards, compressing
+before each new cut. Then the total charged cost is at most the
+original cost. Compression preserves runs and guard legality.
+
+Only semantic recovery from a record is required. For two trees with
+the same record compare from the bottom upwards. At a context one may
+first substitute equivalent actual children under the same list,
+then compare the two contexts on one of those actual children.
+This uses the test level and the free positions of the actual
+compressed child, with the arity fixed by the parent record. No claim about the
+syntax or cost of a tree reassembled from minimal representatives is
+needed.
+
+\section{Cutting at a change of quantifier}
+
+For $s\ge1$ assume inductively that $\alpha_{s-1}<\gamma_{s-1}$.
+Let $G$ count open $\Lev_{s-1}$ classes at their attainable costs.
+Since $\gamma_{s-1}\le\gamma_s$, there is $\rho$ with
+\[
+                R<\rho<1,\qquad G(\rho)<\infty .
+\]
+Indeed any $\rho$ between $R$ and $1/\alpha_{s-1}$ works by the
+root test and the attainable-cost bound. For $s=0$ put $G=0$,
+choose any $\rho\in(R,1)$ and omit the lower-level leaves below.
+
+\begin{lemma}\label{frontier}
+For $s\ge1$, in a contracted $\Lev_s$ tree one can treat disjoint
+subtrees of
+level at most $s-1$ as individual leaves so that every remaining
+path, stopped just before such a leaf, has at most one run.
+Each such leaf retains its full cost and its set of free
+positions at the entrance.
+\end{lemma}
+\begin{proof}
+Stop at the first node on each path for which some choice of signs
+produces a second run, including that node. It is an unbounded
+quantifier. Fix a choice witnessing the switch. Every path from
+this node down starts with that quantifier. Any pattern of sign
+choices below it can be made with the fixed entering sign, with
+at most a global exchange of the two quantifier types. The last
+recorded unbounded quantifier of the preceding prefix is opposite to the first one
+in the subtree. Hence the prefix contributes at least one additional
+run to every such continuation. The subtree has level at most $s-1$.
+First stopping nodes are incomparable. When $s=0$ or $s=1$ none
+are needed.
+\end{proof}
+
+Call these whole subtrees \emph{lower-level leaves}. More generally
+allow any such marking with the stated one-run property. A marked
+tree must still have overall level at most $s$ upon opening the
+leaves. For a context its hole is always outside the marked leaves.
+Count width at every visible node, including at the entrance of a
+lower-level leaf and at the hole, ignoring the interiors of the
+marked leaves. Width still increases by at most one on each step.
+Cuts and compressions inherit the marking. Replacing a subtree by
+a hole that reads its free positions preserves ancestor widths.
+
+Use $[H]$ for a restriction to representatives admitting such a
+marking with all visible widths at most $H$. Minima and attainable
+costs are taken within the restriction. Even if a class has many
+markings at one cost, count that pair only once.
+
+\begin{lemma}\label{bw}
+For fixed $H\ge h$ the series $F[H],B[H],P_h^s[H]$ are finite
+at some $z>R$, including at attainable costs.
+\end{lemma}
+
+\begin{proof}
+For an open formula define the size of each subtree by its printed
+length after compressing its own entrance. A lower-level leaf
+uses its full compressed length. This size is unchanged by
+order-preserving renaming of external positions and decreases strictly
+down each edge. Call the subtrees with size greater than $N$ large.
+Compress the whole entrance and separately charge its list. When
+there is no large subtree the remaining possibilities are finite.
+Otherwise the tree of large subtrees has the following pieces.
+
+A branch with two large children consists of a binary connective and
+two lists to the compressed children. A terminal large subtree has
+compressed size greater than $N$. Record its semantic class and
+actual compressed cost. Its weight sum at $R$ is bounded by the tail
+of $F$ at attainable costs above $N$, tending to zero. This sum is
+continuous at $R$ from the right. For an ordinary top node, all
+children have compressed size at most $N$ and reconnect within the
+first $H+1$ positions, so there are only finitely many possibilities.
+The remaining terminals are lower-level leaves, bounded by $G(z)$.
+
+Between branches and terminals, including the initial path, cut the
+chains of nodes with just one large child into segments of $K$ steps
+followed by a remainder of fewer than $K$. Record each segment,
+including its small side trees, as a context with the list of its
+continuation. Its entrance has been compressed. By
+Lemma~\ref{frontier} the path to the new hole has at most one run.
+The actual compressed continuation is a test of level $s$. By Lemma~\ref{sum} the sum at $R$ for the
+complete segments is bounded by the tail of $P_H^s$ at costs at least
+$K$, times at most $H+1$ if we additionally record the entrance
+arity. Take $K$ so large that this is less than $1/2$. The remainder
+sum is uniformly bounded independently of $N$. For fixed $H,K,N$
+the segment sums at attainable costs are polynomials. Each small side tree, after
+compression, has at most $N$ symbols, and all its external names
+before compression come from the first $H+K$ positions. The hole
+list is bounded for the same reason.
+
+There are at most $4^{a-1}$ plane full binary trees with $a$
+terminals, $a-1$ branches and $2a-1$ sites for chains. The sum
+for each chain is bounded by the geometric series in complete
+segments times the remainder sum. Branch and external list sums
+are bounded by the partition series, with finitely many possible
+arities. Choose $N$ so large that the product bound, summed over $a$,
+converges with strict geometric margin at $R$. Explicitly, if the
+bounds for a terminal, a branch and a chain are $U_N,V,W$, the
+dependence on $a$ is bounded by
+$4^{a-1}U_N^a V^{a-1}W^{2a-1}$. Here $V,W$ can be bounded
+independently of $N$ at $R$, and $U_N\to0$. By continuity both
+geometric sums still converge for $z$ slightly larger than $R$.
+Since the total cost of a record is no larger than the source
+length and a record determines a single class, the bound applies
+first to the minimum-cost sum. The factor $(1-z)^{-1}$ then gives
+the claim for $F[H]$ at attainable costs as well.
+
+For $P_h^s[H]$ compress the entrance and cut along the path to
+the existing hole. Compare complete segments using tests of level
+$s+1$. Indeed, upon filling the original hole with any test of
+level $s$, every remaining suffix has level at most $s+1$. Paths
+that miss the test have level at most $s$, and those entering it
+have traversed at most one run. This bound does not accumulate at
+successive cuts, since we compare the two actual suffixes after
+filling the original hole. The final piece includes the original
+list, even when there are no steps left.
+
+By the tail of $P_H^{s+1}$ at $R$ the complete segment sum,
+including the bounded entrance arity factor, is less than $1/2$
+for large $K$. The final piece has bounded sum at $R$ as well.
+For right continuity, describe a segment of at most $K$ steps by
+its gates, guard parameters and final list, all drawn from bounded
+ranges after entrance compression. Record each side subtree by its
+class and attainable cost in $F[H]$, which allows arbitrary external
+positions. These data determine the cost and the value on every
+test. Thus a finite sum of products of the already controlled
+series majorizes the segment sum to the right. The strict geometric
+bound persists nearby. For $B[H]$ the same description applies with
+the two constant tests at the original Boolean hole. Every intermediate
+cut still uses $P_H^{s+1}$ with the full list of free positions of
+the remaining suffix.
+\end{proof}
+
+\section{Removing the width bound}
+
+Choose a shortest representative in the entire fragment $\Lev_s$ of
+each open class, fix admissible contractions, and mark it by
+Lemma~\ref{frontier}. All nodes and widths below refer to this
+visible tree. In particular, quantifiers internal to a lower-level
+leaf are counted only through the cost of that leaf. Use integer
+thresholds
+\[
+                 L\ge1,\qquad h>2L+4,\qquad H>h .
+\]
+Here $L$ is a local auxiliary integer unrelated to the tower in
+Theorem~\ref{budget}. Call a node high if its width is at least $h$.
+Consider the connected components of high nodes. Keep every component
+that attains width at least $H$, called a principal component. Also keep
+any other high component with at least two distinct outgoing child
+edges leading down to principal components. By Lemma~\ref{bw} we
+need consider only trees with a principal component.
+
+Let $I$ count kept components, and $Q$ count quantifier nodes in them,
+including guarded nodes. Then
+\begin{equation}\label{comp}
+                  I\le 2+2Q/(H-h).
+\end{equation}
+Indeed, except possibly at the root a high component starts with
+width exactly $h$. A principal one therefore uses at least $H-h$
+quantifiers to reach width $H$. Upon contracting high components,
+each additional kept component branches in the tree connecting the
+principal ones, giving the bound.
+
+\paragraph{Connections.}
+Contract each kept component to a vertex and retain just the tree
+joining those vertices to the root. Outside kept components any
+branching in this tree occurs at a low Boolean gate. A high component
+with two outgoing edges towards principal components would itself
+have been kept. Suppressing the other intervening vertices therefore
+leaves at most $I-1$ low branching gates and $O(I)$ edges. Call an
+edge leaving a kept component towards a further kept component a
+\emph{connecting exit} in the original tree. The same estimate gives
+$O(I)$ such exits.
+
+At each connecting exit and each child of a low branching gate
+compress the child entrance and record its list. Such entrances
+have width below $h$. On the path from there to the next branching
+gate or kept component, record the entire intervening path with
+its side trees as a single context. Its terminal list compresses
+the next entrance. Empty paths require just the already recorded
+list. All interior widths are below $H$, since every principal
+component was kept. The endpoint is low or is the entry to a high
+component at width exactly $h$. The context belongs to $P_h^s[H]$.
+
+Leave the root names unchanged. If the root lies outside the
+kept components and does not branch in the connecting tree,
+record the top path itself as a context with its original external
+positions. This includes a root in a high component that stays
+below $H$ and has just one exit towards principal components. The bound for
+$P_h^s[H]$ limits the arity at its hole, and allows arbitrary
+entrance positions. A low branching root needs just its gate and
+its child lists. A root in a kept component is handled below.
+
+Choose $0<\eta\le1/2$ small enough that $R^{1-\eta}<\rho$.
+Reserve the fraction $\eta$ of each connecting exit list cost
+for a later estimate. The sum of the remaining weights per
+connection at $R$ is bounded in terms of $h,s,T,\eta$ independently
+of $H$, by Lemma~\ref{sum} and the partition series at
+$R^{1-\eta}$. For fixed $h,H$ the same sums converge a little to
+the right by Lemma~\ref{bw}.
+
+\paragraph{Inside a kept component.}
+Use the current indices after any entrance compression, with no
+further reordering on the high paths inside it. Record quantifiers
+individually. A guarded node using the old index $j$ before binding
+gets a separate one-entry list of cost $j$. The written parameter
+is $x_{j+1}$, so the remaining cost of the guard is constant. Record individually
+the Boolean branches with two high children, the Boolean nodes with
+no high child and the gates at connecting exits. A low child at
+a nonconnecting exit of such a node or quantifier is recorded as
+an ordinary whole subtree.
+
+The remaining chains consist of Boolean nodes with one high child,
+their other children, if any, being ordinary side trees. Cut a chain
+greedily into maximal successive pieces for which the union of the
+external positions read by all side trees has size at most $h$.
+Each single side tree has width below $h$ at its entrance. Thus
+this division is possible. Record a piece as a Boolean context,
+compressing only the names in its side trees and leaving its Boolean
+input unchanged. Record an ordinary whole subtree by compressing
+its entrance. Both kinds of record use a separate list with at most
+$h$ entries and are called units, as are single guard lists. These
+ordinary subtrees and Boolean contexts belong to $F[H]$ and $B[H]$,
+respectively. In the latter count the Boolean input reads no position.
+Every visible width on the Boolean chain in this context is therefore
+at most $h$.
+
+One more type of unit is necessary. At a high lower-level leaf
+in a kept component record its full entrance list and the class
+and actual compressed cost $m$ of the leaf in $G$. Its arity $q$
+can be arbitrarily large. Each free position must occur in print,
+so $m\ge q(q+1)/2$. Ordinary atomic leaves have width at most two
+and cannot be high.
+
+Let $\Delta$ be the sum of all unit list costs and connecting exit
+list costs, \emph{plus} the compressed lengths $m$ of the high
+lower-level leaf units. Reserve the fraction $\eta$ of each summand,
+including the connecting exit reservation already made. A unit has a \emph{distant read}
+if some index on its list before compression is at least $h/2$.
+Write $P$ for the number of units with a distant read.
+
+\begin{lemma}\label{units}
+At $R$ the sum of weights for each unit site, including the charged
+fraction $1-\eta$ of the costs entering $\Delta$, has a bound
+independent of $h,H,L$. Restricting to
+units with a distant read, it has an upper bound $\tau_h\to0$
+independent of $H,L$.
+\end{lemma}
+\begin{proof}
+Consider ordinary subtree and Boolean units. Say that a position
+is essential if changing only its value can change truth in some
+$T$-model, for a Boolean unit in at least one of its two constant
+sections. In the original shortest representative every free index
+of such a piece greater than zero must be essential.
+Otherwise replace that position in the unit by its entrance
+position zero, shifting under binders. This shortens the original
+formula without changing truth or its run restriction. A guard
+still refers to an older variable. For Boolean pieces alter only
+side trees. Both sections are unchanged. Essentiality is invariant
+under the injective renamings made at previous cuts, since all
+assignments are permitted. Consequently if the compressed arity
+$q$ is at least two, its highest position $q-1$ is determined as
+the greatest essential index. Arity zero or one needs just a flag.
+
+Both unit sums are bounded by a constant times
+$(F(R)+B(R))\sum_{j\ge0}p(j)R^{j/2}$. Single guards require only a
+geometric series. A high lower-level leaf contributes at most
+\[
+ G_{\ge h}(R^{1-\eta})\sum_{j\ge0}p(j)R^{j/2}
+\]
+up to a constant, where the subscript retains attainable costs at
+least $h$. Indeed the essentiality argument applies unchanged to
+these whole subtrees. The displayed tail tends to zero by induction,
+and every such leaf has a distant read. For all other units a
+distant read either has $q\ge h/4$, hence
+compressed attainable cost at least $h/4$ for an ordinary or Boolean
+unit, or has list cost at least $h/4$. Both tails tend to zero.
+\end{proof}
+
+\begin{lemma}\label{payment}
+There are absolute constants $c_0,c'_0$ such that
+\begin{align}
+ Q&\le c_0L(P+I)+2\Delta/L,\label{Q}\\
+ \text{number of recording sites}&\le c'_0(Q+P+I+1).\label{sites}
+\end{align}
+\end{lemma}
+\begin{proof}
+At a quantifier $v$ in a kept component count the free positions
+it reads at its entrance with current index at least $h$.
+Denote their number by $a_v$. We have
+\[
+                         \sum_v a_v\le\Delta .
+\]
+For each such position follow a witness occurrence as far as its
+first unit or connecting exit. An occurrence in a guard ends in the
+guard list. For the same list entry with index $j$, ancestors
+charging to it lie on one chain, at strictly increasing indices
+between $h$ and $j$. Thus there are at most $j-h+1$ charges, paid
+by $j-i$ whenever the entry compresses to $i\le h-1$. In a high
+lower-level leaf an entry may have $i\ge h$. In general its charge
+is at most
+\[
+           (j-h+1)_+\le (j-i)+(i-h+1)_+.
+\]
+Here $x_+=\max(x,0)$. The second terms for that leaf sum to at most
+$q(q+1)/2\le m$, which explains the extra reservation. No two
+different positions at one ancestor become a single entry.
+At an exit stop, restarting with new indices in the next component.
+
+The terminal high nodes of the kept components number at most
+$P+O(I)$. Each reads an index at least $h-1$, which must reach
+a distinct distant unit or connecting exit. The number of
+two-high-child branches is therefore also at most $P+O(I)$.
+Cut at these branches, terminals and nodes with connecting exits.
+The remaining nonbranching paths number $O(P+I)$.
+Along each, group quantifiers successively in sets of $2L$, ignoring
+intervening Boolean pieces. Incomplete groups and the cut nodes
+account for $O(L(P+I))$ quantifiers. At most $P$ complete groups
+contain a distant guard or an intervening distant Boolean piece.
+In any other group choose $L$ positions of index at least $h-L$ at
+the first entrance. They must continue to the last quantifier, since
+an earlier last use on the path would be in a guard or a side
+tree at an index at least $h-L>h/2$. There is no connecting exit
+or second high child on these paths. After the first $L$ binders
+the indices are at least $h$. Thus the last $L$ quantifiers each
+contribute at least $L$ to $\sum a_v$. There are at most
+$\Delta/L^2$ such groups, contributing at most $2\Delta/L$
+quantifiers. This proves \eqref{Q}.
+
+In a greedily divided Boolean chain, two consecutive pieces together
+read more than $h$ positions. At least one has a distant read.
+Thus the number of pieces is at most twice the number of distant
+pieces plus one per chain. There are $O(Q+P+I)$ chains and the same
+bound for individually recorded gates and attached ordinary trees.
+This proves \eqref{sites}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{gap}]
+At fixed $Q,P,I$, summing all records except the reserved factor
+gives an upper bound of the form
+\[
+                 A^{Q+P+I+1}\tau_h^P D_h^{I+1}.
+\]
+Here $A>1$ depends only on $T,s$ and the syntax, and $D_h\ge1$ is
+independent of $H,L$. Indeed, plane shapes with bounded arities
+and a fixed finite set of flags cost at most a constant factor per
+site by prefix traversal. Connections contribute the $D_h$ factor
+and Lemma~\ref{units} controls all other choices. We may leave a
+factor two of slack in each of the per-site estimates, choosing
+$\tau_h>0$ still tending to zero. For fixed $h,H$ the same bound
+then holds a little to the right of $R$. This follows by continuity
+of the bounded-width series in Lemma~\ref{bw} and of the partition
+series, also for the tails in Lemma~\ref{units}. For high lower-level
+leaves choose $z$ so close to $R$ that $z^{1-\eta}<\rho$.
+
+Write $z_0=(1+R)/2$. For an actual record and $R<z<z_0$, the
+reserved weight satisfies by \eqref{Q}
+\[
+ z^{\eta\Delta}\le z_0^{\eta\Delta}
+ \le z_0^{\eta LQ/2} z_0^{-\eta c_0 L^2(P+I)/2}.
+\]
+Apply this estimate before summing independently over the sites.
+First take $L$ so large that $A z_0^{\eta L/2}<1/8$. Next put
+$D=A z_0^{-\eta c_0L^2/2}$ and take $h>2L+4$ with $D\tau_h<1/4$.
+Finally take $H$ so large that $(D D_h)^{2/(H-h)}<2$. Choose $z>R$
+sufficiently close for all the stated estimates. By \eqref{comp}
+the total weight at fixed $Q,P,I$ is at most a constant times
+$4^{-Q-P}$. Summing over $I$ adds a factor at most linear in $Q+1$.
+All records determine the original semantics by the comparison
+in Section 3. Each comparison with a context uses a compressed
+subtree of the actual marked tree, opened to give a test in $\Lev_s$.
+Boolean units instead use both constant sections, so their inputs
+can share variables with the side trees. Every original class has
+a record whose charged cost after restoring the reservation is at
+most its minimum printed length. Hence the sum of minimum-cost
+weights over all classes, including the bounded-width case, is
+finite at $z$.
+It follows that $A_s(n)=O(z^{-n})$, so $\alpha_s\le1/z<\gamma_s$.
+
+This closes the induction, with no lower-level leaves required at
+$s=0$. Since $C_j(n)\le A_j(n)$ and $C_j(n)\le N(n)$, the strict
+bound also holds at $s+c$, giving $\alpha_{s+c}<\beta$.
+Lemma~\ref{base} gives both supremum statements.
+\end{proof}
+
+\begin{corollary}
+For every fixed $s$ there is $\delta_s>0$ such that, for all
+sufficiently large $n$,
+\[
+ \frac{A_s(\lfloor(1+\delta_s)n\rfloor)}{C_{s+c}(n)}
+ \le e^{-\delta_s n}.
+\]
+In particular the same bound holds for the fraction of the
+level-$(s+c)$ sentence ball having a level-$s$ sentence within the
+larger budget.
+\end{corollary}
+\begin{proof}
+Choose $\delta_s$ so small that
+$(1+\delta_s)\log\alpha_s+2\delta_s<\log\gamma_s$.
+Take logarithms, divide by $n$ and apply Theorem~\ref{gap}.
+\end{proof}
+
+\section{A finite-budget estimate for consecutive blocks}
+
+This section uses Lemmas~\ref{choice} and~\ref{base} independently
+of the induction in Sections 3--5. Depth counts consecutive blocks
+as in Theorem~\ref{budget}.
+A formula of block depth $d$ belongs to $\Lev_d$ by making no
+contractions. For $k\ge1$ consider Boolean contexts of depth at most
+$d$ with free positions among the first $k$.
+
+\begin{lemma}\label{finiteword}
+There is an integer $b$ such that a word of $l\ge1$ such contexts $C_i$
+can be encoded by a sentence of length at most
+\[
+ H+\sum_i (|C_i|+a),\qquad H=b(k+1)^2,\quad a=b(d+1),
+\]
+injectively up to $T$-equivalence for each fixed $l$, using any
+dictionary of pairwise inequivalent contexts.
+\end{lemma}
+\begin{proof}
+Use $J_d$ with output coding $(k',e,u)$, where $e$ is a test
+formula code and $u$ a control vector. Fill holes with the closed
+bit-zero test on $u$ and merge using its higher bits.
+Their cost $O_T(d+j+1)$ per use gives total overhead $O_T((d+1)l)$
+including the rounding loss. Require externally that the output
+exists with $k'=k$, that $e$ codes an admissible open formula on
+the first $k$ positions of level $d$, and that there is a tuple
+satisfying this test and the merged expression. This uses the
+partial satisfaction formula of Lemma~\ref{choice}. Bind the
+actual $k$ variables innermost, in the prescribed stack order,
+linking them on another branch to a tuple by $k$ coordinate tests
+of cost $O_T(k+1)$ each. Use one packaged input to the satisfaction
+test. The outer cost is $O_T((k+1)^2+d+1)$.
+
+Two different words have a separating assignment in a model of $T$
+and a separating control vector by the merge argument. Replace
+the controls by the corresponding truth constants. Let $e$ code
+the conjunction of the true merged expression and the negation of
+the false one, in this order. The resulting test belongs to the auxiliary syntax for
+$\Lev_d$ and its existential closure is consistent with $T$.
+The selector realizes this code and these bits together with that
+closure. Every passing tuple in this model separates the words in
+the same direction. This proves injectivity without printing $e$
+in the word.
+\end{proof}
+
+Put $b_n=N(n)^{1/n}$. For any nonempty finite dictionary as above
+write $m$ for the largest charged letter cost $w_i=|C_i|+a$ and
+$Z=\sum_i b_n^{-w_i}$. If $n>H+m$ then
+\begin{equation}\label{stop}
+       \log Z\le \frac{m((H+m)\log b_n+\log n)}{n-H-m}.
+\end{equation}
+Indeed, if $Z>1$, choose letters independently with probabilities
+$b_n^{-w_i}/Z$, stopping as soon as the cost exceeds $n-H-m$.
+The word costs at most $n-H$ and contains at least $(n-H-m)/m$
+letters. Each stopped word thus has probability at most
+$b_n^{-(n-H-m)}Z^{-(n-H-m)/m}$. One letter count carries at least
+$1/n$ of the probability. Lemma~\ref{finiteword} bounds the
+number of words at that count by $N(n)$, yielding \eqref{stop}.
+
+\begin{lemma}\label{tower}
+If every written index is less than $k$, including bound indices,
+the depth-$d$ dictionaries of open formulas and Boolean contexts
+are finite up to equivalence. Every class has a representative
+within these restrictions of length at most $L=E_{d+1}((k+d+c_2)^6)$
+for any sufficiently large absolute $c_2$.
+\end{lemma}
+\begin{proof}
+Write $v=k+d+c_2$. A block longer than $k$ can lose all but its
+innermost $k$ binders, since the others are unread and no outer
+variable is referenced in its scope. Describe the current $k$-tuple
+by its atomic diagram. At the next stage add for each $1\le j\le k$
+the set of earlier types realized after pushing $j$ new elements
+and dropping the last $j$ entries. These data determine truth
+by induction. Express their entries using $j$ existential
+quantifiers and a previous description, negating for absence.
+This also shows inductively that the descriptions satisfy the
+same depth and index restrictions. The following upper bounds for
+type counts $t_i$ and description lengths $l_i$ suffice.
+\[
+ t_0=2^{2v^2},\quad l_0=v^5,\quad
+ t_{i+1}=2^{2v^2+kt_i},\quad
+ l_{i+1}=v^5+kt_i(l_i+k+4).
+\]
+Put $u_i=(t_i+1)(l_i+10)$. Since $l_i\ge v^5$,
+we have $1+2v^2+kt_i\le 2u_i$ and
+$l_{i+1}+10\le 4v u_i$ for large $v$. Hence
+$\log_2 u_{i+1}\le 2u_i+\log_2(4v u_i)\le4u_i$.
+Now $u_0\le2^{v^6}/8$ and $2^{x/2}\le 2^x/8$ for $x\ge6$,
+so $u_i\le E_{i+1}(v^6)/8$ by induction. A disjunction of accepting descriptions
+takes at most $u_d$ symbols, with $x_0\ne x_0$ for the empty case.
+A context with sections $F_0,F_1$ can be written as
+$F_1\leftrightarrow(\hole\lor(F_0\leftrightarrow F_1))$,
+which fits the claimed cost and uses just one hole.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{budget}]
+Take $k,L$ as in its statement. Let $W(z),V(z)$ be the minimum cost
+sums for the context and formula dictionaries of Lemma~\ref{tower}.
+By Lemma~\ref{base}, for $n$ sufficiently large $b_n$ is bounded
+away from one. Fix $z_0<1$ such that $z=(1+1/L)/b_n\le z_0$ when
+$L$ is sufficiently large and $n\ge L^3$. With the context dictionary,
+$m\le L+a\le2L$ and $H\le L$, \eqref{stop} gives $\log Z\le\log 2$
+after increasing $c_2$. Indeed the right side of \eqref{stop}
+is $O((L^2+L\log n)/n)=O(1/L)$ uniformly for $n\ge L^3$.
+Each weight grows by at most a factor $e$ on passing from $1/b_n$
+to $z$ at uncharged costs. Hence
+\[
+ W(z)\le 2e\,10^a,\qquad V(z)\le z^{-1} W(z)\le10W(z),
+\]
+where $F\mapsto F\leftrightarrow\hole$ gives the middle bound.
+
+In a witnessing tree mark the $r\le t$ deleted quantifiers and
+the $p$ atoms having at least one index $\ge k$. If $r+p=0$ use
+$V$. Otherwise retain the marked sites, binary gates with marks in
+both subtrees, and every quantifier on the paths to marks. Group
+retained unmarked quantifiers in consecutive equal blocks.
+There are at most $p+r-1$ branches. To bound the number of
+unmarked blocks by $d(p+r)$, assign each such block to a first mark below it along a chosen
+path. Blocks assigned to the same mark lie in one component on
+one chain above it. Thus at most $(d+2)(p+r)$ sites remain.
+
+Above each retained site record the intervening Boolean chain and
+its side trees as one context in $W$. At a marked quantifier with
+no marks below it also record its body by $V$. All these pieces
+lie in uncut regions with small indices. Preserve the actual lengths
+of unmarked blocks. A compressed piece may read additional free
+positions, but agrees at every assignment. The two sections suffice
+for any actual continuation. Thus the record still determines the
+original sentence class.
+
+An atom with a large index has total choice weight bounded by
+$4z^{k+3}/(1-z)^2\le C z_0^k$. Unmarked block lengths contribute
+at most $1/(1-z_0)$ per site. Site types, including arities, use
+a constant alphabet and specify the plane tree in prefix order.
+Consequently the sum for fixed $p,r$, before imposing the budget,
+is bounded by
+\[
+  \exp(C'(d+1)^2(p+r+1))(C z_0^k)^p
+\]
+for constants independent of $c_1,c_2$, using the bounds on $W,V$.
+First choose $c_1$ large enough to make the ratio in $p$ at most
+$1/2$, then $c_2$ large enough for the earlier estimates. Sum over
+$p\ge0$ and $0\le r\le t$. Each class counted in the numerator
+contributes weight at least $z^{n+u}$. Hence
+\[
+ \log\frac{M(n+u,d,t)}{N(n)}
+ \le C''(d+1)^2(t+1)+u\log 10-n\log(1+1/L).
+\]
+This implies the estimate by $\log(1+1/L)\ge1/(2L)$ and a sufficiently
+large $c_3$.
+
+A valid deletion set must hit every downward segment with quantifier
+endpoints and more than $d$ blocks. Choose a segment whose starting
+node is deepest, delete its starting node and discard all segments
+intersecting the chosen one. Each discarded segment passes through
+that node by ancestry. Repetition produces vertex-disjoint segments
+and a hitting set of the same size. Conversely, any remaining violation
+can be trimmed to start and end with a quantifier, so such a hitting
+set suffices. For fixed $d$, take $t=u=\lfloor\epsilon n\rfloor$
+with $\epsilon$ small enough to meet both the budget condition and
+$\epsilon\le1/(4L)$. Every class outside the exceptional set then
+requires more than $t$ deletions in every allowed representative,
+which proves the last assertion.
+\end{proof}
+
+\begin{corollary}
+Write $m=\log^* n$ for the number of binary logarithms needed to
+reach at most one, and $\ell_j$ for $j$ iterated binary logarithms.
+For each fixed integer $j\ge1$, take
+$d=m-\log^*m-j-4$ and $t=u=\lfloor n/\ell_j(n)\rfloor$. For all
+sufficiently large $n$ the exceptional ratio in
+Theorem~\ref{budget} is at most $\exp(-n/\ell_j(n))$.
+\end{corollary}
+\begin{proof}
+We have $E_{m-1}(1)<n\le E_m(1)$. Eventually
+$(k+d+c_2)^6\le2^m\le E_{\log^*m+1}(1)$, so
+$L\le E_{m-j-2}(1)<\ell_{j+1}(n)$.
+Thus $L^3\le n$ and $(d+1)^2 L=o(\ell_j(n))$. Apply the theorem.
+\end{proof}
+
+\section{The effect of changing the sampling rule}
+
+Let $S(n)$ count the sentence classes under pure logical equivalence,
+using the same budget. Sending their uniform law to the $T$ quotient
+gives a distribution $\mu_n$. If this sequence is tight, then for
+any fixed $d$ and any $t_n\to\infty$ the classes counted by
+$M(n,d,t_n)$ carry probability tending to one. Indeed, each fixed
+finite set eventually qualifies by deleting all quantifiers in a
+fixed representative of each member. When $t_n$ also satisfies the
+budget bound with $u=0$, the mean number of pure classes above a
+qualifying class is therefore at least
+\[
+               (1-o(1))\,\frac{S(n)}{N(n)} e^{n/(4L)}.
+\]
+The growth gap by itself leaves tightness and the decision
+probabilities for the original syntax open.
+
+\paragraph{Finite checks.}
+The companion program \texttt{check\_growth.py} checks the merge
+maps on all $4{,}094$ nonempty binary words of length at most eleven.
+It also compares the minimum
+number of quantifiers hitting the violating segments with the maximum
+packing of vertex-disjoint segments. It exhausts plane trees up to
+eight nodes with terminal leaves, either quantifier and one binary
+Boolean connective, for every relevant depth, giving $7{,}277$
+tree and depth pairs. The test is independent
+of the asymptotic and logical arguments.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bend} M.~Bendkowski, A note on the asymptotic expressiveness of ZF and ZFC,
+\href{https://arxiv.org/abs/2010.10155}{arXiv:2010.10155}.
+
+\bibitem{truth} A.~Enayat, M.~\L{}e\l{}yk and B.~Wcis\l{}o, Truth and feasible reducibility,
+\href{https://arxiv.org/abs/1902.00392}{arXiv:1902.00392}.
+
+\bibitem{grohe} M.~Grohe and N.~Schweikardt, The succinctness of first-order logic
+on linear orders, \href{https://lmcs.episciences.org/2276}{Logical
+Methods in Computer Science}.
+
+\bibitem{hw} J.~D.~Hamkins and W.~H.~Woodin, The universal finite set,
+\href{https://arxiv.org/abs/1711.07952}{arXiv:1711.07952}.
+
+\bibitem{kripke} S.~A.~Kripke, \textquotedblleft Flexible\textquotedblright\
+predicates of formal number theory,
+\emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 647--650.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

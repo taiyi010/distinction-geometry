@@ -1,0 +1,1112 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Distances and information in laws of shortest sentences},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Theory spaces}
+\fancyhead[R]{\small\sffamily\color{teal}R01}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dist}{\mathcal J}
+\newcommand{\Ext}{\mathcal E}
+\newcommand{\Comp}{\mathcal C}
+\newcommand{\N}{\mathbb N}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\sym}{\mathbin{\triangle}}
+\newcommand{\up}[1]{\mathord{\uparrow}#1}
+\newcommand{\paper}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Con}{\operatorname{Con}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\eps}{\varepsilon}
+\title{Distances and information in laws of shortest sentences}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R01\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Distances and information in laws of shortest sentences\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+We count each pure logical equivalence class at its shortest length.
+Averaging the Jaccard distances between sets of consequences defines a metric
+on extensions of a theory. We prove an exponential separation bound and
+infinite Hausdorff dimension for complete extensions of a consistent computably
+axiomatizable extension of ZF. A single fixed-precision distance query
+between specified strict extensions already decides halting. Separately,
+we characterize total variation convergence of the induced laws on the
+Lindenbaum algebra. Under convergence we derive oracle reductions and a
+Busy Beaver obstruction to simultaneous approximation of the law and
+its collision probability. Rank estimates also apply to finite samples
+without convergence. Convergence for the ordinary syntax remains open.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Sections 1--5\, from 01\quad $\cdot$\quad Sections 6--10\, from 05c\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{Two uses of the shortest-representative law}
+
+How far apart are two theories which disagree on a short sentence?
+One can enumerate their consequences and measure the proportion of
+disagreements. Repetitions matter. Adjoining a redundant conjunct may
+produce a longer string carrying exactly the same information.
+We count each class under pure logical equivalence once, at the length
+of its shortest representative. Provable equivalence over a particular
+theory enters at a later stage.
+
+This convention creates a difficulty. A common way to generate many
+witnesses to a property is to pad formulas with arbitrary text. Such
+padding can collapse to a single point under logical equivalence.
+Moreover, the growth ratio of consecutive length balls need not be
+known. We instead translate common theorems by a fixed biconditional,
+which acts as an involution on logical classes. Averaging the resulting
+bound over length budgets makes a logarithmic growth term telescope.
+
+The resulting separation estimate has two uses. An independent family
+with short indices gives a lower bound on Hausdorff measure even for
+complete theories. Distances from one theory to its single-axiom
+extensions encode ratios of probabilities. We give a convergence
+test which separates lack of tightness from changes of mass among
+fixed classes.
+
+\paragraph{Related work.}
+Friend, Khaled, Lefever and Sz\'ekely \cite{friend} study distances
+defined by operations on theories, including the addition of axioms
+and concepts. Hirschfeldt, Jockusch and Schupp \cite{hjs} study the
+upper asymptotic density of symmetric differences of sets of natural
+numbers, identifying sets that differ on a set of density zero.
+Here the normalization at each budget is by the union of two sets of
+consequences. The separation result below shows why no further
+identifications of deductively closed theories are needed.
+The Jaccard metric itself is classical \cite{broder,kosub}.
+For a discussion of density based on sentence strings, see \cite{mo}.
+Our sampling convention removes duplication by logical equivalence
+before measuring density.
+
+The independence ingredient belongs to the tradition of Mostowski
+\cite{mostowski} and Kripke \cite{kripke}. See also Hamkins
+\cite[Theorem~19 and the surrounding discussion]{hamkins} for
+independent sentences from the universal algorithm. We give a short
+proof of the version needed here to track representation cost in
+the language of set theory. The quantitative step uses a single
+family across all length budgets.
+
+\section{Sentence classes and separation}\label{sec:separation}
+
+Fix classical first-order logic with equality, one binary relation
+$\in$, and nonempty domains. Pure logical equivalence refers to
+\emph{all} such structures. Let $\mathcal B$ be the Boolean algebra
+of sentences modulo this equivalence. Write $K(x)$ for the minimum
+length of a representative of $x\in\mathcal B$. For definiteness
+we use prefix notation with the ten unit-cost symbols
+\[
+ \in,\quad =,\quad \neg,\quad \wedge,\quad\vee,\quad
+ \leftrightarrow,\quad\forall,\quad\exists,\quad 0,\quad S .
+\]
+A quantifier binds without printing a name. The variable $i$ binders
+away from the innermost binder is written $S^i0$ with indices starting
+at zero. Put
+\[
+ B_n=\{x\in\mathcal B:K(x)\le n\},\qquad S_n=\card{B_n},\qquad
+ \Lambda=\limsup_{n\to\infty} S_n^{1/n}.
+\]
+We have $1\le\Lambda\le 10$. The class of $\forall x\,(x=x)$
+belongs to $B_4$.
+
+For a consistent theory $T$, let $\Ext(T)$ consist of all consistent
+deductively closed extensions of $T$ in this language. Denote its
+subspace of complete extensions by $\Comp(T)$. No effectiveness
+condition is imposed on these extensions. We identify a theory with
+its deductive closure when convenient. Write
+\[
+ P_U(n)=\{x\in B_n: U\vdash x\},\qquad
+ d_n(U)=\frac{\card{\{x\in B_n: U\vdash x\text{ or }U\vdash\neg x\}}}{S_n}.
+\]
+For $n\ge4$ define
+\begin{align}
+ J_n(U,V)&=\frac{\card{P_U(n)\sym P_V(n)}}
+                    {\card{P_U(n)\cup P_V(n)}},\\
+ \dist(U,V)&=\limsup_{N\to\infty}\frac1{N-3}\sum_{n=4}^N J_n(U,V).
+ \label{eq:metric}
+\end{align}
+The denominator of each $J_n$ is positive. All definitions concern
+mathematical sets of consequences, with no time limit on proofs.
+
+\begin{theorem}\label{thm:distance}
+The function $\dist$ is a metric on $\Ext(T)$. If $\sigma$ belongs to
+exactly one of $U,V$ and $c=1+K(\sigma)$, then
+\[
+ \liminf_{N\to\infty}\frac1{N-3}\sum_{n=4}^N J_n(U,V)
+ \ \ge\ \frac{1}{1+\Lambda^c}.
+\]
+\end{theorem}
+
+\begin{proof}
+For a uniformly random ordering of $B_n$, let each theory select its
+first provable class. Two selections differ precisely when the first
+member of the union lies in the symmetric difference. This event has
+probability $J_n(U,V)$. The same ordering for three theories gives
+the triangle inequality by the union bound, as in the minwise
+sampling argument of \cite{broder}. Averages and then upper limits
+preserve this triangle inequality.
+
+Suppose $U\vdash\sigma$ and $V\nvdash\sigma$. Set
+$I_n=\card{P_U(n)\cap P_V(n)}$. On $\mathcal B$ the map
+$\tau_\sigma(x)=(x\leftrightarrow\sigma)$ is its own inverse and
+increases minimum length by at most $c$. If $x$ is provable in
+both theories, then $\tau_\sigma(x)$ is provable in $U$. It cannot be
+provable in $V$, since $V$ also proves $x$. Hence for $n\ge4+c$,
+\[
+ \card{P_U(n)\setminus P_V(n)}\ge I_{n-c},\qquad
+ J_n(U,V)\ge\frac{I_{n-c}}{I_n+I_{n-c}}.
+\]
+The second inequality uses monotonicity of $u/(I_n+u)$ in $u$.
+Let $f(t)=1/(1+\exp t)$, decreasing and convex on $[0,\infty)$.
+Since $1\le I_{n-c}\le I_n$, the fraction is
+$f(\log I_n-\log I_{n-c})$. Cancellation gives
+\[
+ \sum_{n=4+c}^{N}(\log I_n-\log I_{n-c})\le c\log S_N.
+\]
+Jensen's inequality bounds the mean over these $N-3-c$ terms from
+below by $f(c\log S_N/(N-3-c))$. The omitted initial terms have
+vanishing relative weight. Taking the lower limit proves the estimate.
+\end{proof}
+
+\begin{proposition}\label{prop:directed}
+Set $L_n(U,V)=\card{P_U(n)\setminus P_V(n)}/\card{P_U(n)}$.
+If $U\subseteq V$ all these numbers are zero. If $U\vdash\sigma$
+and $V\nvdash\sigma$, their lower Ces\`aro limit is at least
+$\tfrac12\Lambda^{-1-K(\sigma)}$.
+\end{proposition}
+
+\begin{proof}
+For each $x\in P_U(n-c)$ both $x$ and $\tau_\sigma(x)$ belong to
+$P_U(n)$ and at least one lies outside $P_V(n)$. Selecting one such
+element has multiplicity at most two by involutivity. Hence
+$L_n\ge\card{P_U(n-c)}/(2\card{P_U(n)})$. Use the same cancellation
+as above with $f(t)=e^{-t}/2$.
+\end{proof}
+
+The separation proof uses only finite balls of at most exponential
+growth, a common theorem of bounded cost and the fixed overhead of
+translation by any given biconditional. In contrast, replacing
+provability by the ability to decide a sentence makes all complete
+theories indistinguishable at every budget.
+
+\section{The size of the space of completions}
+
+Assume throughout this section that $T$ is a consistent computably
+axiomatizable extension of $\ZF$ in the same language. Independence
+means that every finite assignment of truth values to distinct members
+of a family is consistent with $T$.
+
+\begin{lemma}\label{lem:independent}
+There is an independent family $(\sigma_i)_{i\in\N}$ and positive
+integers $A,B$ such that
+\[
+ K(\sigma_i)\le A+B\log_2(i+2).
+\]
+\end{lemma}
+
+\begin{proof}
+Use the standard arithmetic of finite ordinals in $\ZF$. We first
+obtain a formula $Q(v)$ such that $T$ proves that at most one natural
+number satisfies $Q$, while $T+Q(\bar v)$ is consistent for every
+standard natural number $v$. Here $\bar v$ denotes a fixed canonical
+numeral, expanded into set theory. Numerals used in proof codes
+need not be short.
+
+For clarity, a certificate codes an integer $i$, a finite derivation
+and the finite enumeration witnesses for its nonlogical axioms.
+For a one-variable formula with code $e$, let $C(e,p)$ say that
+$p$ certifies a $T$-proof of the negation of its instance at the
+numeral for the index $i(p)$ encoded in $p$. The certificate check
+can be taken primitive recursive, and $\ZF$ verifies its result,
+positive or negative, on each fixed standard input. The diagonal
+lemma with a parameter gives $Q$ with
+\[
+ T\vdash Q(v)\ \longleftrightarrow\
+ \exists p\in\omega\,
+ \bigl(C(\ulcorner Q\urcorner,p)\wedge
+ (\forall q<p)\neg C(\ulcorner Q\urcorner,q)\wedge i(p)=v\bigr).
+\]
+The notation abbreviates arithmetic formulas interpreted in set
+theory. Uniqueness follows from leastness. If any standard certificate
+exists for $e=\ulcorner Q\urcorner$, choose the least. $T$ verifies
+it and the failure of each earlier certificate, so proves
+$Q(\overline{i(p)})$ as well as its negation. This contradicts
+consistency. Thus no standard instance can be refuted in $T$.
+
+Let $\operatorname{Bit}(v,i)$ express that binary digit $i$ of $v$
+is one, with digit zero the least significant digit. Use as
+$\sigma_i$ a short presentation of
+\[
+ \exists v\in\omega\ (Q(v)\wedge\operatorname{Bit}(v,\bar i)).
+\]
+Given a prescribed finite bit pattern choose a standard integer $v$
+with those digits. In $T+Q(\bar v)$ the uniqueness of the output
+and the verification of the finitely many digits force the pattern.
+This proves independence using only consistency of $T$.
+
+To control the cost, fix formulas $D_b(x,y)$ for $b=0,1$ defining
+$y=2x+b$ on the natural numbers. Starting with a predicate $N_\emptyset$
+for zero, recursively put
+\[
+ N_{wb}(y)=\exists x\,\bigl(D_b(x,y)\wedge N_w(x)\bigr).
+\]
+The variables in this display are schematic. At each step the
+sole free variable of $N_w$ is bound by the new innermost binder
+around it. All uses of earlier bound variables in the new template
+have bounded binder distance. Hence the de Bruijn cost of appending
+a digit is bounded by a constant, with no copying of $N_w$.
+For the binary expansion $w$ of $i$ use
+$\exists y\,(N_w(y)\wedge\exists v\in\omega\,
+(Q(v)\wedge\operatorname{Bit}(v,y)))$.
+Each such presentation is $T$-equivalent to the intended instance,
+and the length bound follows.
+\end{proof}
+
+For a metric space $M$ let $N_M(r)$ be the least number of radius $r$
+balls covering $M$, with value $\infty$ when no finite cover exists.
+
+\begin{theorem}\label{thm:dimension}
+For $M=(\Comp(T),\dist)$ there are $a,\theta>0$ such that
+\[
+ \log N_M(r)\ge a r^{-\theta}
+\]
+for all sufficiently small $r>0$. Furthermore,
+$\mathcal H^s(M)=\infty$ for every $s>0$. In particular,
+$\dim_{\mathrm H} M=\infty$.
+\end{theorem}
+
+\begin{proof}
+Let $\Omega=\{0,1\}^{\N}$ with its fair product probability and
+associated outer measure $\nu^*$. Reading the truth values of
+the family in Lemma~\ref{lem:independent} defines a surjection
+$\pi:M\to\Omega$. Indeed, every finite assignment is consistent.
+Compactness and completion give a complete extension for every
+infinite assignment.
+
+For each sufficiently large $m$ at least the first
+$k_m=\lfloor 2^{(m-A)/B}\rfloor-1$ sentences in this family have
+length at most $m$ in their chosen presentations.
+Put $\delta_m=1/(1+10^{m+1})$. By Theorem~\ref{thm:distance},
+any nonempty $E\subseteq M$ of diameter $r<\delta_m$ has image
+contained in one cylinder of length $k_m$. Consequently
+$\nu^*(\pi E)\le 2^{-k_m}$. For $r>0$ small choose $m$ largest with
+$r<\delta_m$. Then $r\ge\delta_{m+1}$, giving
+$10^m\ge (r^{-1}-1)/100$. For a fixed $a_0>0$ small enough,
+\[
+ \nu^*(\pi E)\le\exp(-a_0 r^{-\theta}),\qquad
+ \theta=\frac{\log 2}{B\log 10}.
+\]
+For diameter zero the outer measure is zero. Applying the estimate to
+a finite cover by balls of diameter at most $2r$ gives the asserted
+covering bound. For every $s,\epsilon>0$, all sufficiently small
+diameters satisfy $\nu^*(\pi E)\le\epsilon(\diam E)^s$. The images of
+any countable cover of $M$ cover $\Omega$. Thus the sum of the $s$th
+powers of diameters in any sufficiently fine countable cover is at
+least $1/\epsilon$. No measurability of these images is required.
+\end{proof}
+
+The Hausdorff conclusion uses one fixed sequence of independent
+sentences. Large unrelated packings at individual scales would only
+supply a covering bound. The theorem also holds in every nonempty
+basic open set of the usual space of completions, by adding the
+finitely many defining requirements to $T$.
+
+\section{Laws on the Lindenbaum algebra}
+
+Return to an arbitrary consistent base $T$. Let $G$ be the countable
+Boolean algebra of sentences modulo $T$-provable equivalence, with
+bottom $0$, top $1$, and quotient map $\gamma:\mathcal B\to G$.
+Let $\mu_n$ be the law of $\gamma(X)$ for $X$ uniform on $B_n$.
+The weights count the sizes of fibers, so distinct elements in the
+support of $\mu_n$ need not have equal probability. These are
+probabilities on the countable set of elements of $G$.
+
+\begin{lemma}\label{lem:positive}
+If $(\mu_n)$ is tight on the discrete set $G$, it has a subsequence
+converging in total variation to a probability with positive mass at
+every element of $G$.
+\end{lemma}
+
+\begin{proof}
+Fix $\lambda>\Lambda$. Select successive record lows of
+$S_n/\lambda^n$ for $n\ge4$, which exist arbitrarily far out since
+this quantity tends to zero. Along these indices
+$S_{n-c}\ge\lambda^{-c}S_n$ simultaneously for $0\le c\le n-4$.
+Choose a nonempty finite set $F$ with $\mu_m(F)\ge1/2$ for every $m$.
+For a fixed $z\in G$ and each $x\in F$ choose a closed sentence
+$\sigma_x$ with $\gamma(\sigma_x)=(x\leftrightarrow z)$. Then
+$\tau_{\sigma_x}$ sends the fiber over $x$ into the fiber over $z$.
+Take $c=\max_{x\in F}(1+K(\sigma_x))$. By using the largest of
+the fibers over $F$ at budget $n-c$, we obtain at every sufficiently
+late record index
+\[
+ \mu_n(z)\ \ge\ \frac{S_{n-c}}{2\card{F}S_n}
+ \ \ge\ \frac{\lambda^{-c}}{2\card{F}}.
+\]
+The use of one fiber avoids any assertion about disjointness of
+images under different translations. Extract a pointwise convergent
+subsequence of the record indices by diagonalization. Tightness
+ensures that the limit has total mass one, and approximation by
+finite sets gives convergence in total variation. The same record
+indices work for every fixed $z$, so the limit has full support.
+\end{proof}
+
+For $U\in\Ext(T)$ let $F_U=\{\gamma(x):U\vdash x\}$ be its filter.
+For $0\ne a\in G$ denote the extension by a representative of $a$
+by $T+a$. Its filter is $\up a=\{x\in G:a\le x\}$. For $n\ge4$,
+\begin{equation}\label{eq:radial}
+ 1-J_n(T,T+a)=\frac{\mu_n(1)}{\mu_n(\up a)},\qquad
+ d_n(T)=\mu_n(0)+\mu_n(1).
+\end{equation}
+We write $\mu(x)$ for $\mu(\{x\})$.
+
+\begin{proposition}\label{prop:recover}
+Suppose $G$ has more than two elements and $\mu_n\to\mu$ in total
+variation. Then $J_n(U,V)$ tends uniformly on $\Ext(T)^2$ to
+\[
+ \dist(U,V)=
+ \frac{\mu(F_U\sym F_V)}{\mu(F_U\cup F_V)}.
+\]
+Also $d_n(U)$ tends uniformly on $\Ext(T)$ to
+$\mu(F_U\cup\{\neg x:x\in F_U\})$. The metric topology is the
+topology of pointwise agreement on sentences and is compact.
+Given $G$, the labeled numbers $\dist(T,T+a)$ for $a\ne0$ and
+$\lim_n d_n(T)$ determine $\mu$.
+\end{proposition}
+
+\begin{proof}
+Lemma~\ref{lem:positive} gives $\mu(1)>0$ and full support.
+Total variation bounds the error on every event, and every denominator
+$\mu_n(F_U\cup F_V)$ is eventually at least $\mu(1)/2$. This proves
+the two uniform convergence assertions and identifies the Ces\`aro
+limit. Theorem~\ref{thm:distance} shows that convergence in $\dist$
+implies eventual agreement on each sentence. Conversely, agreement
+on a finite set of classes of $\mu$-mass at least $1-\epsilon$
+bounds the distance by $\epsilon/\mu(1)$.
+The space of extensions is closed in the compact product
+$\{0,1\}^G$ since every failure of the proper filter axioms has a finite
+witness. This proves compactness.
+
+By \eqref{eq:radial} we know all the ratios
+\[
+ R(a)=\frac{\mu(\up a)}{\mu(1)}
+     =\frac{1}{1-\dist(T,T+a)},\quad a\ne0.
+\]
+For fixed $x\ne0$, let $E_j$ exhaust the elements strictly above
+$x$ by increasing finite sets. The difference of $\up x$ and the
+union of the $\up y$ for $y\in E_j$ decreases to $\{x\}$.
+Intersections of principal up-sets correspond to finite joins. Thus
+\begin{equation}\label{eq:inversion}
+ r(x)=\frac{\mu(x)}{\mu(1)}
+   =\lim_j\sum_{H\subseteq E_j}(-1)^{\card H}
+       R\Bigl(x\vee\bigvee_{y\in H} y\Bigr).
+\end{equation}
+All arguments of $R$ are nonzero. If $d=\lim_n d_n(T)$, then
+\[
+ \mu(1)=\frac{1-d}{\sum_{x\ne 0,1}r(x)},\qquad
+ \mu(0)=d-\mu(1).
+\]
+The denominator is finite and strictly positive by full support and
+the assumption on $G$.
+\end{proof}
+
+The extra scalar resolves a genuine ambiguity for general laws.
+Scaling every mass away from zero by the same factor in $(0,1)$
+and assigning the remainder to zero preserves every displayed ratio
+and every Jaccard distance between consistent theories. This does not
+assert that the modified law arises from the specified syntax.
+
+\section{Tightness and the convergence criterion}
+
+Addition by symmetric difference makes $G$ a vector space over
+$\mathbb F_2$. Linear relations here are assertions that an exclusive
+disjunction is refutable in $T$. For a sequence of finitely supported
+laws on $G$, define the escaping mass by
+\[
+ e=\inf_{F\subset G,\;\card F<\infty}\limsup_{n\to\infty}\mu_n(G\setminus F).
+\]
+Thus $e=0$ is tightness, since finitely many exceptional supports can
+be added to $F$. For each $k$ put
+\[
+ A_k=\sup_{4\le n_1<\cdots<n_k}
+ \mathbb E\,\rank_{\mathbb F_2}(X_1,\ldots,X_k),
+ \qquad X_i\sim\mu_{n_i}\ \text{independently}.
+\]
+The supremum is over deterministic choices of budgets.
+
+\begin{lemma}\label{lem:escape}
+For any such sequence, $\lim_{k\to\infty} A_k/k=e$.
+\end{lemma}
+\begin{proof}
+Fix $\epsilon>0$. Choose a finite set outside which every law puts
+at most $e+\epsilon$ mass, increasing the set to handle the finitely
+many initial exceptions. Its span $W$ has finite dimension. For any
+choices of the budgets, the rank is bounded by $\dim W$ plus the
+number of samples outside $W$. Thus
+$A_k\le\dim W+k(e+\epsilon)$.
+
+For the lower bound choose successive budgets before drawing any
+samples. After the first $j-1$ choices let $W_j$ be the span of the
+union of their full supports. This is a finite set because the field
+is finite. By the definition of $e$, there are arbitrarily large
+$n_j$ with $\mu_{n_j}(G\setminus W_j)\ge e-\epsilon$.
+A sample outside $W_j$ necessarily raises rank. Summing these
+probabilities gives $A_k\ge k(e-\epsilon)$. Taking limits and then
+letting $\epsilon$ decrease proves the claim.
+\end{proof}
+
+Point masses on successive members of an independent sequence of
+vectors have $e=1$ but repeated samples at a single budget have
+rank one. This example concerns general laws.
+
+\begin{theorem}\label{thm:test}
+For the shortest-representative laws and a consistent base $T$ with
+$\card G>2$, total variation convergence to a probability on $G$ is
+equivalent to the following three conditions together.
+\begin{enumerate}
+\item $A_k=o(k)$.
+\item The single decision rate $d_n(T)$ converges.
+\item For each fixed $a\ne0$, the radial distance $J_n(T,T+a)$
+converges as $n\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Total variation convergence implies tightness, so necessity follows
+from Lemma~\ref{lem:escape} and Proposition~\ref{prop:recover}.
+
+Conversely, the first condition gives tightness and therefore a
+full-support subsequential limit $\mu$ by Lemma~\ref{lem:positive}.
+Write $d$ and $j(a)$ for the limits in the other two conditions. Along
+the chosen subsequence \eqref{eq:radial} shows that
+$d=\mu(0)+\mu(1)<1$ and
+$1-j(a)=\mu(1)/\mu(\up a)>0$ for every $a\ne0$.
+
+Let $\nu$ be any subsequential limit in total variation.
+Passing to the limit in the cross-multiplied identities gives
+\[
+ \nu(0)+\nu(1)=d,\qquad
+ \nu(1)=(1-j(a))\nu(\up a)\quad(a\ne0).
+\]
+If $\nu(1)=0$, every nonzero point has mass zero. Countability would
+then give $\nu(0)=1$, contrary to $d<1$. Thus $\nu(1)>0$.
+Formula \eqref{eq:inversion} gives exactly the same ratios
+$\nu(x)/\nu(1)$ as for $\mu$, and the common value of $d$ fixes
+the scale. It follows that $\nu=\mu$. Tightness ensures that every
+subsequence has a further subsequence converging in total variation
+by the diagonal argument in Lemma~\ref{lem:positive}. Uniqueness
+now gives convergence of the full sequence.
+\end{proof}
+
+\paragraph{Scope.}
+The three conditions concern exact logical data. They give no
+finite-time procedure to check arbitrary instances of provability.
+They also leave open whether the laws for the displayed grammar and
+$T=\ZF$ converge, and whether the decision rate for $\ZF$ with
+choice has a limit. The Hausdorff dimension theorem is independent
+of these convergence questions.
+
+\section{From convergence to information}\label{support}
+We now specialize to a consistent computably axiomatizable extension $T$
+of $\ZF$, with exactly the alphabet and costs of Section~\ref{sec:separation}.
+Write $S(n)=S_n$ and $[P]$ for the image of $P$ in $G$.
+We use $\oplus$ for exclusive or. For the information and approximation
+results in Sections~6--8 we consider the hypothesis
+\[
+    \TV(\mu_n,\mu)=\sup_{E\subseteq G}|\mu_n(E)-\mu(E)|\longrightarrow 0
+    \tag{H}
+\]
+for a probability $\mu$. We do not know if (H) holds.
+The final two sections give rank bounds including unconditional
+finite-budget results.
+
+Put $A=\liminf_n n^{-1}\log S(n)$ with natural logarithms.
+For $|P|=l$ the involution $Q\mapsto(Q\leftrightarrow P)$ on pure classes
+gives
+\[
+ \mu_{n+l+1}(x\oplus\neg[P])
+     \ge \mu_n(x) S(n)/S(n+l+1).
+\]
+The limsup of the ratio is at least $\exp(-A(l+1))$. Otherwise
+iteration along each residue class modulo $l+1$ would increase the
+lower growth exponent above $A$. Since the translations are transitive
+and some point has positive mass, $\mu$ has full support. Taking $x=1$ gives
+\begin{equation}\label{mass}
+       \mu([P])\ge\mu(1)e^{-A(l+1)}\ge\mu(1)10^{-l-1}.
+\end{equation}
+
+\paragraph{Context.}
+Local universality results for provable implication are much more
+general than the halting reduction needed here, see Andrews and Sorbi
+\cite{as}. Our question concerns quantitative oracles with a promise
+and fixed precision. The rank argument adapts Chaitin's incompleteness
+method \cite{ch} to linear constraints in entire families, allowing
+different models to supply different incompressible strings.
+Bienvenu, Desfontaines and Shen \cite{bds} use Busy Beaver bounds for
+late halting programs. Here a small collision discrepancy exposes
+representatives for a finite equivalence table. The combinatorial
+estimate used in the final section is a special case of known edge
+bounds for powers of the cube \cite{rr}.
+
+Bendkowski \cite{bend} studies asymptotic densities over ZF and ZFC
+using de Bruijn syntax. Here logically equivalent texts of different
+sizes contribute only once, at the minimum cost.
+
+\section{The information in one-axiom extensions}
+
+For $X$ of law $\mu$ and $a\ne0$ put
+\[
+ p(a)=\Pr(a\le X),\quad q(a)=\Pr(a\le\neg X),\quad d(a)=p(a)+q(a).
+\]
+These are the limiting probabilities of proof, refutation and decision
+over $T+a$. Queries take a sentence representing a class and a precision
+$j$. Any rational answer within $2^{-j}$ is allowed. Reductions below
+work for every valid choice of answers. Constants may depend on the
+fixed law and theory.
+
+\begin{lemma}\label{race}
+Given any fixed nonzero $\rho$, there are uniformly computable sentences
+$D_e$ of length $O(|e|+1)$ such that $T+\rho\vdash D_e$ exactly when
+the binary program $e$ halts.
+\end{lemma}
+\begin{proof}
+Use the diagonal lemma with a parameter to make $D_e$ assert output
+one in the following deterministic race. Search for a halting computation
+of $e$ and for a proof of $D_e$ in $T+\rho$, returning one or zero,
+respectively, with a fixed tie rule. A zero output would be verifiable
+in $T+\rho$ by a finite computation, contradicting the proof. Hence
+halting gives a verifiable one output, and without halting no proof
+can appear. No soundness is required.
+
+For the length bound use a fixed arithmetic interpretation and the
+number with digits $1e$. Quantify successive values, starting at one,
+with a fixed formula for each doubling and bit addition. Nest the
+next existential and conjunction inside the current one. Each test
+reads just the two most recent values and the final fixed formula
+reads the last value. All index costs per step are bounded. The
+parameterized fixed point uses the computable operation substituting
+this numeral construction in the assertion being searched for.
+\end{proof}
+
+
+\subsection{A distance query without a convergence assumption}
+The metric of Section~\ref{sec:separation} provides a second way to use
+the race. It avoids (H) if the oracle compares two specified theories.
+
+\begin{corollary}\label{uniformgap}
+For a fixed consistent computably axiomatizable extension $T$ of $\ZF$,
+there is a fixed strict consistent one-axiom extension $U$ and a computable
+sequence of strict consistent one-axiom extensions $V_e$ of $T$ such
+that $U\supseteq V_e$ and
+\[
+ \dist(U,V_e)=0\quad\text{if $e$ halts},\qquad
+ \dist(U,V_e)\ge c_T\quad\text{otherwise}
+\]
+for a constant $c_T>0$. Consequently a single fixed-precision estimate
+of this distance decides halting on the indicated inputs, with the
+extensions presented by the added sentences.
+\end{corollary}
+\begin{proof}
+Choose fixed sentences representing $0<h<1$ and $0<\rho<\neg h$.
+Such splits exist by incompleteness for the successive consistent
+extensions. Use the race in Lemma~\ref{race} and set
+\[
+ U=T+h,\qquad V_e=T+\big(h\lor(\rho\land\neg D_e)\big).
+\]
+The added class lies between $h$ and $h\lor\rho<1$. It equals $h$
+on halting. Otherwise $T+\rho+\neg D_e$ is consistent and witnesses
+that $V_e$ does not prove $h$. The same sentence $h$ thus separates
+every unequal pair. For any fixed spelling of $h$ of length $l$,
+Theorem~\ref{thm:distance} gives $c_T=(1+10^{l+1})^{-1}$.
+An estimate with error below $c_T/3$ distinguishes the two cases.
+\end{proof}
+The fixed center is $T+h$. The consistency and strictness promises refer
+to the base $T$. Equality of the two extensions being compared is allowed.
+The argument gives no fixed gap for distances measured from $T$ itself.
+
+\subsection{Queries on a limiting law}
+\begin{theorem}\label{one}
+Any one of $p,q,d$ or $a\mapsto\mu(a)$ computes the halting problem
+by a single fixed-precision query on $0<a<1$. For every rational
+$0<s<\max_x\mu(x)$ the set of all sentences $P$ with $\mu([P])>s$
+is computably enumerable and many-one complete among such sets.
+Both statements hold for every full-support probability on $G$.
+\end{theorem}
+\begin{proof}
+Every nonzero class splits by incompleteness applied to its
+one-axiom extension. Choose $0<h<1$. Pick $0<\rho<\neg h$ so
+$h<x\le h\lor\rho$ implies $\mu(x)<\mu(h)/2$. Indeed there
+are finitely many heavy $x>h$ of mass at least $\mu(h)/2$. Form the
+partition of $\neg h$ generated by their differences $x\land\neg h$.
+Take a proper nonzero part of every nonzero cell and join them.
+No such difference lies below the result.
+
+Set $a_e=h\lor(\rho\land\neg D_e)$ using Lemma~\ref{race}. Always
+$0<a_e<1$. For halting programs $a_e=h$, otherwise $a_e>h$.
+In the latter case the proof event shrinks by at least $\mu(h)$
+and the refutation event by at least $\mu(\neg h)$. The mass of the
+queried point falls by more than $\mu(h)/2$. For each of the four
+queries one can fix a rational separating threshold and a positive
+precision margin independent of $e$.
+
+For the exact threshold, hard-code representatives of the finitely
+many classes above $s$. Membership is enumerable by proofs.
+Choose one such class $h$ allowing endpoints and take $0<\rho<1$
+containing none of the nonzero differences $h\oplus x$ for the
+others, by the same splitting procedure in $1$. Then
+$h\oplus(\rho\land\neg D_e)$ is above threshold exactly for halting
+programs. This last reduction need not satisfy the strict promise.
+\end{proof}
+
+\begin{theorem}
+Write $\nu(x)=(\mu(x)+\mu(\neg x))/2$. The pair $(p,q)$ on strict
+extensions and the point masses of $\mu$ compute one another.
+Likewise $d$ on strict extensions and the point masses of $\nu$
+compute one another. Both pairs of equivalent data lie between
+$0'$ and $0''$ in computational power. Both have degree $0'$ if
+(H) has a $0'$-computable modulus.
+\end{theorem}
+\begin{proof}
+Each source gives $0'$ by Theorem~\ref{one}. Thus we can compare
+classes by provable implication and enumerate distinct representatives.
+With point probabilities, accumulate certified finite sums until
+the remaining mass is arbitrarily small. This computes the probabilities
+of all $0'$-decidable events. In particular
+$\Pr_\nu(a\le X)=d(a)/2$ for $a\ne0$.
+
+Conversely, take $m\ge2$ pairwise disjoint proper nonzero $b_i$
+by search with $0'$. For $x\ne1$ at most one $\neg b_i$ lies below $x$.
+Thus the average of $p(\neg b_i)$ differs from $p(1)$ by at most
+$1/m$, and similarly for $q$, with error $2/m$ for $d$. We now have
+all upward and downward principal probabilities for $\lambda=\mu$
+or $\nu$, respectively, using symmetry for $\nu$ and assigning
+probability one to the whole algebra.
+
+For a finite subalgebra $B$ let $L,U$ be the greatest element below
+and least element above $X$ in $B$, with $X$ now of law $\lambda$.
+For $b\in B$ the events $b\le L$ and $U\le b$ agree with $b\le X$
+and $X\le b$, respectively. Finite poset inversion gives the two
+marginals. For $E\subseteq B$,
+\[
+ \Pr(L\ne X)\le \Pr(L\notin E)+
+   \sum_{b\in E}\big(\Pr(L\le b)-\Pr(U\le b)\big).
+\]
+Indeed $L=b\ne X$ implies $U\nleq b$. Fix a finite $E$ of mass
+near one and exhaust $G$ by finite subalgebras containing it.
+Both $L$ and $U$ eventually equal $X$ pointwise, so arbitrarily small
+bounds exist. Enumerate finite subalgebras by generators with $0'$,
+dovetail all $E$ and precisions and stop at a certified strict bound.
+The marginal of $L$ then approximates each requested point mass.
+
+Finally, $0'$ computes each finite law, since pure equivalence and
+provable equivalence are both enumerable. The existence of two later
+terms exceeding a specified rational distance is enumerable in $0'$.
+Hence $0''$ computes Cauchy cutoffs, which gives the upper bound.
+A modulus computable in $0'$ directly gives the last assertion.
+\end{proof}
+
+\section{A rate obstruction for finite output lists}
+Fix a universal prefix-free machine and let $K$ denote its description
+length in bits. Binary strings encode natural numbers by a fixed
+computable bijection. Let $\mathrm{BB}(k)$ be the largest integer
+output for programs of length at most $k$, or zero for an empty set.
+
+Suppose a total algorithm at stage $t$ outputs a finite list of
+sentences $P_i$ with nonnegative rational weights $w_i$ of sum one.
+Let $\lambda_t$ be the resulting law on $G$. Define
+\[
+ E_t=\max\left\{\TV(\lambda_t,\mu),\,
+    \left|\sum_iw_i^2-\sum_x\mu(x)^2\right|\right\}.
+\]
+The first sum of squares uses list positions before identifying classes.
+
+\begin{theorem}
+If $E_t\to0$, every modulus $M$ with $E_t\le2^{-j}$ for $t\ge M(j)$
+satisfies, for some $\delta>0$ and all sufficiently large $j$,
+\[
+            M(j)>\mathrm{BB}(\lfloor\delta j\rfloor).
+\]
+If the point masses of $\mu$ are computable in $0'$, an algorithm
+with $E_t\to0$ exists.
+\end{theorem}
+\begin{proof}
+The collision increase
+$L_t=\sum_x\lambda_t(x)^2-\sum_iw_i^2$ lies between zero and
+$3E_t$ by the product bound for two independent draws.
+Take $m$ large and $\tau=2^{-4m}$. All classes represented within
+$m$ symbols have mass at least $4\tau$ by \eqref{mass}. Suppose
+$E_t\le\tau^2/16$. List entries of weight at least $\tau$ represent
+distinct classes, as a coincident pair contributes $2\tau^2$ or
+more to $L_t$. They cover every class with a short representative.
+Indeed its merged mass $u$ is at least $3\tau$, and without a heavy
+entry its contribution to $L_t$ is at least $u^2-u\tau\ge6\tau^2$.
+
+Given $t,m$, match all short sentences to retained entries by
+dovetailing proofs in $T$. Under the error condition this terminates
+and returns their full equivalence table. Taking $\rho=1$ in
+Lemma~\ref{race} and comparing with a fixed tautology decides halting
+through $\lfloor\alpha m\rfloor$ bits for some $\alpha>0$. Run the
+halters and output a number larger than every such output. Hence
+$K(t)\ge\alpha m-O(\log(m+2))$. Put $m=\lfloor(j-4)/8\rfloor$.
+If $M(j)\le\mathrm{BB}(\lfloor\delta j\rfloor)$, take this Busy
+Beaver value as $t$. Its complexity is at most $\delta j$ for large
+$j$, a contradiction when $0<\delta<\alpha/8$.
+
+For existence, list all sentences and place the point mass at the
+first representative of each class, with zero elsewhere. These
+weights are uniformly computable in $0'$ under the extra assumption.
+Approximate them by ordinary rational sequences. Explicitly, use
+stage-$t$ halting answers and run the first $t$ precision computations
+for $t$ steps. Take a rational in the intersection of $[0,1]$ with
+the longest initial sequence of returned error intervals having
+nonempty intersection. Every fixed precision prefix is eventually
+correct, proving coordinatewise convergence. Use the first $t$ weights,
+clipping each to the remaining mass, and add any remainder to the
+first entry. Every finite prefix converges before the last adjustment,
+so the remainder tends to zero and the lists converge in total
+variation on positions. The target has one positive entry per class,
+so both errors vanish.
+\end{proof}
+Splitting one entry into many identical copies preserves the merged
+law while reducing the collision sum. The theorem concerns the joint
+error. In particular it gives no Busy Beaver bound for (H) itself.
+
+\section{Linear constraints across families of theories}
+
+For a consistent computably axiomatizable extension $U$ of $T$, let
+$V_U$ be the vector space of sentences under exclusive or modulo
+$U$-provable equivalence and then modulo the constants. Write
+$\pi_U:G\to V_U$ for the projection. The zero vector means that
+$U$ decides the sentence. Call an index admissible if it enumerates
+pairs $(j,P)$ such that adjoining the sentences in each individual
+column $j$ to $T$ gives a consistent theory. Define $m(U)$ as the
+least $K$ of an admissible index having a column deductively
+equivalent to $U$. The column can be chosen freely. Filtering an
+enumeration by a consistency oracle would change the definition.
+
+Choose the universal machine so that $\ZF$ proves prefix freeness.
+For example, filter each machine's graph in enumeration order by
+rejecting inputs comparable with an earlier accepted input, and
+prepend a self-delimiting machine number.
+
+\begin{lemma}\label{random}
+There are fixed sentences $Y_i$ for $i\ge0$, of length
+$O(1+\log(i+1))$, and a constant $C$ such that the linear map
+from finitely supported binary vectors sending unit vector $i$
+to $\pi_U[Y_i]$ has kernel dimension at most $m(U)+C$ for every $U$.
+\end{lemma}
+\begin{proof}
+In $\ZF$, exclude cylinders of all binary strings of length $L$
+output by programs shorter than $L-2$, for all $L$ at once.
+By Kraft's inequality the excluded measure is at most $1/4$.
+Take the lexicographically first path in the nonempty remaining
+closed set, and let $Y_i$ assert its $i$th bit is one. The numeral
+construction of Lemma~\ref{race} gives the length bound. Every
+standard finite prefix $y$ of length $L$ read in any model of $T$
+has $K(y)\ge L-2$, since a shorter standard computation would also
+be verified in the model. Models need not agree about the path.
+
+Given a prefix program $p$ producing an admissible family index,
+search all columns for a single column proving $|p|+h$ independent
+finite parity equations on the $Y_i$, for integer $h>0$. That is,
+enumerate all decisions of finite exclusive ors and retain the first
+record meeting the rank requirement, in a fixed order of search.
+Take $L$ one more than its largest index. A model of that column
+gives an incompressible prefix among the $2^{L-|p|-h}$ solutions.
+Describe it by a self-delimiting code for $h$, the program $p$ and
+its fixed-length ordinal among the solutions. The decoder repeats
+the search, recovering the column, equations and $L$. This is a
+prefix description costing $L-h+O(\log(h+2))$ bits. For a sufficiently
+large fixed $h$ that is impossible. Each kernel vector corresponds
+to a provable parity decision, proving the lemma.
+\end{proof}
+
+Fix $b>1$ small enough that for every sufficiently large $l$ at least
+$b^l$ distinct indices have $|Y_i|\le l$. The length bound guarantees
+such a choice. Applying the lemma to $T$ gives $A\ge\log b$, and
+we shrink $b$ to ensure strict inequality. In the following estimates
+positive constants can depend on $T$, the conventions and $b$.
+
+\begin{theorem}\label{rank}
+Assume (H). Put $\gamma=\log b/A$ and $\eta=1/\gamma-1$.
+For every affine subspace $D\subseteq V_U$ of dimension at most $s$,
+\[
+ \Pr_\mu(\pi_U X\notin D)\ge c(1+m(U)+s)^{-\eta}.
+\]
+With probability at least $1-\exp(-c' N^\gamma)$, $N$ independent
+draws from $\mu$ simultaneously satisfy for all $U$
+\[
+ \operatorname{rank}\{\pi_U X_i:1\le i\le N\}
+        \ge c'' N^\gamma-m(U)-C.
+\]
+Without (H), for $N=4S(n)$ independent draws from $\mu_n$ the
+same rank conclusion holds with $b^n$ replacing $N^\gamma$ in
+both bounds, for all sufficiently large $n$.
+\end{theorem}
+\begin{proof}
+Take $l$ with $b^l$ at least $2(m(U)+s+C+2)$ and within a constant
+factor of $1+m(U)+s$. Start with $\lceil b^l\rceil$ positions of
+length at most $l$. At most $m(U)+C$ need to be discarded to give
+independent projections, of which at most $s+1$ lie in $D$.
+The others are distinct in $G$. Sum \eqref{mass} and use
+$b^l e^{-Al}=(b^l)^{-\eta}$.
+
+For sampling take $l=\lfloor(\log N)/A\rfloor-h$ for a large fixed
+$h$. After discarding a constant number using the lemma for $T$,
+there are $M\asymp N^\gamma$ independent projected positions, each
+of mass at least $4/N$ in $G$ by \eqref{mass}. Missing at least half
+has probability at most $2^M e^{-2M}$ by a union bound over subsets.
+The positions observed lose at most $m(U)+C$ dimensions for each $U$
+by the same lemma, with no union bound over theories. For the last
+assertion use $l=n$ and the lower bound $1/S(n)$ for every represented
+class.
+\end{proof}
+
+Let $V(n)$ be the number of truth tables on all sentences of length
+at most $n$ realized in models of $T$. Given $V(n),n$, enumerate
+contradictions for candidate tables until only $V(n)$ remain.
+By completeness, adjoining one remaining signed conjunction $a_n$
+is consistent, decides all short sentences and for large $n$ is strict
+by incompleteness. Hence
+\[
+ m(T+a_n)\le K(V(n))+K(n)+O(1),\qquad
+ K(V(n))\ge b^n-O(\log(n+2)),
+\]
+where the second inequality uses Lemma~\ref{random} on the decided
+positions. Under (H), taking $D=\{0\}$ in Theorem~\ref{rank} gives
+\[
+ \TV(\mu_n,\mu)\ge
+ \sup_{0<a<1}|\Pr_{\mu_n}(\pi_{T+a}X=0)-d(a)|
+ \ge c(1+K(V(n))+K(n))^{-\eta}\ge c' S(n)^{-\eta}.
+\]
+Indeed $V(n)\le 2^{S(n)}$ and $S(n)$ grows at least exponentially.
+
+\section{Smaller finite samples without convergence}
+Put $A^*=\limsup_n n^{-1}\log S(n)$. Fix $\sigma>A^*$, for example $\sigma>\log 10$.
+Use the strict record highs of $\sigma n-\log S(n)$, starting at
+the first nonempty ball. Their lower natural density is at least
+$1-A^*/\sigma>0$, since a record increases
+the running maximum by at most $\sigma$. At each record,
+\begin{equation}\label{ratio}
+ S(n-l-1)/S(n)\ge e^{-\sigma(l+1)}
+\end{equation}
+whenever the numerator is nonzero.
+
+\begin{lemma}\label{cube}
+Suppose $1\le |B|\le10^n$ in a binary vector space, $n$ large, and
+$e_1,\dots,e_M$ are independent with $M\ge n^{12}$. Retain all but
+at most one translation $x+e_i$ per $x\in B$. The number of distinct
+retained points is at least $cM|B|/(1+n/\log M)$ for an absolute $c>0$.
+\end{lemma}
+\begin{proof}
+For completeness we prove the requisite special case of the
+distance-two bound of \cite[Theorem 2]{rr}. Let $f$ count all
+translation multiplicities. Work in each coset of the span, viewing
+its $a$ source points as subsets of $[M]$. Their contribution to
+$\sum f^2$ equals $Ma$ plus four times the number of unordered
+source pairs at distance two, since distinct sources share two
+neighbors exactly at that distance.
+
+Bound the larger count of pairs at distances one or two.
+Compress toward zero in any coordinate and shift any larger index
+to a smaller absent one, in either case moving a set only if its
+target is absent. Neither operation reduces this count. Group by
+the other coordinates. For compression only fibers at outside
+distance two depend on matching the ends, and compression maximizes
+matches. For shifting, the two movable patterns are $01,10$.
+Distances to $00,11$ are unchanged, and matching the movable patterns
+between fibers is again maximized. Pairs within a fiber are unchanged
+in count. Repeat until stable, since every change reduces the sum
+of indices over the family.
+
+The resulting family is hereditary and shifted. Each member $S$
+has size at most $\log_2 a\le4n$. If $k$ of its elements exceed
+$u=\lfloor\sqrt M\rfloor$, all $k$-subsets of $[u]$ occur, by
+deletion and shifting. For $k>0$ this gives
+$a\ge\binom{u}{k}\ge(u/k)^k$ and $k=O(\log a/\log M)$.
+Comparable pairs number $O(an^2)$. For a swap, count from the member
+losing the larger index. It has at most $kM+4nu$ choices. This
+bounds the coset contribution by $O(Ma(1+n/\log M))$. Sum over
+cosets and apply Cauchy--Schwarz to the retained edges, whose
+multiplicity function is bounded by $f$ and whose number is at
+least $(M-1)|B|$.
+\end{proof}
+
+\begin{theorem}
+At record budgets take $N=\lceil e^{\theta n}\rceil$ independent
+samples from $\mu_n$, where $0<\theta<\sigma$, and write
+$g=(\log b)/\sigma$. There are positive constants depending on
+$T,b,\sigma,\theta$ and the fixed conventions with the following
+properties for all large records. Write $R_U$ for the sample rank in $V_U$.
+\begin{enumerate}
+\item For each $U$ with $m(U)\le c_1 N^g$,
+$\Pr(R_U<c_2N^g)\le e^{-c_3 N^g}$.
+\item If $\theta>\sigma/2$, then with probability tending to one,
+simultaneously for all $U$,
+\[
+ R_U\ge c_4 N^{(2-\sigma/\theta)g}-m(U)-C.
+\]
+\item If $\liminf_n\mu_n(\{0,1\})>0$, the simultaneous bound
+holds with exponent $g$ for every $0<\theta<\sigma$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For an arbitrary budget, let $D\subseteq V_U$ be affine of dimension
+$s$. Whenever $S(n-l-1)>0$ and
+$b^l\ge\max(4n^{12},2(m(U)+C+s+2))$, we claim
+\begin{equation}\label{finite}
+ \Pr_{\mu_n}(\pi_U X\notin D)
+   \ge c\frac ln b^l\frac{S(n-l-1)}{S(n)}.
+\end{equation}
+By Lemma~\ref{random} select $M=\lfloor b^l/2\rfloor$
+positions at length at most $l$ independent even after quotienting
+$V_U$ by the direction space of $D$. The corresponding negated
+sentences are thus independent in the pure algebra under exclusive
+or. Translate $B_{n-l-1}$ by each direction via biconditional with
+the unnegated sentence. Every endpoint is in $B_n$, and for any
+source at most one endpoint projects into $D$. Lemma~\ref{cube}
+proves \eqref{finite}, since $\log M\asymp l$. Only distinct
+pure endpoints are counted.
+
+For the first claim put $l=\lfloor(\log N)/\sigma\rfloor$.
+While the sample span is below target, use that span for $D$.
+Taking $c_1,c_2$ small ensures the dimension condition. By
+\eqref{ratio} and \eqref{finite} the conditional probability of
+increasing rank is at least $c N^{g-1}$, since $l/n$ is bounded
+below. Couple the successes up to target with independent trials
+of this smaller probability using fresh uniforms. Reduce $c_2$ below
+half the mean coefficient. The binomial lower tail gives the claim.
+
+For the second claim expose the samples first as pure classes.
+Put
+\[
+ l=\lfloor(2\theta/\sigma-1)n\rfloor-h,\qquad
+ a=S(n-l-1),\quad s=S(n).
+\]
+Both $l$ and $n-l$ grow linearly. For a large constant $L$, then a
+large fixed $h$, we have $s/\sqrt a\le e^{\sigma(n+l+1)/2}\le N/(4L)$
+for large records, by \eqref{ratio} and the growth bound.
+Use two successive batches of $\lceil Ls/\sqrt a\rceil$ draws.
+With probability tending to one the first contains a set $B$ of
+at least $L\sqrt a/4$ distinct members of $B_{n-l-1}$.
+Indeed $a\to\infty$ and the chance of finding a new such member
+before reaching target is at least $a/(2s)$.
+
+Select $M\asymp b^l$ directions as before, using only independence
+in $V_T$, available by Lemma~\ref{random}. For any subset of at least
+half these directions, the translations of $B$ have at least
+$cM|B|$ distinct endpoints by Lemma~\ref{cube}, with $c$ independent
+of $L,h$ for large $n$. Conditional on the first batch, the second
+misses all these endpoints with probability at most
+$\exp(-cL^2M/4)$. Union over at most $2^M$ subsets and choose $L$
+large. With high probability at least half the directions occur
+as differences between sampled points. They give the asserted
+simultaneous lower bound by Lemma~\ref{random} and
+$M\asymp N^{(2-\sigma/\theta)g}$.
+
+Finally take $l=\lfloor(\log N)/\sigma\rfloor-h$.
+A fixed positive fraction of $B_{n-l-1}$ projects to zero in $V_T$
+under the extra hypothesis. Translate these pure points along each
+of $M\asymp b^l$ independent directions in $V_T$. For each direction
+the projected sample mass is at least a constant times
+$e^{-\sigma(l+1)}$ by injectivity on pure points and \eqref{ratio}.
+Choose $h$ large to make this at least $4/N$. The missing-subset
+argument of Theorem~\ref{rank} applies in $V_T$, which maps to every
+$V_U$.
+\end{proof}
+
+The rank conclusions permit a growing collection of observed
+directions even under convergence in total variation. They give
+no decision of (H), and the exponent here uses only the elementary
+numeral construction.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{broder} A.~Z. Broder,
+On the resemblance and containment of documents,
+\emph{Compression and Complexity of Sequences 1997}, 21--29.
+
+\bibitem{friend} M.~Friend, M.~Khaled, K.~Lefever and G.~Sz\'ekely,
+Distances between formal theories, \paper{1807.01501}.
+
+\bibitem{hamkins} J.~D. Hamkins,
+The modal logic of arithmetic potentialism and the universal algorithm,
+\paper{1801.04599}.
+
+\bibitem{hjs} D.~R. Hirschfeldt, C.~G. Jockusch, Jr., and P.~E. Schupp,
+Coarse computability, the density metric, Hausdorff distances between
+Turing degrees, perfect trees, and reverse mathematics,
+\paper{2106.13118}.
+
+\bibitem{kosub} S.~Kosub,
+A note on the triangle inequality for the Jaccard distance,
+\paper{1612.02696}.
+
+\bibitem{kripke} S.~A. Kripke, \textquotedblleft Flexible\textquotedblright\
+predicates of formal number theory,
+\emph{Proc. Amer. Math. Soc.} \textbf{13} (1962), 647--650.
+
+\bibitem{mo} \emph{Is there a useful measure of density of decidable sentences in PA?}
+MathOverflow, \href{https://mathoverflow.net/questions/450791}{question 450791}
+and \href{https://mathoverflow.net/a/450792}{answer 450792} (2023).
+
+\bibitem{mostowski} A.~Mostowski, A generalization of the incompleteness theorem,
+\emph{Fund. Math.} \textbf{49} (1960/61), 205--232.
+
+\bibitem{bend} M. Bendkowski, \emph{A note on the asymptotic expressiveness of ZF and ZFC},
+\href{https://arxiv.org/abs/2010.10155}{arXiv:2010.10155}.
+
+\bibitem{as} U. Andrews and A. Sorbi,
+\emph{Effective inseparability, lattices, and pre-ordering relations},
+\href{https://arxiv.org/abs/1901.06136}{arXiv:1901.06136}.
+
+\bibitem{bds} L. Bienvenu, D. Desfontaines and A. Shen,
+\emph{Generic algorithms for halting problem and optimal machines revisited},
+\href{https://arxiv.org/abs/1505.00731}{arXiv:1505.00731}.
+
+\bibitem{ch} G.~J. Chaitin, \emph{The Halting Probability Omega: Irreducible
+Complexity in Pure Mathematics},
+\href{https://arxiv.org/abs/math/0611740}{arXiv:math/0611740}.
+
+\bibitem{rr} C. Rashtchian and W. Raynaud,
+\emph{Edge isoperimetric inequalities for powers of the hypercube},
+\href{https://arxiv.org/abs/1909.10435}{arXiv:1909.10435}.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

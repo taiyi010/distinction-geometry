@@ -1,0 +1,743 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Total variation under restrictions and batched queries},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Restrictions and queries}
+\fancyhead[R]{\small\sffamily\color{teal}R03}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\Cl}{\operatorname{Clop}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\osc}{\alpha}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ov}{\operatorname{ov}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\cl}{\operatorname{Clop}}
+\title{Total variation under restrictions and batched queries}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R03\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Total variation under restrictions and batched queries\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+When do separate restrictions determine convergence of laws of random
+clopen sets? We give a covering and partition criterion, and sharp bounds
+on the oscillation visible to a single restriction at a prescribed ratio
+of escaping mass. For a fixed pair of laws one measure controls the loss
+from every open erasure. Its total mass is at most $1+\log_2 N$ times
+the original variation if one side of the signed difference has support
+size $N$. Parity gives equality. When the same hidden set can be queried
+in $r$ rounds, $O(N^{1/r})$ questions per round suffice to preserve all
+variation. A construction with computable abbreviations exhibits the
+round obstruction within a sequence of shortest-sentence laws.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Sections 1--7\, from 03\quad $\cdot$\quad Sections 8--12\, from 08\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{The observation problem}
+
+Let $X$ be a nonempty compact metrizable zero-dimensional space without
+isolated points. Give the countable set $G=\Cl(X)$ the discrete
+topology. Indeed, every clopen is a finite union from a countable
+clopen base. A random element of $G$ can be viewed as a random
+continuous binary function on $X$. For each member of a nonempty
+family $\cA$ of nonempty clopens, we observe the law of the restriction
+\[
+ \pi_A:G\longrightarrow G_A=\Cl(A),\qquad x\longmapsto x\cap A.
+\]
+Only separate laws are given. In particular, observations on two
+disjoint regions need not reveal the dependence between them.
+
+For probabilities $p,q$ on a countable set put
+\[
+ d_{\TV}(p,q)=1-\ov(p,q),\qquad
+ \ov(u,v)=\sum_x\min\{u(x),v(x)\}.
+\]
+We also use the overlap for subprobabilities. For a sequence
+$\mathbf p=(p_n)$ on $G$ define
+\begin{equation}\label{def}
+ \alpha=\lim_{N\to\infty}\sup_{m,n\ge N}d_{\TV}(p_m,p_n),
+ \qquad e=\inf_{E\subset G\text{ finite}}\limsup_n p_n(E^c).
+\end{equation}
+Write $\alpha_A,e_A$ for the same quantities for
+$((\pi_A)_*p_n)$. Both decrease under restriction. Completeness of
+$\ell^1$ gives $\alpha=0$ precisely for total variation convergence.
+The condition $e=0$ is uniform tightness, since finitely many initial
+laws can be accommodated by enlarging a finite set.
+
+The classical marginal problem concerns extending compatible local
+laws to a joint distribution, as in Vorob'ev~\cite{vor}. Here the
+laws already come from joint distributions. Our problem concerns the
+loss of an asymptotic diameter under partial observation. Quantitative
+versions of Prokhorov's theorem relate noncompactness and lack of
+uniform tightness~\cite[Theorem~1.4]{ber}. In the discrete metric, the defect of
+uniform tightness used there has the finite-set form in
+\eqref{def}. Replacing a supremum over indices by a limit superior
+does not change the infimum, since any finite initial segment is tight. We distinguish that defect from oscillation within a
+fixed finite set and quantify how much of each defect survives
+restriction. For example, alternating the two parity laws on the
+unions of cells of a partition gives a tight sequence of diameter one
+whose projections are constant on every region missing a cell.
+
+For a finite clopen partition $\cF$ of $X$ into nonempty cells write
+\[
+ \cA_{\cF}=\{A\in\cA:A\cap F\ne\varnothing\text{ for every }F\in\cF\}.
+\]
+Call the condition $\cA_{\cF}\ne\varnothing$ for all $\cF$ the
+partition condition. Let $\pr(X)$ denote the Borel probabilities on $X$.
+For $\lambda\in\pr(X)$ set
+\[
+ c(\lambda)=\sup_{A\in\cA}\lambda(A),\qquad
+ h_{\cF}(\lambda)=\sup_{A\in\cA_{\cF}}\lambda(A),\qquad
+ c_*=\inf_{\lambda\in\pr(X)}c(\lambda),
+\]
+using zero for an empty supremum.
+
+\begin{theorem}\label{main}
+The best constant in $\sup_A e_A\ge C_e e$ for all sequences is $C_e=c_*$.
+The best constant in $\sup_A\alpha_A\ge C\alpha$ is zero when the
+partition condition fails. Otherwise it equals
+\begin{equation}\label{C}
+ C=\inf_{\lambda,\cF}
+       \frac{c(\lambda)}{2+c(\lambda)-2h_{\cF}(\lambda)} .
+\end{equation}
+For all sequences, tightness of every restricted sequence implies
+tightness of the original sequence exactly when $\bigcup\cA=X$.
+Convergence of every restricted sequence implies convergence of the
+original sequence exactly when coverage and the partition condition
+both hold.
+\end{theorem}
+
+In particular, a cover by $k$ members gives $c_*\ge1/k$. In the
+presence of the partition condition this yields $C\ge1/(2k+1)$.
+No finite family of proper clopens satisfies the partition condition:
+take the atoms of the algebra it generates.
+
+To state a refinement, fix $r\in[0,1]$ and put
+\[
+ C_r=\inf_{\mathbf p:\,\alpha>0,\,e=r\alpha}
+           \frac{\sup_A\alpha_A}{\alpha}.
+\]
+Let $\widehat C_r$ impose in addition that every pointwise
+subsequential limit on $G$ has mass $1-e$. All these infima are over
+nonempty classes, as the constructions below show.
+
+\begin{theorem}\label{refined}
+If the partition condition fails, then $C_r=\widehat C_r=rc_*$.
+Otherwise define
+\[
+ L(t,\lambda,\cF)=\max\{t c(\lambda),\,1-2t+2t h_{\cF}(\lambda)\}.
+\]
+Then
+\begin{align}
+ C_r&=\max\left\{rc_*,\,\inf_{\lambda,\cF,\,0\le t\le r}
+                   L(t,\lambda,\cF)\right\},\label{cr}\\
+ \widehat C_r&=\inf_{\lambda,\cF} L(r,\lambda,\cF).\label{hat}
+\end{align}
+All sharpness assertions remain true if the individual laws must have
+finite support.
+\end{theorem}
+
+\section{Subprobability limits and localization}
+
+\begin{lemma}\label{limits}
+Let $\cK$ be the set of pointwise subsequential limits of $(p_n)$.
+Then
+\[
+ e=\max_{u\in\cK}(1-|u|),\qquad
+ \alpha=\max_{u,v\in\cK}(1-\ov(u,v)),
+\]
+where $|u|$ denotes total mass. In particular $0\le e\le\alpha\le1$.
+\end{lemma}
+\begin{proof}
+A diagonal subsequence always exists and its limit has mass at most
+one. Along any such subsequence the mass outside a fixed finite set
+converges to one minus the limit mass on the set, so $e\ge1-|u|$.
+For equality exhaust $G$ by increasing finite sets $E_j$. Choose
+strictly increasing $n_j$ with $p_{n_j}(E_j^c)\ge e-1/j$ and pass
+to a pointwise convergent subsequence. Each fixed $E_i$ has limiting
+mass at most $1-e$.
+
+Choose pairs of indices tending to infinity with distances tending to
+$\alpha$ and pass to pointwise limits $u,v$. Fatou's lemma gives
+$\ov(u,v)\le1-\alpha$. Conversely take any two limit subsequences
+and any tail starting at $N$. Every overlap within that tail is at
+least one minus its diameter. First fix one actual law from the first
+subsequence and let the second index tend to infinity. Dominated
+convergence applies with the fixed law as majorant. Then let the
+first index tend to infinity using the second limit $v$ as majorant.
+Thus $\ov(u,v)$ has the same lower bound. Send $N$ to infinity and
+then consider also $u=v$.
+\end{proof}
+
+Suppose $p_n\to u$ pointwise along a subsequence. By further extraction
+we can assume that all restricted laws converge pointwise along this
+same subsequence, as $\cA$ and all $G_A$ are countable. Write the limits as
+\[
+ u_A=(\pi_A)_*u+\omega_A.
+\]
+Fatou's lemma on each fibre gives $\omega_A\ge0$. The extra mass
+records escaped outcomes that become fixed after restriction.
+
+\begin{lemma}[Localization]\label{loc}
+There is a single finite positive Borel measure $m$ on $X$ such that
+\[
+ m(X)=1-|u|,\qquad |\omega_A|\le m(X\setminus A)\quad(A\in\cA).
+\]
+In particular $e_A\ge m(A)$ for every $A$.
+\end{lemma}
+\begin{proof}
+Choose finite $\mathcal B\subseteq\cA$ and $\eps>0$.
+For each $A\in\mathcal B$ choose finite $D_A\subset G_A$ with
+$\omega_A(D_A)>|\omega_A|-\eps$. For $x\in G$, mark the members
+$A\in\mathcal B$ with $\pi_A(x)\in D_A$. There are only finitely
+many $x$ for which the marked sets cover $X$: there are finitely many
+subfamilies and values to choose, and the restrictions on a cover
+determine $x$. Include those $x$ in a finite set $E$ with
+$u(E)>|u|-\eps$.
+
+For each $x\notin E$ place mass $p_n(x)$ at a point outside all its
+marked sets. The resulting measure $m_n$ has mass $1-p_n(E)$ and
+\[
+ m_n(X\setminus A)\ \ge\
+ ((\pi_A)_*p_n)(D_A)-
+ \sum_{\substack{x\in E\\ \pi_A(x)\in D_A}}p_n(x)
+ \qquad(A\in\mathcal B).
+\]
+Take a weak limit along a further subsequence, using compactness of
+the space of subprobabilities on compact metrizable $X$. The sets
+$X\setminus A$ are clopen, so the limit receives at least
+$\omega_A(D_A)$ on each of them. Its total mass lies between
+$1-|u|$ and $1-|u|+\eps$. Exhaust $\cA$ by increasing finite families
+and send $\eps$ to zero, taking another weakly convergent subsequence
+of these measures. The same clopen test proves the claim.
+Finally $e_A\ge1-|u_A|=1-|u|-|\omega_A|\ge m(A)$ by Lemma~\ref{limits}.
+\end{proof}
+
+\section{Detection bounds}
+
+\begin{proof}[Lower bounds in Theorems~\ref{main} and~\ref{refined}]
+Apply Lemma~\ref{loc} to a limit attaining $e$. If $e>0$, normalization
+of $m$ gives $\sup_A e_A\ge c_*e$. This also holds when $e=0$.
+Since $\alpha_A\ge e_A$, this gives the term $rc_*$.
+
+Assume $\alpha>0$ and the partition condition. Choose $u,v$ attaining
+$\alpha$ in Lemma~\ref{limits} and localize on the two corresponding
+subsequences to obtain $m_1,m_2$. Write
+\[
+ 2t\alpha=2-|u|-|v|,\qquad m_1+m_2=2t\alpha\lambda.
+\]
+Here $0\le t\le r$ and $\lambda$ can be arbitrary for $t=0$. Since
+$\alpha_A$ dominates both $m_i(A)$, it follows that
+\begin{equation}\label{first}
+ \alpha_A/\alpha\ge t\lambda(A).
+\end{equation}
+Choose a finite $E\subset G$ with $u(E^c)+v(E^c)<\eps\alpha$.
+Take $\cF$ to be the nonempty cells of the partition generated by $E$.
+For $A\in\cA_\cF$, $\pi_A$ is injective on $E$, since two distinct
+elements differ on a whole cell. Consequently projecting $u,v$ can
+increase their overlap by at most $\eps\alpha$: first restrict both
+to $E$, then add back the tails. Passing from these pushes to the
+actual projected limits adds at most
+$(m_1+m_2)(X\setminus A)$ more, by Lemma~\ref{loc}. Applying
+Lemma~\ref{limits} to the projected sequence yields
+\begin{equation}\label{second}
+ \alpha_A/\alpha\ge 1-2t+2t\lambda(A)-\eps
+                      \qquad(A\in\cA_\cF).
+\end{equation}
+Take separate suprema in \eqref{first} and \eqref{second}, then the
+infimum allowed in \eqref{cr}, and send $\eps$ to zero. Under equal
+mass loss we have $t=r$, giving the lower bound in \eqref{hat}.
+\end{proof}
+
+\section{Sharpness}
+
+Choose a finite clopen partition $\cF$ and refine it repeatedly,
+splitting every cell properly at each step, so that eventually every
+fixed clopen is a union of cells at all subsequent levels. This is
+possible by enumerating $G$ and using the absence of isolated points.
+Write $Z_n$ for one random cell at level $n$, choosing each cell $B$
+with probability $\lambda(B)$. For fixed $A$ and large $n$, this
+cell lies in $A$ with probability $\lambda(A)$, and otherwise misses
+$A$. On the first event the restricted cell escapes every fixed
+finite list: no cell reappears at a later level. This applies even
+to atomic $\lambda$. Thus the full law of $Z_n$ has $e=\alpha=1$,
+and the projected law has $e_A=\alpha_A=\lambda(A)$. This proves
+sharpness for $C_e$.
+
+For a finitely supported law $R$ on $G$, write $R\oplus Z_n$ for
+the law of the symmetric difference of an independent $R$-sample
+and $Z_n$. Its projection has pointwise limit
+$(1-\lambda(A))(\pi_A)_*R$. Indeed, conditional on any fixed
+base element and any fixed candidate value on $A$, a cell inside
+$A$ producing that value is uniquely determined.
+
+\begin{proof}[Upper bounds in Theorem~\ref{refined}]
+Let $P,Q$ be uniform on the unions of an even, respectively odd,
+number of cells of $\cF$. For $A$ missing a cell, flipping that cell
+pairs the two laws without changing the restriction. Thus $P_A=Q_A$,
+where subscripts on fixed laws denote pushforwards. If $A$ meets
+every cell, $P_A,Q_A$ have disjoint supports.
+
+For $0\le t\le r$ and $s\in[0,1]$, take two sequences
+\begin{align*}
+ p_n^+&=(1-t)P+t\big(((1-s)P+sQ)\oplus Z_n\big),\\
+ p_n^-&=(1-t)Q+t\big(((1-s)Q+sP)\oplus Z_n\big).
+\end{align*}
+Their pointwise limits are $(1-t)P,(1-t)Q$. Interlacing the two
+gives $\alpha=1$ and $e=t$. For an $A$ missing a cell, both
+projected limits are $(1-t\lambda(A))P_A$. If $\cA_\cF$ is empty,
+take $t=r$ and minimize $c(\lambda)$ to prove both assertions in
+that case.
+
+Now assume the partition condition. Write $h=h_\cF(\lambda)$,
+$d=L(t,\lambda,\cF)$, and choose
+\[
+ s=\min\left\{1,\frac{1-th}{2t(1-h)}\right\},
+\]
+taking $s=1$ for zero denominator. For $A\in\cA_\cF$ set
+$w=\lambda(A)\le h$. The projected limits on $P_A,Q_A$ have
+coefficients
+\[
+ a(w)=1-t+t(1-s)(1-w),\qquad b(w)=ts(1-w)
+\]
+in opposite orders. Both are nonincreasing in $w$. If $s<1$,
+then $a(h)=b(h)=(1-th)/2$. Otherwise $a(h)=1-t\ge b(h)=t(1-h)$.
+In both cases $a(w),b(w)\ge(1-d)/2$ since $d\ge th$ and
+$d\ge1-2t+2th$. When $A$ misses a cell, the shared coefficient
+is at least $1-d$. For $t=r$ this already proves sharpness in
+\eqref{hat} by Lemma~\ref{limits}.
+
+To realize $e=r$ even when $t<r$, put $M=(P+Q)/2$. Choose cells
+$Z'_n$ from the same partitions using a second probability
+$\lambda'$. Interlace a third sequence
+\[
+ p_n^0=(1-r)M+r(M\oplus Z'_n)
+\]
+with the first two. The full limits give $\alpha=1$ and $e=r$.
+The new projected limit is $(1-r\lambda'(A))M_A$. Put
+$D=\max\{d,rc(\lambda')\}$. For every $A$ all three projected
+limits dominate the same measure $(1-D)M_A$, including when
+$P_A=Q_A$. Any pointwise subsequential limit is among these
+three. This proves $\alpha_A\le D$, including comparisons between
+different subsequences. Minimize first over $\lambda'$, then over
+$\lambda,\cF,t$ to conclude \eqref{cr}.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Without fixing $r$, minimize the maximum of the two affine terms in
+$L$ over $0\le t\le1$. They meet at
+$t_0=1/(2+c-2h)$, where $c=c(\lambda)$ and $h=h_\cF(\lambda)$.
+The denominator is at least one. The common value $t_0c$ is minimal
+and can be realized as an upper bound using the two sequences with
+$t=r=t_0$. This proves \eqref{C}.
+
+A cover has a finite subcover by compactness. Failure to cover gives
+a point outside every member, and taking $\lambda$ concentrated
+there in the cell construction gives $e=\alpha=1$ and convergent
+projections. If the partition condition fails, simply alternate the
+corresponding $P,Q$. All projections are constant. Together with
+the lower bounds these examples prove the two qualitative assertions.
+\end{proof}
+
+\begin{corollary}
+The unrestricted constant $C$ equals one if and only if every
+$\lambda\in\pr(X)$ satisfies $c(\lambda)=1$.
+\end{corollary}
+\begin{proof}
+Necessity follows from the single-cell example. For sufficiency mix
+$\lambda$ in equal proportions with a uniform law on one representative
+from each cell of $\cF$. Members of $\cA$ capturing mass arbitrarily
+close to one for this mixture must eventually contain all the
+representatives, and their $\lambda$-masses approach one.
+Thus $h_\cF(\lambda)=1$ and \eqref{C} applies.
+\end{proof}
+
+\section{A strict separation at half escape}
+
+Partition $X$ into three nonempty clopens $U,V_1,V_2$ and put
+$V=V_1\cup V_2$. Identify $U$ with binary sequence space and let
+$\sigma$ be fair product measure on it. Take
+\[
+ \cA=\{U\cup V_1,U\cup V_2\}
+ \ \cup\ \{V\cup W: W\in\Cl(U),\ \sigma(W)\le1/4\}.
+\]
+Every finite partition can be met by the second family by adding a
+sufficiently small cylinder in each cell contained in $U$.
+
+Write $p=\lambda(U)$. Then for every $\cF$,
+\[
+ c(\lambda)\ge(1+p)/2,\qquad h_\cF(\lambda)\ge1-3p/4 .
+\]
+The first assertion follows by averaging the first two sets. For the
+second, take $M$ equal-mass binary cylinders in $U$ at a level
+refining $\cF|_U$, with $M/4>|\cF|$. Take the $M/4-|\cF|$ cylinders
+of largest $\lambda$-mass and add at most $|\cF|$ more as needed to
+hit every cell not met by $V$. The selected mass in $U$ is at least
+$p(1/4-|\cF|/M)$. Let $M\to\infty$.
+
+For $\cF=\{U,V_1,V_2\}$, take $\lambda|_U=p\sigma$ and give
+each $V_i$ mass $(1-p)/2$. This realizes
+\[
+ c=\max\{(1+p)/2,1-3p/4\},\qquad h=1-3p/4.
+\]
+Hence $c_*=7/10$. The fraction in \eqref{C} is nondecreasing in
+both $c$ and $h$ on the relevant range. It is bounded below by
+$(1+p)/(1+4p)\ge2/5$. At $p=1$, $t=2/5$, the value of $L$ is
+$2/5$, and $c_*/2=7/20$. Thus
+\[
+ C_{1/2}=2/5,\qquad
+ \widehat C_{1/2}=\min_{0\le p\le1}\max\{(1+p)/4,1-3p/4\}=7/16,
+\]
+the latter minimum occurring at $p=3/4$. The largest mass loss and
+a pair realizing the tail diameter can therefore require different
+subsequences.
+
+\section{A finite covering dual}
+
+For $\cA_\cF\ne\varnothing$, put
+$L_r(\cF)=\inf_{\lambda,\,0\le t\le r}L(t,\lambda,\cF)$.
+For finitely supported probabilities $P_1,P_2$ on $\cA,\cA_\cF$
+respectively write $f_i(x)=P_i\{A:x\in A\}$.
+\begin{proposition}
+We have $c_*=\sup_{P_1}\min_{x\in X}f_1(x)$ and
+\[
+ L_r(\cF)=\sup_{v,P_1,P_2}
+ \left[1-v+r\min\left\{0,\min_{x\in X}
+       \big(v f_1(x)-2(1-v)(1-f_2(x))\big)\right\}\right],
+\]
+where $v$ ranges over $[0,1]$.
+\end{proposition}
+\begin{proof}
+Substitute $m=t\lambda$, ranging over positive measures of mass at
+most $r$. The objective is the supremum of the continuous affine
+functions $m(A)$ for $A\in\cA$ and $1-2m(X\setminus A)$ for
+$A\in\cA_\cF$. Its infimum equals the supremum of the minima of
+finite convex combinations. Indeed, for any number below the
+infimum, compactness gives finitely many functions whose maximum
+still exceeds that number everywhere. Their joint image is compact
+and convex and can be strictly separated from the closed lower
+orthant with this threshold in every coordinate. The separating
+normal has nonnegative entries by unboundedness of the orthant in
+every negative direction. Normalize its sum to one. The converse
+inequality is immediate. Give the first family total weight $v$.
+The minimizing measure for the combination is zero or has mass $r$
+at a minimizer of the displayed coefficient. The same argument with
+only the first family and mass fixed at one proves the first formula.
+\end{proof}
+
+\section{Application to adding axioms}
+
+Let $T$ be a consistent theory in a countable classical language whose
+Boolean algebra of sentences modulo provable equivalence is atomless.
+Its Stone space $X$ consists of complete consistent extensions, with
+basic clopens the sets of extensions containing a fixed sentence.
+The usual compactness theorem gives compactness, and every clopen is
+a finite union of basic ones. Thus the sentence algebra identifies
+with $G$ by completeness. Atomlessness excludes isolated points.
+For example, these hypotheses hold for a consistent computably
+axiomatizable extension of ZF by the incompleteness theorem applied
+after adjoining any one consistent sentence.
+
+Adding an axiom with nonempty truth set $A$ identifies exactly the
+sentences agreeing on $A$. Thus the resulting law is the pushforward
+by $\pi_A$. If all proper nonempty clopens are allowed, then
+$\sup_A\alpha_A=\alpha$ and $\sup_A e_A=e$: for any $\lambda$, a
+partition into arbitrarily many pieces has a cell of arbitrarily
+small mass, whose complement is allowed.
+
+In fact fix any pairwise disjoint sequence of nonempty clopens
+$H_i$ and set $A_i=X\setminus H_i$. Then
+\[
+ \sum_i(e-e_{A_i})\le e,\qquad \alpha_{A_i}\longrightarrow\alpha .
+\]
+The first claim follows from localization at a limit losing mass $e$.
+For the second, if $\alpha>0$ use \eqref{second} with the two fixed
+extremizing limits. Each cell of the chosen finite partition is missed
+by at most one $A_i$, and $\lambda(H_i)\to0$. Take the lower limit
+and then let $\eps$ decrease to zero.
+
+These conclusions apply, for instance, when the laws are obtained by
+sampling uniformly among pure logical equivalence classes having a
+representative within a length budget over a finite alphabet, then
+passing to the quotient by $T$. They concern the full projected laws,
+not just the probability that a sentence is decided. The constructions
+proving sharpness allow arbitrary sequences of laws. They do not
+settle convergence for a particular syntax.
+
+\section{From separate restrictions to repeated queries}
+The preceding infima range over sequences with no bound on their
+supports. At a fixed pair of budgets the positive part of the signed
+difference may have small support, even if the negative part does not.
+This gives a second bound, valid simultaneously over all erased regions.
+We also ask how much can be learned by addressing several questions to
+a single draw. For these results we allow isolated points and arbitrary
+closed restrictions.
+Let $T$ be a consistent theory in a countable classical language.
+Its Boolean algebra $G$ of sentences modulo provable equivalence is the algebra of clopens of the space $X$ of complete consistent extensions. Indeed, the truth sets of sentences form a separating clopen base, compactness reduces clopens to finite unions, and completeness identifies equality of truth sets with equivalence over $T$.
+For a consistent extension with closed set $A$ of completions, the new class of $x$ is its restriction $\pi_Ax=x\cap A$. A single additional axiom suffices for every nonempty clopen $A$.
+
+For laws $p,q$ on $G$, write $\delta=\TV(p,q)=\tfrac12\sum|p-q|$.
+The first experiment returns a law $(\pi_A)_*p$ for each $A$ separately. The second takes one hidden $x$ and permits questions
+\[
+ R_A(x)=
+ \begin{cases}
+ + & A\subseteq x,\\
+ - & A\cap x=\varnothing,\\
+ ? & \text{otherwise}.
+ \end{cases}
+\]
+The joint answer law uses the same $x$ throughout. The cost counts questions, without any bound on axiom length or on the work of deciding their answers. The procedures below are information bounds.
+
+Queries of inclusion and disjointness occur in concept learning \cite{ang}. Batched comparison has a classical round tradeoff \cite{aa}. We make no priority claim for that exponent or for balanced splitting. Our lower bound places the obstruction \emph{inside} one sequence of laws obtained by counting logical classes. This connects it to the choice of density for decidable sentences \cite{mo}. For erasures the parity example is related to the cube edge bound \cite{hart}. We need unequal weights, arbitrary overlapping deletion sets and control by just one side of a signed difference.
+
+\section{One measure for all erasures}
+Suppose $\delta>0$, and write $P=(p-q)_+/\delta$, $Q=(q-p)_+/\delta$.
+These are disjointly supported probability measures. Interchange $p,q$ if convenient.
+For $H=X\setminus A$ put $\ell(H)=\delta-\TV((\pi_A)_*p,(\pi_A)_*q)$.
+
+\begin{theorem}\label{eras}
+If $|\supp P|=N<\infty$, there exists a nonnegative Borel measure $\Lambda$ on $X$ such that
+\[
+ \ell(H)\le\Lambda(H)\quad\text{for all open }H,\qquad
+ \Lambda(X)\le(1+\log_2 N)\delta.
+\]
+Here restriction to the empty set is allowed and constant.
+More generally, for a set of $N$ positive atoms carrying mass $1-\eta$ or more under $P$, the same mass bound holds with $\ell(H)\le\Lambda(H)+\eta\delta$.
+\end{theorem}
+
+\begin{proof}
+For finitely many clopen tests refine them to a common clopen partition $E_1,\ldots,E_d$ with nonempty cells. Represent a point of $G$ by the word of its restrictions to these cells. Use the $N$ selected words as a dictionary, counting each once. For a word $x$ read successive coordinates as long as the prefix occurs in the dictionary. If the number of dictionary matches falls by a ratio $u>0$ (new count divided by old), charge $-\frac12\log_2 u$ to that coordinate. Stop before the first zero count. Each word incurs at most $\frac12\log_2 N$. For a $Q$-word give its first zero-count coordinate the additional charge one. That coordinate exists by disjointness.
+
+At a chosen point of $E_j$ place $\delta$ times the sum of the expected charges there under $P$ restricted to the dictionary (without renormalization) and under $Q$. This has the required mass bound. Inside each restriction fiber, match $P$ to $Q$ up to the smaller mass, for instance by using the product of conditional laws scaled by that mass. The matched mass is $\ell(H)/\delta$ by cancellation. Discarding matches outside the dictionary on the first side loses at most $\eta$.
+
+The first difference of each remaining pair lies in a cell contained in $H$. A $Q$-exit there pays one. Otherwise the two positive ratios $u,v$ at this split share a denominator and $u+v\le1$, so $-\tfrac12\log_2(uv)\ge1$. Summing over matches uses no more than either marginal charge at each endpoint. The same construction works for all the tests at once.
+
+Exhaust the countable clopen algebra by finite lists. Pass to a subsequence with convergent masses on every clopen. The resulting bounded content is a premeasure by compactness and extends to a Borel measure. For an open $H$, take increasing clopens $H_j$ exhausting it. In a matching for $H$, each matched pair differs on a compact clopen subset of $H$, eventually inside some $H_j$. Thus the overlap for $H_j$ increases to the overlap for $H$, proving the assertion.
+\end{proof}
+
+Consequently for nonnegative weights $w_i$ and a finite or countable family of open sets,
+\[
+ \sum_i w_i\ell(H_i)\le\delta(1+\log_2 N)
+             \sup_{x\in X}\sum_i w_i{\bf1}_{H_i}(x)
+ \qquad(\eta=0).
+\]
+For $k\ge2$ partition $X$ into $k$ nonempty clopens and take the uniform even and odd parity laws on unions of cells. Erasing any one cell makes the laws equal. The $k$ disjoint tests each lose one and $N=2^{k-1}$. For $N=1$ two points differing only on a proper clopen suffice when $X$ has at least two points. In particular, for any sequence of laws with support at most $N_n$ at time $n$, the average projected distance to time $l\ge n$ on any $m_n\ge(1+\epsilon)(1+\log_2 N_n)$ disjoint erasures controls the original distance by the factor $(1+\epsilon)/\epsilon$, uniformly in $l$.
+
+
+\subsection{The exact cost of covering the losses}
+The covering argument of Section~6 has a finite-budget counterpart.
+Let $b$ be the infimum of $\Lambda(X)$ over finite positive measures
+majorizing $\ell(H)$ on every open $H$. Allow $b=\infty$.
+\begin{proposition}
+One has
+\[
+ b=\sup\left\{\sum_{i=1}^k a_i\ell(H_i):
+  k<\infty,\ a_i\ge0,\ H_i\text{ clopen},\
+  \sum_{i=1}^k a_i{\bf1}_{H_i}\le1\right\}.
+\]
+When finite, the infimum is attained. Allowing arbitrary open $H_i$
+on the right does not change the value.
+\end{proposition}
+\begin{proof}
+Integration gives the upper bound for every packing, including with
+open sets. Suppose the clopen supremum equals $b_0<\infty$.
+For any finite list of clopens, place one variable for mass in each
+nonempty atom of their partition. Minimize the sum of these nonnegative
+variables subject to covering the listed losses. The dual linear
+program is exactly the displayed packing on this list. Both are
+feasible since the empty set has zero loss. Thus a measure of mass at
+most $b_0$ suffices on this list, placing each atom's mass at any of
+its points. Compactness of bounded positive measures in the weak-star
+topology gives one measure for all clopens. For an open $H$, the
+increasing clopen exhaustion and the matching argument in
+Theorem~\ref{eras} give $\ell(H_j)\uparrow\ell(H)$, proving the result.
+\end{proof}
+The disjoint parity examples above already saturate this dual.
+
+\section{The same draw queried in rounds}
+In each round $i$ issue up to $q_i$ questions simultaneously and use all previous answers in choosing them. Let $\Delta_{\mathbf q}$ be the supremum of the total variation between transcript laws under $p,q$, with the same strategy for each law. Randomizing the strategy cannot improve this by convexity.
+
+\begin{lemma}\label{split}
+For $M\ge2$ distinct candidates, one clopen query, with its answers coarsened to two, can leave each part with size at most $2M/3$.
+\end{lemma}
+\begin{proof}
+Use the atoms of the finite algebra generated by the candidates as columns, with membership bits as entries. A balanced column suffices. Otherwise each column has fewer than $M/3$ minority rows. Group columns by their majority bit. At most one row is never a minority, so for $M\ge3$ at least one group's minority union covers $M/3$ rows. For $M=2$ a differing column is balanced. In the chosen group take columns until the minority union first reaches $M/3$. It stays below $2M/3$. On the union of these atoms the event of being constantly the common majority bit is exactly the complement of the minority union.
+\end{proof}
+
+\begin{theorem}\label{round}
+Write $h=\lfloor q_r/2\rfloor$ and $b_i=\lfloor q_i/3\rfloor$ for $i<r$. Then for $|\supp P|=N$,
+\[
+ \min\left(1,\frac{h\prod_{i<r}b_i}{N}\right)\delta
+     \ \le\ \Delta_{\mathbf q}\ \le\ \delta .
+\]
+The lower bound uses only single-axiom queries. With individual adaptive queries, $\lceil\log_{3/2}N\rceil+2$ suffice for equality.
+\end{theorem}
+\begin{proof}
+The upper bound follows by taking preimages. Select the largest $h\prod b_i$ positive differences or all if fewer. Their total gives at least the displayed fraction. We test membership in this selected list even against samples outside it. Ignore the trivial case of a zero factor. Before round $i<r$ the list has size at most $b_i L$, where $L=h\prod_{i<j<r}b_j$. Split recursively until each leaf has size at most $L$. Unless already small, every leaf has size greater than $L/3$, hence there are fewer than $3b_i$ leaves. Ask all internal queries at once. Their answers route every sample to a leaf, correctly for samples on the list. In the last round verify every remaining candidate $x$ by asking for $+$ on $x$ and $-$ on its complement. Constants need only the test on $X$. This exactly detects the selected event. For individual queries use Lemma~\ref{split} sequentially and verify the last candidate.
+\end{proof}
+
+If only decision versus indecision is observed, the target becomes the distribution on complementary pairs. Orient a finite list of pairs to be true on one atom $z$ of the generated algebra. For each query $a$ in that algebra use decision on $a$ and on $a\cup z$. When constant on $a$, the oriented candidate agrees with its value on $z$ exactly when the second result is affirmative. Finally a nonconstant pair $\{x,x^c\}$ is certified by indecision on $X$ and decision on both $x$ and $x^c$. The constant pair is certified by decision on $X$. This costs at most twice the splitting budget and one extra final question.
+
+For identification on a known finite support with probabilities $p$, let $H$ denote entropy in nats and $h_2$ binary entropy in nats. The optimal average sequential cost lies between $H/\log 3$ and $H/h_2(1/3)+6$. The lower bound follows from the entropy chain rule. If a point has conditional mass at least $1/3$, check it at cost at most two. The expected number of these checks is at most three by conditioning at successive checks. Otherwise the weighted minority argument of Lemma~\ref{split} works since the never-minority mass is less than $1/3$. Each such split reduces expected remaining entropy by at least $h_2(1/3)$. Summing proves the upper bound.
+
+\paragraph{A finite obstruction.}
+Take a strictly nested chain of $2N$ clopens and put equal masses $1/N$ on alternating terms for the two laws. One query has at most two changes along the chain. Thus a transcript event occupies at most $\prod_i(2q_i+1)$ intervals. Each interval contributes signed mass at most $1/N$ in absolute value. The next sections place this obstruction inside a single counting process, where extra syntax, plateaux and semantic coincidences must also be controlled.
+
+\section{One syntax exhibiting the round obstruction}
+Assume $\ZF$ is consistent. Use prefix formulas with the ten characters
+$\in,=,\neg,\land,\lor,\leftrightarrow,\forall,\exists,0,S$.
+Terms are de Bruijn variables $S^i0$ with $0$ nearest. Both atomic relations are binary. Count only sentences. Equivalence before sampling is truth in the same nonempty structures with arbitrary membership relation. Give equal mass to each equivalence class with a representative of length at most $n$, then push the law to $G$ for $T=\ZF$. Denote the result by $p_n$ and its support size by $N(n)$.
+
+\begin{theorem}\label{hard}
+One extra kind of closed abbreviation over the same alphabet, usable at every formula position with linear expanded length and unchanged literal costs for old texts, gives
+\[
+ N(n)=\Theta(9^n n^{-3/2}),\qquad
+ .994<\inf_{F\subset G\ {\rm finite}}\limsup_n p_n(G\setminus F)<1 .
+\]
+For any sequence of round budgets $\mathbf q(n)$ with
+$\prod_i(2q_i(n)+1)=o(N(n))$,
+\[
+ \lim_{n\to\infty}\sup_{l\ge n}\Delta_{\mathbf q(n)}(p_n,p_l)=0.
+\]
+For each fixed budget $n$ admitting a sentence, the limit inferior of $\TV(p_n,p_l)$ as $l\to\infty$ exceeds $.994$.
+\end{theorem}
+
+For fixed $r$ this and Theorem~\ref{round} give order $N^{1/r}$ per round for a universal constant-fraction guarantee, and order $\log N$ sequentially. The upper bounds apply to unmodified syntax. The theorem gives no divergence claim for that fixed syntax.
+
+\subsection{A dense chain with short parameters}
+Use the parametric diagonal lemma in the arithmetic of $\ZF$ to obtain $J(i)$ asserting that the earliest certified proof of $\neg J(\bar j)$ for any numeral instance has refuted instance number $i$. Indeed for a formula code $e$ and certificate $u$, test whether $u$ encodes $j$ and a proof of the negated numeral instance of $e$ at $j$. This is primitive recursive with certificates for axiom enumeration. Use the least such $u$ in the fixed point. The theory proves uniqueness. If a genuine certificate existed, the least could be verified along with all earlier failures, proving the very instance refuted. Thus every standard $J(\bar i)$ is consistent with $\ZF$. This is related to flexible predicates \cite{kripke}.
+
+Let $\operatorname{Rat}(i,a,b)$ be an arithmetic graph enumerating all pairs $0<a<b$ by denominator, provably functional and correct on standard inputs. Guard the interpretation by a fixed theorem $B$ of $\ZF$ asserting that the operations give a nontrivial linearly ordered nonnegative commutative semiring with zero least, strict translation and strict multiplication by positives. This is a finite list of requirements including functionality and totality. For rational $t=u/v\in(0,1)$ put
+\[
+ \Phi_t=B\land\exists i,a,b\ [J(i)\land\operatorname{Rat}(i,a,b)
+                                \land 0<a<b\land av<bu].
+\]
+Cross multiplication in every model of $B$ proves monotonicity even if the selector is incorrect. In models of $\ZF$, a standard selected rational between parameters witnesses strictness. Write numerals from their bits by binding successive doubles plus a bit, nesting the remaining computation only once. Fixed operation templates refer to recent variables at bounded offsets. The first final numeral is referenced a bounded number of times across the second chain, with linear index cost. All fixed tests follow both chains. The total length is linear in the bit length.
+
+Let $E$ assert that every point has an outgoing membership edge and some point has no incoming edge. Its transpose $E^*$ is incompatible with $E$, and $\ZF$ proves $E$. Set
+$\Theta_t=(E\land\Phi_t)\lor(E^*\land\Phi_t^*)$,
+where star reverses membership atoms. Thus $\Theta_s$ implies $\Theta_t$ by pure logic for $s<t$, with strictness over both $\ZF$ and its transpose.
+
+\subsection{Coding and the tail estimate}
+Use ordered trees with zero, one or two children per node, each node in one of three colours. Encode the nine root types by distinct original characters in preorder. Prefix the tree by $0000$ at a formula position, where no old formula starts with $0$. Tree data are parsed only in this mode. Let $m_k$ count $k$-node trees, $L_k=\lceil\log_2m_k\rceil$, and assign tree number $i$ in computable order, $0\le i<m_k$, the abbreviation $\Theta_t$ with
+\[
+ t=\frac{2\lfloor i2^{L_k}/m_k\rfloor+1}{2^{L_k+1}} .
+\]
+The grammar parses uniquely with at most linear expansion. The grid $\Gamma_k$ is within $1/m_k$ of the left-endpoint grid. Its count in an interval differs from length times $m_k$ by a bounded constant. Since $m_{k+1}\ge3m_k$, reduced denominators distinguish layers. All points through layer $k$ are separated by at least $1/(4m_k)$.
+
+Let $M=\sum m_k z^k$. Count all formulas including open ones by $F$, and contexts with one formula hole of cost zero by $C$. Unique parsing gives
+\[
+ M=3z(1+M+M^2),\quad
+ F=z^4 M+\frac{2z^3}{(1-z)^2}+3zF+3zF^2,\quad C=(1-3z-6zF)^{-1}.
+\]
+At $r=1/9$, $M(r)=1$, $F(r)<.0058$ by substitution of $.0058$ as a supersolution. The tree discriminant is $(1-9z)(1+3z)$. Since $3r+6rF(r)<1$, implicit differentiation gives singular multiplier $r^4 C(r)$ for $F$ at the unique dominant tree square root. The coefficient rule \cite{fs} yields
+\[
+ m_k\sim\frac{\sqrt3}{2\sqrt\pi}9^kk^{-3/2},\qquad
+ [z^{k+4}]\frac{F}{1-z}\sim m_k\frac{C(r)}{1-r}.
+\]
+For fixed $J$ and $k$ large, a text of cost at most $k+4$ contains at most one abbreviated tree of size $\ge k-J$. The number containing one divided by $m_k$ tends to
+$\sum_{j=0}^J r^j\sum_{i\le j}[z^i]C$,
+by replacing the abbreviation by the hole. As $J$ increases these limits exhaust $C(r)/(1-r)$. The remaining texts have arbitrarily small relative upper density. Imposing closure and reducing to distinct classes cannot increase this absolute error.
+
+\section{Counting after semantic identifications}
+For a closing context $P$ set $f_P(t)=P(\Theta_t)$. Each structure reads either $P(\bot)$ or $P(\top)$ according to one monotone bit, even below quantifiers. Its direction can depend on the structure. Intervals are restricted to rational parameters with lengths measured on their real counterparts.
+
+\begin{lemma}\label{grid}
+For fixed contexts the following hold.
+\begin{enumerate}
+\item Equality $f_P(t)=f_Q(t)$ in pure logic cuts out an interval. A single query on $f_P(t)$ changes its answer at most twice.
+\item The number of distinct common pure classes $f_P(t)=f_Q(s)$ with $t\ne s$ on the first $k$ grids is $o(m_k)$, including when $P=Q$.
+\item Remove from $(0,1)$ the open interiors of all positive-length fibers of $f_P$ in pure logic and call the remainder $K_P$. For unions $D$ of at most $d_k=o(m_k)$ intervals,
+\[
+ |\{f_P(t):t\in\Gamma_k\cap D\}|=m_k\,|K_P\cap D|+o(m_k)
+\]
+uniformly in $D$, counting classes on the left and using Lebesgue length on the right.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Each structure imposes an interval condition on same-parameter equality since the contexts use the same selector. Likewise the $+$ and $-$ sets are intervals by intersection over models. If both occur, every such model changes in the same direction, so these are opposite end segments. If one is empty there are again at most two changes.
+
+Consider $t<s$. Record intervals $(t,s)$ for different common classes cannot overlap. Indeed, if $t\le t'<s$ and $t'<s'$, in any structure where selectors at $t,t'$ differ both selectors at $s,s'$ are true. Equality follows there from $Q$, and in every other structure from $P$. The supremum record lengths per class sum to at most one by finite approximation. The number at least $1/(4m_k)$ is $o(m_k)$ by first removing a finite initial part. Reverse the contexts for $s<t$.
+
+Each fiber is an interval by the single-change property. Discard closures of finitely many positive-length fibers leaving total length below $\epsilon$ among the rest. Each discarded closure loses at most three classes including endpoints. The residual grid count differs from the residual length times $m_k$ by $O(d_k+1)$ for the fixed discarded list. Its length differs from $|K_P\cap D|$ by at most $\epsilon$. A remaining fiber with $a>0$ grid hits contributes at most $a-1$ duplicates, bounded by $4m_k$ times its length. Let $\epsilon$ decrease to zero.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{hard}]
+At budget $k+4$ enumerate for each $j$ the closing contexts of cost at most $j$, with the bare hole first, then its negation if available. Let $D_{j,P}$ be where $P$ does not coincide at the same parameter with any earlier context on that list. These are finite unions of intervals. For a transcript event $W$ let $D_P(W)$ be where $f_P(t)$ yields that event. Round $i$ splits each current interval into at most $2q_i+1$ intervals by Lemma~\ref{grid}. Thus $D_P(W)$ uses at most the product in the theorem, uniformly even for varying questions. Put
+\[
+ B(W)=\sum_{j\ge0}r^j\sum_{P}|K_P\cap D_{j,P}\cap D_P(W)|,\qquad
+ V=B(\text{all}).
+\]
+The series is bounded by $C(r)/(1-r)$ and $V\ge1$. Initially assume the interval budget is $o(m_k)$. For fixed $J$ count texts with one long tree using grid $\Gamma_{k-j}$ for $0\le j\le J$. Priority handles same-parameter duplicates since layers are disjoint. Apply the third part of the lemma within each entry. Cross-entry duplicates at distinct parameters cost $o(m_k)$ by the second part after reducing each entry to distinct classes. Events agree on duplicates. Dividing by $m_k$ and using $m_{k-j}/m_k\to r^j$ gives the truncated series uniformly. The text tail estimate removes the truncation. Thus the number of pure classes is asymptotic to $Vm_k$ and the event probability differs from $B(W)/V$ by $o(1)$ uniformly. The support size lies between $m_k$ and the pure count by strictness of the bare chain. This proves the scale and validates the interval budget. For any sequence of later budgets the same event uses the same integral and the same little-oh condition holds. Taking suprema proves the transcript assertion.
+
+For a fixed quotient point, equality to that point again cuts out an interval by intersection over models. The count gives a pointwise limit $\nu$ of mass at most one. Escape equals $1-\nu(G)$ by finite exhaustion. The bare hole and its negation contribute $(1+r)/(1-r)=1.25$ to $V$ and zero to any point mass. Other unary contexts preserve or complement the closed hole. For contexts with a binary gate, compress the unary string from the hole to the first such gate to at most one negation. Removed quantifiers bind nothing and other indices do not change. The two orientations, three gates, sibling and outer context give
+\[
+ V\le 1.25+\frac{(1+r)6rF(r)C(r)}{1-r}<1.2573.
+\]
+Indeed at each parameter the number of distinct contextual values is bounded by the compressed text count, and dropping $K_P$ only increases the integral. Thus $1-\nu(G)\ge1.25/V>.994$. The fixed context $X'\mapsto X'\land\neg E$ collapses to false over $\ZF$ while remaining strictly increasing on transpose models. At extra cost $c$ it supplies $m_k$ distinct pure classes, so the limiting false mass is at least $r^c/V$. Finally the support of any fixed $p_n$ captures limiting mass at most $\nu(G)$.
+\end{proof}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ber} B. Berckmoes,
+On the Hausdorff measure of non-compactness for the parametrized
+Prokhorov metric, \href{https://arxiv.org/abs/1604.03762}{arXiv:1604.03762}
+(2016), especially Theorem 1.4.
+
+\bibitem{vor} N. N. Vorob'ev,
+Consistent families of measures and their extensions,
+\emph{Theory of Probability and Its Applications} \textbf{7} (1962),
+\href{https://doi.org/10.1137/1107014}{doi:10.1137/1107014}.
+
+\bibitem{aa} N. Alon and Y. Azar, \emph{Sorting, approximate sorting, and searching in rounds}, SIAM J. Discrete Math. (1988), \href{https://doi.org/10.1137/0401028}{doi:10.1137/0401028}.
+
+\bibitem{ang} D. Angluin, \emph{Queries and concept learning}, Machine Learning 2 (1988), 319--342. \href{https://homepages.math.uic.edu/~lreyzin/papers/angluin88.pdf}{Article}.
+
+\bibitem{fs} P. Flajolet and R. Sedgewick, \emph{Analytic Combinatorics}, Cambridge University Press, 2009, Chapter VI.
+
+\bibitem{hart} S. Hart, \emph{A note on the edges of the $n$-cube}, Discrete Mathematics 14 (1976), \href{https://doi.org/10.1016/0012-365X(76)90058-3}{doi:10.1016/0012-365X(76)90058-3}.
+
+\bibitem{kripke} S. A. Kripke, \emph{Flexible predicates of formal number theory}, Proc. Amer. Math. Soc. 13 (1962), 647--650.
+
+\bibitem{mo} \emph{Is there a useful measure of density of decidable sentences in PA?} \href{https://mathoverflow.net/questions/450791}{MathOverflow 450791} (2023).
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

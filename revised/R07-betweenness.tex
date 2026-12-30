@@ -1,0 +1,1146 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Boolean betweenness, disjoint labels and local comparisons},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Boolean betweenness}
+\fancyhead[R]{\small\sffamily\color{teal}R07}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\title{Boolean betweenness, disjoint labels and local comparisons}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R07\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Boolean betweenness, disjoint labels\\and local comparisons\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+Three observation problems concern the disjoint increments of Boolean
+betweenness. We recover betweenness from parity on unordered samples
+with perturbations of order at most two and give sharp variable bounds.
+We also classify embeddings preserving unordered collinearity on entire
+Boolean algebras. With the algebra given, we count join homomorphisms
+compatible with equality tests on disjoint arguments and obtain the
+leading term of the logarithmic ambiguity. Finally, when overlap is
+supplied only locally along a graph, we relate the quantifier rank of
+global comparison to graph diameter. We give matching orders for graphs
+arising from finite label sets. The three observation languages carry
+different information.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Sections 1--5\, from 07\quad $\cdot$\quad Sections 6--10\, from 07b\quad $\cdot$\quad Sections 11--14\, from 07c\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{Observation and results}
+Write $+$ for symmetric difference in a Boolean algebra $B$, and set
+\[
+ I(b,a,c)\ \Longleftrightarrow\ (a+b)\wedge(a+c)=0 .
+\]
+This says that $a$ is between $b$ and $c$. For distinct arguments let $U$
+mean that one of them is between the others. Set $U=0$ on repetitions.
+Translation preserves both relations. On a cube $U$ is the collinearity
+hypergraph of the Hamming metric. It forgets which point is in the middle.
+
+Suppose $B$ is nontrivial and atomless and $W\subseteq B$ meets every
+$(p,q)=\{u:p<u<q\}$ for $p<q$. Nothing requires $W$ to be closed under
+any Boolean operation. Fix $n\ge3$. On $n$-subsets of $W$ observe
+\begin{equation}\label{obs}
+ X(S)=\bigoplus_{A\in[S]^3}U(A)\ \oplus
+ \bigoplus_{A\subseteq S,\ |A|\le 2}e(A)\ \oplus\ \eta(S).
+\end{equation}
+Here $e$ is arbitrary, including its value on the empty set. A line
+fixes $n-1$ points and varies the last one. We use the language of $X$
+and equality, with $X$ symmetric and false on repetitions.
+
+\begin{theorem}\label{width}
+The minimum number of reusable variable names for a parameter-free
+uniform definition of $I$ on $W$ is $\max(6,n+2)$. The same holds for
+$U$. On the subclass of complement-closed samples the answer is $n+2$.
+These assertions hold in each of the following regimes.
+\begin{enumerate}
+\item No errors $\eta$, ordinary first-order logic.
+\item A fixed bound $k$ on the number of errors per line, first-order
+logic with unary finite threshold counting.
+\item Finitely many errors on each line, first-order logic with the
+unary quantifier for infinitely many witnesses.
+\end{enumerate}
+In all cases the full affine Boolean geometry and the individual errors
+$\eta$ can be interpreted. The variable bounds concern $I$ and $U$.
+\end{theorem}
+
+Threshold quantifiers bind one variable. Expanding them into ordinary
+first-order formulas can cost additional names. A complementary pair
+need not occur in $W$ at all. In a countable atomless algebra one can
+enumerate the intervals and meet each while avoiding the finitely many
+previous points and their complements.
+
+\paragraph{Related work.}
+Bodor, Kalina and Szab\'o \cite[Theorem~15]{bks} determine the
+automorphism group of the full median function on the countable
+atomless Boolean algebra. Here we ask for definitions in a reduct
+on a possibly incomplete sample. The first sum in \eqref{obs} on a finite
+set is an inclusion matrix over $\F$. For the diagonal form approach
+to its rank see Friedl and R\'onyai \cite{fr}. Our observation allows
+the entire lower-order term as a nuisance. The local cancellation used
+below is ordinary switching of a graph together with complementation.
+The work is in identifying the attainable switched diagrams, then
+proving matching variable lower bounds. Section~\ref{emb} addresses the
+separate question of embeddings of the unperturbed ternary relation.
+Its finite automorphism groups agree in dimensions at least four with
+the known groups of folded cubes \cite{mir}. The embedding statement
+also allows arbitrarily many output coordinates.
+
+\section{A finite test with five anchors}
+Choose distinct anchors $a,b,c,d,e_*$ indexed $0,1,2,3,4$. If $n=3$,
+form $G_{ij}=X(i,j,v)$ for a new point $v$. If $n\ge4$, add $n-4$
+further points to obtain a set $F$ of size $n+1$ and put
+\[
+ G_{ij}=X((F\setminus\{i,j\})\cup\{v\})\qquad(0\le i<j\le4).
+\]
+In this formula indices stand for the corresponding points. Always exclude
+all old points from the choices of $v$.
+
+For $m=4,5$ anchors, encode an edge vector $G$ by the bits
+$G_{ij}+G_{0i}+G_{0j}$ for $1\le i<j<m$ in lexicographic order,
+most significant first, with addition in $\F$. Complement all bits if
+the first is one. Call this linear map $h$. Its kernel is exactly
+$G_{ij}=r_i+r_j+s$. Indeed, if the triangle bits are all $s$,
+take $r_0=0$ and $r_i=G_{0i}+s$ for $i>0$.
+
+Outside at most ten lines' error sets, $h(G)$ differs from
+$h((U(i,j,v))_{ij})$ by a single translation independent of $v$.
+For triples the terms of $e$ involving $v$ are in the kernel.
+For larger $n$, let $T$ sum $U(u,w,v)$ over all pairs in $F$ and
+let $L_i$ be the sum over pairs incident with $i$. The contribution
+of triples containing $v$ is
+$T+L_i+L_j+U(i,j,v)$.
+The terms $e$ involving $v$ again have the kernel form. All remaining
+terms are constant as functions of $v$.
+
+Translate $a$ to zero. The cells of the finite subalgebra on the anchors
+are specified by the patterns of their bits after deleting anchor zero.
+Write $K=\sum_c2^c$ over the realized patterns, encoding anchor $i>0$
+by bit $i-1$ of $c$. For the true edge vector $U(i,j,v)$ let
+$R_0(K)$ be the set of codes realized when $v$ splits at least one cell,
+and $R_1(K)$ the set allowing all choices of $v$ distinct from the anchors.
+Each cell permits the values $0$, $1$, or both. Any pattern with a split
+is attained infinitely often in $W$. Within each split cell force a
+nonzero part of each value, leaving a nonzero subblock free. The
+constraints give a closed interval with distinct endpoints. Undoing the
+translation still gives an interval with distinct endpoints, since only
+the prescribed bits change. It contains infinitely many disjoint open
+subintervals by atomlessness. This justifies any finite exclusions.
+
+Retain observed codes attained at least once, more than $10k$ times,
+or infinitely often, respectively. For the resulting set $R$ there is a
+translation $t$ with
+\begin{equation}\label{sand}
+ R_0(K)\subseteq R+t\subseteq R_1(K).
+\end{equation}
+The inclusion form accounts for missing isolated answers.
+
+\begin{lemma}[Finite diagram test]\label{finite}
+A code set $M$ is encoded by $\sum_{h\in M}2^h$. For five anchors, the
+following are all solutions of $R_0(K)\subseteq M+t\subseteq R_1(K)$
+with $M$ one of the two hexadecimal masks in the first column.
+Both inclusions are equalities in every listed case.
+\[
+\begin{array}{c|r|r|l}
+ M&K&t&\text{realized patterns}\\ \midrule
+ \mathtt{171EBCFB}&8800&13&5,6,9,13\\
+ \mathtt{3FFDFDFD}&8548&7&2,5,6,8,13\\
+ \mathtt{3FFDFDFD}&9748&7&2,4,9,10,13
+\end{array}
+\]
+For four anchors $R_0=R_1$ and the number of codes is three when the
+anchors form two complementary pairs and four otherwise.
+\end{lemma}
+
+\begin{proof}[Finite verification]
+The accompanying program \texttt{check\_geometry.py} implements the
+following exhaustive test. For $m$ anchors use all nonempty supports
+among the $2^{m-1}$ patterns. Drop supports with two identical anchor
+columns. This leaves $63{,}384$ supports for five anchors. For four
+anchors the counts with zero, one and two complementary pairs are
+$159,30,3$.
+
+For each support use disjoint submasks $D,W_1$ of $K$. They record the
+split cells and the cells constantly one for the probe. When $D=0$,
+skip $W_1$ equal to an old column. To compute a code, start with no
+excluded centres for each pair. For every realized cell and every allowed
+probe bit there, exclude the unique minority position of the three bits
+when there is one. Set the edge to one if fewer than three positions
+have been excluded, then apply $h$. Insert the code in $R_1$ and also in
+$R_0$ if $D\ne0$. Compare the masks with each translate individually.
+These instructions involve only finite loops and Boolean operations.
+
+For reproducibility, the implementation combines exclusions by bitwise
+union on the two masks $K\setminus W_1$ and $W_1\cup D$. The first
+contains cells permitting probe zero, the second cells permitting one.
+It tests simple single-cell splits first. A forced code outside a
+candidate translate discards that translate permanently. Only if every
+candidate is discarded does it skip a support. For each surviving support
+all admissible extensions are checked. The four-anchor test uses no
+pruning.
+\end{proof}
+
+For three distinct points we can now define $I(b,a,c)$ by asking for
+$d,e_*$ and the fillers such that $R$ is a translate of either target.
+Indeed, projecting the listed patterns to their low two bits gives
+$\{1,2\}$ or $\{0,1,2\}$. In either case $b,c$ are disjoint after
+translation. Conversely these are the only possibilities when $a$
+is between $b,c$. Use support $8800$ in the first case and $8548$
+in the second. Adding first $d$, then $e_*$, splits at least one old
+cell at each step, as is seen by successively keeping three and four
+low bits. Hence witnesses exist in $W$. Choose any further distinct
+fillers. Equalities in the lemma force exactly the desired translate.
+For repeated points use equality.
+
+Membership in a finite list of translates requires only a finite Boolean
+combination of the threshold tests. The same $v$ is reused, giving
+$\max(6,n+2)$ names. Taking the disjunction over the possible middles
+defines $U$.
+
+\section{Five variables for a complement-closed sample}
+Here $n=3$. The four-anchor test, now counting beyond $6k$ if
+appropriate, recognizes two complementary pairs. Thus $a,b$ are
+complementary exactly when they are distinct and for each third point $c$
+there exists a fourth point $d$ making this test succeed. If they are
+not complementary, choose $c$ outside both complementary classes.
+This uses five variables.
+
+Write $[a]=\{a,\neg a\}$ and use three distinct classes. At a Boolean
+cell the bits of $a,b,c$ up to simultaneous reversal have four possible
+patterns, all equal or one of three minorities. At least three occur,
+since otherwise two points agree or are complementary. Let $V$ mean
+exactly three occur. This is independent of the representatives.
+Writing $a^0=a,a^1=\neg a$, we have
+\[
+ V(a,b,c)=\bigoplus_{i,j\in\{0,1\}}U(a^i,b^j,c).
+\]
+Indeed the four flips permute the missing pattern through all four
+possibilities when there is one, and $U$ fails precisely when all
+three minorities occur.
+
+For a pair $E=\{[a],[b]\}$ replace $U$ in the sum by $X$, obtaining
+$Z_E(c)=V_E(c)+g_E+N_E(c)$. Here $g_E$ sums the four cross-edge
+terms and $N_E$ sums four errors. As a function of any one variable
+the errors have at most $4k$ exceptions, or finitely many in the
+unbounded regime. This follows because complementation is a permutation.
+
+For distinct pairs $E,F$, the joint answers $(V_E(c),V_F(c))$
+include $00,10,01$ infinitely often, outside the classes in use.
+For each $E$ there is an $F$ for which $11$ never occurs.
+To see this, $E$ partitions the unit into $a+b$ and its complement.
+The answer is one exactly when $c$ equals $a$ or $\neg a$ throughout
+one of the parts. Splitting every common cell gives $00$.
+For $10$ prescribe $a$ on one $E$-part and split every common cell
+outside. If this forces $V_F=1$, an entire $F$-part lies in the
+prescribed part with its representative equal there to $a$ or its
+complement. Failure with both choices would give the same two parts
+and the same two classes, contrary to $E\ne F$. Reverse roles for $01$.
+Finally choose $f,g\in W$ successively so each $E$-part
+realizes all four patterns of $(f+a,g+a)$, by splitting every current
+cell at each step. Use $F=\{[f],[g]\}$. Each intersection of an
+$E$-part with an $F$-part is nonzero with $f+a$ nonconstant there.
+No simultaneous affirmative answer is possible.
+
+Read the joint $Z$ answers on a variable $c$, with threshold $8k$
+or the corresponding occurrence test. Choose $F$ giving exactly three
+retained answers. This is possible by the preceding construction.
+The missing answer has first bit $1+g_E$, since the other three
+translated answers are compulsory. Thus $V$ is recovered up to $N_E$.
+
+For distinct classes put
+\[
+ H_a(b,c)=U(a,b,c)+U(\neg a,b,c)
+\]
+and use $Y$ for the same expression with $X$. The low-order contribution
+to $Y$ has the form $s_a+r_a(b)+r_a(c)$. Use
+\[
+ Y_a(b,c)+Y_a(d,c)+Y_a(b,f)+Y_a(d,f).
+\]
+First vary $d$ with recovered $V(a,c,d)=0$, then $f$ with recovered
+$V(a,b,f)=V(a,d,f)=0$, avoiding all class repetitions. Splitting all
+cells supplies infinitely many choices. Except on at most $6k$ outer
+choices and, for each remaining choice, $12k$ inner choices, the three
+auxiliary terms have true $H=0$ and no $Y$ errors. Indeed each uses one
+$V$ and one $Y$ with at most $4k$ and $2k$ exceptions. Hence the unique
+answer attained beyond those nested thresholds is $H_a(b,c)$ plus its
+two original errors. Use existence twice in the clean case or infinitely
+many twice for finite exception sets.
+
+The three true cyclic $H$ bits are $000$ for four patterns, $111$ for
+missing all-equal and a single one at the missing minority otherwise.
+Consequently the approximate test for $a$ in the middle uses $100$.
+It has at most $6k$ exceptions per line or finitely many. Repetitions
+and complementary pairs can be handled exactly, as the third point
+between complementary endpoints is always the middle.
+Finally $I(o,x,y)$ holds precisely if there are at most $12k$ points $u$
+with approximate $I(o,u,x)$ true and approximate $I(o,u,y)$ false.
+Use zero or finiteness as appropriate. In coordinates translated by $o$
+a failure of $x\le y$ supplies infinitely many such true counterexamples
+inside $x\setminus y$.
+At most five names are live at a time. The joint test needs four
+representatives and a probe, the rectangular sum three representatives
+and two probes. In each individual $X$ atom, complements of its three
+arguments can be bound one at a time using spare names, shadowing
+an original name after its replacement. A complement test itself
+needs just two free names.
+
+\section{Lower bounds, missing points and errors}
+On a countable sample, we arrange $e$ so that for any set of at most
+$m$ old points every prescribed pattern of $X$ on $n$-sets involving
+one new point and $n-1$ old ones occurs infinitely often. Take $\eta=0$.
+List the finite requests with repetitions. At each stage fix any
+necessary old bits and choose a point untouched by earlier assignments.
+Terms on the new singleton and its incident pairs are free.
+
+For $n\ge4$ take $m=n$ and $W=B$. At the maximum size, the changes
+on the $n$ queries omitting old point $i$ are $s+\sum_{j\ne i}r_j$.
+Any prescribed change vector is obtained by setting $r_i$ to its
+$i$-th entry and $s=\sum r_i$. Smaller requests extend to this size.
+For $n=3$ and $W=B$ take $m=3$. Every vector on three edges has the
+form $s+r_i+r_j$. On a sample containing no complementary pair
+take $m=4$. The four-anchor lemma supplies infinitely many new points
+for every required coset of the switches and complementation.
+Then choose the free bits to achieve the requested vector.
+
+By induction on formulas, at most $m+1$ variables can distinguish
+tuples only by their atomic diagrams in this structure. Rebinding a
+name leaves at most $m$ old distinct points. Repetitions correspond
+one to one, while each fresh atomic extension occurs infinitely often
+on both sides. This also handles finite thresholds, the infinity
+quantifier and infinitary Boolean combinations. For $n\ge4$ all
+distinct triples have the same atomic diagram. For $n=3$ prefix the
+construction with two disjoint triples, one with a specified middle
+and one noncollinear, prescribing a free edge on each to make their
+$X$ bits agree. Such triples exist by successive splitting or by
+choosing a disjoint pair after translation. This proves all lower bounds.
+
+To interpret the missing points, use a sample origin $o$. Translated
+order is $I(o,x,y)$. Each algebra element is a join of two sample
+elements in these coordinates. For $p>0$ choose $0<u<p$ and
+$p\setminus u<v<p$ from the translated sample. Represent zero by
+two copies of the origin. The order of two joins is tested by inclusion
+in reverse order of their sets of sample upper bounds. Indeed, given
+a nonzero excess, split it into two positive parts, exclude one from
+an upper bound of the other join and allow the second to vary.
+Interval density supplies a separating sample upper bound.
+This interprets the algebra by pairs modulo equal joins. Changing
+origin is translation by the new origin in the old coordinates.
+The interpretations thus agree up to the prescribed affine change,
+and a sample isomorphism has a unique affine extension.
+
+Subtract the recovered $U$ contribution from \eqref{obs}. For any
+given $S$, replace three of its members independently by fresh points,
+taking the sum of all eight evaluations. Each low-order term cancels.
+In order of the three new choices there are at most $k,2k,4k$ exceptional
+values for the last new point of the corresponding terms, conditional
+on earlier choices. Successive nested counting beyond these thresholds
+therefore recovers exactly $\eta(S)$. The finite-per-line version uses
+three infinity quantifiers. This also gives the aggregate contribution
+of $e$. Its individual bits need not be identifiable, as flipping
+all pair terms at one vertex changes no triple sum for $n=3$.
+This completes the proof of Theorem~\ref{width}.
+
+\section{Embeddings of the unordered relation}\label{emb}
+We now drop atomlessness but use all points, without perturbations.
+An embedding below is an injection preserving both truth and falsity
+of $U$. Normalize it by translating the image of zero to zero. For
+a finite cube the output columns are the bits read on the atoms of
+the finite subalgebra generated by the image. Duplicate columns are
+allowed. A triple fails $U$ exactly when all three positions appear
+as minorities.
+
+\begin{theorem}\label{star}
+On the $d$-cube with $d\ge4$, set $v_0=0$. In any normalized
+embedding into a Boolean algebra the distinct nonconstant columns
+are precisely
+\[
+ v_i+v_k\qquad (0\le i\le d,\ i\ne k)
+\]
+for a unique centre $k$. Conversely each such family, with arbitrary
+repetitions and optional zero columns, gives an embedding.
+\end{theorem}
+
+\begin{proof}
+In dimension three the noncollinear triples are precisely the triples
+of equal parity. Each minority must occur exactly once for a
+noncollinear triple, making all pair distances two. Conversely, after
+translation to include zero, two distinct weight-two words overlap
+and are incomparable.
+
+In an embedding of this cube, any output column is constant or is
+balanced on both parity classes. Translate one odd image to zero.
+The four even images are pairwise comparable or disjoint, by considering
+each pair with zero. If three contain one atom, they form a chain,
+contrary to noncollinearity. Thus at most two even images disagree
+in that column with any specified odd image. Interchanging parities
+gives the same bound. A nonconstant column must now be balanced on
+both classes.
+
+For $d\ge4$, write a column as a multilinear polynomial over $\F$.
+Every three-face has even column sum by the preceding fact, so every
+mixed third difference vanishes. The degree is at most two, since
+a monomial involving any fixed three indices contributes its own
+distinct residual monomial to that difference. Write $q_{ij}$ for
+quadratic coefficients. Summing over the even half of an $i,j,k$ face,
+with the other bits zero, gives
+\[
+ q_{ij}+q_{ik}+q_{jk}=0.
+\]
+Repeating with coordinates $k,l$ tied together gives
+$q_{ij}+q_{ik}+q_{il}+q_{jk}+q_{jl}=0$, since duplicating a coordinate
+preserves $U$. Combining with the equations for $ijk$ and $ijl$
+gives $q_{ij}=0$. Normalization removes the constant. Three or more
+linear terms would give a parity column on some three-face, impossible
+by balance.
+
+Each nonconstant column is therefore an edge on indices $0,\ldots,d$.
+The graph is connected, since flipping a component away from zero would
+otherwise preserve every bit. A simple three-edge path would allow us to
+write the pairs of bits of $x,y$ successively as $00,10,01,00$ along
+it, and $00$ elsewhere. Translate all pairs by the pair at index zero.
+Only three patterns occur, including $00$, so $0,x,y$ are collinear.
+Yet the path edges see $10,11,01$, contradicting collinearity in the
+image. Thus the graph is a star. Indeed every vertex outside a two-edge
+path must attach directly to its centre and no two leaves can meet.
+
+Conversely, adjoining column zero ensures the all-equal pattern occurs.
+Noncollinearity means that all four triple patterns modulo simultaneous
+reversal occur. Adding the column at the centre to all columns merely
+permutes these patterns. The centre becomes zero and all other bits
+are exactly the star edges. They determine the input uniquely.
+\end{proof}
+
+Thus the automorphism group in dimension $d\ge4$ is
+$(\F^{d+1}/\langle\mathbf1\rangle)\rtimes S_{d+1}$. Choosing which
+coordinate to normalize and ordering the remaining coordinates
+amounts to permuting the $d+1$ positions modulo simultaneous reversal.
+The action is faithful by considering singleton vectors. In dimension
+three arbitrary permutations within the two parity classes and their
+interchange give $(S_4\times S_4)\rtimes C_2$, since noncollinear triples
+identify the two classes.
+
+\begin{theorem}
+Let $A$ have at least sixteen elements. A normalized injection $f:A\to B$
+is an embedding precisely when
+\[
+ f(a)=\varphi(a)+\kappa(a)1_B
+\]
+for unique Boolean ring homomorphisms $\varphi:A\to B$ and
+$\kappa:A\to\F$, neither required to preserve one.
+\end{theorem}
+
+\begin{proof}
+Each finite set lies in a finite subalgebra with at least four atoms,
+by refining its partition. The star theorem gives additivity. A formal
+centre means that atom images are disjoint. A real centre means that
+one atom image contains all others, which are pairwise disjoint,
+and the remainder is $f(1)\ne0$. On coarsening a partition the formal
+centre stays formal, and a real centre passes to its containing block,
+because the sum defining that block removes only the other images
+within the block. Common refinements therefore give either a consistently
+formal centre or an ultrafilter selecting one block in each partition.
+Use zero or its indicator for $\kappa$. Complementing the selected
+image makes all atom images disjoint. Hence
+$\varphi=f+\kappa 1_B$ is additive and preserves intersections.
+
+Conversely, on each finite partition a nonzero $\kappa$ selects one
+atom. Its image under $f$ then contains all other atom images, with
+remainder $f(1)\ne0$. For zero $\kappa$ they are disjoint.
+Injectivity ensures the required nonzero columns in both cases.
+The star theorem proves the assertion and uniqueness.
+\end{proof}
+
+In particular a bijection from an atomless $A$ must have $\kappa=0$.
+Otherwise a preimage of $1_B$ lies in the kernel of $\varphi$, which has
+at most one nonzero element by injectivity of $f$. Such an element is
+an atom. Thus every bijective preservation of unordered collinearity
+on the entire atomless algebra recovers the ordered relation.
+
+\section{Disjoint increments with hidden labels}
+The preceding reconstruction concerns geometry. Suppose now that the
+Boolean structure is available and a join map labels the increments.
+Even observing whether two disjoint increments have the same label
+need not determine equality on overlapping increments.
+Let $X$ be a nonempty compact Hausdorff space with a clopen base and
+no isolated points. Work in its Boolean algebra $B$ of clopens, the
+Stone representation of a nontrivial atomless Boolean algebra
+\cite{stone}. Consider surjections $m:B\to M$ preserving zero and
+binary joins, where $M$ is a join semilattice with zero and
+$m^{-1}(0)=\{\varnothing\}$. The data consist of $B$ and
+\[
+ E(A,B')\quad\Longleftrightarrow\quad
+ A,B'\ne\varnothing,\quad A\cap B'=\varnothing,\quad m(A)=m(B').
+\]
+One motivation comes from Boolean betweenness. In a triple with
+middle $x$, the two increments $x\triangle y,x\triangle z$ are
+disjoint. Recording when they have equal values gives exactly $E$,
+since one can also take $x=\varnothing$. This assumes the Boolean
+geometry is given throughout.
+
+Fix a finite-image $m$. Write $V(m)$ for the number of maps with
+these data up to an isomorphism between their images, fixing $B$
+pointwise. We impose no finiteness condition on a competitor $m'$.
+Two maps are equivalent precisely when they induce the same equality
+relation on \emph{all} pairs, since surjectivity and preservation of
+joins then give the isomorphism.
+
+For $p\in X$, define $c(p)=\min_{H\ni p}m(H)$ with $H$ clopen.
+Intersecting finitely many witnesses gives the minimum. Every
+sufficiently small clopen neighborhood attains it. A finite subcover
+by such neighborhoods inside any clopen $H$ gives
+\begin{equation}\label{local}
+ m(H)=\bigvee_{p\in H}c(p),
+\end{equation}
+where the right side uses only finitely many distinct values.
+Let $\Lambda=c(X)$, $q=|\Lambda|$ and let $S\subseteq\Lambda$ be the
+$s$ values attained by $c$ at just one point each. Necessarily $s<q$.
+Set $P=\Lambda\setminus S$.
+Our main result concerns the maximum $N(q,s)$ of $V(m)$ over these
+parameters, whenever the class is nonempty. The upper bound below
+also proves existence of this maximum.
+
+\begin{theorem}\label{main}
+$N(q,0)=1$. As $q\to\infty$, uniformly for $1\le s<q$,
+\[
+ \log_2 N(q,s)= (1-2^{-s}+o(1))B(q-1),
+ \qquad B(k)=\binom{k}{\lfloor k/2\rfloor}.
+\]
+The same asymptotic holds if any fixed positive number of pairwise
+disjoint representatives of the top is required of the original map.
+\end{theorem}
+
+Our counting tools are the correspondence between finite closure
+operators and intersection-closed families \cite{cm} and an
+enumeration theorem for union-free families \cite{bw}. The specific
+constraints on those families and the matching constructions come
+from the disjointness restriction and the absence of isolated points.
+
+\section{What the data determine}
+Call a positive value repeatable if it has two disjoint representatives.
+Write $R$ for these values together with zero. For a witnessing pair
+$A_1,A_2$ of value $r$,
+\begin{equation}\label{order}
+ m(H)\le r\quad\Longleftrightarrow\quad
+ E(A_1,(H\setminus A_1)\cup A_2).
+\end{equation}
+Indeed the deleted part has value at most $r$. Thus witnesses can
+be identified and ordered by their lower ideals in $B$, with zero
+represented by the ideal $\{\varnothing\}$. Also $R$ is join closed.
+For another witnessing pair $D_1,D_2$ of value $t$, the disjoint sets
+$(A_i\setminus(D_1\cup D_2))\cup D_i$, $i=1,2$, have value $r\vee t$,
+since the deleted parts have value at most $t$.
+This identifies the two copies of $R$ across any two solutions by
+an order and join isomorphism. In these names,
+\[
+ m(H)\le r\ \Longleftrightarrow\ m'(H)\le r \qquad(r\in R).
+\]
+Equality in place of the inequality can fail. For instance choose
+four distinct points numbered $1,2,3,4$ in Cantor space. Label a
+nonempty clopen by the set of points hit, using a separate zero
+for the empty clopen. Collapse all hit sets containing $12$ or $34$
+to the top, where $ij$ denotes the pair $\{i,j\}$. Alternatively
+include $13$ among the triggers. These upper sets define join
+congruences. The only disjoint hit sets both reaching the top are
+$12$ and $34$ in either order. Thus $E$ is unchanged but a clopen
+hitting exactly $13$ changes its equality with the repeatable top.
+
+\begin{lemma}\label{labelsfinite}
+Every solution has at most $|R|2^s$ values. There are elements
+$\beta_\lambda$ of its image, for $\lambda\in\Lambda$, with
+\[
+ m'(H)=\bigvee_{p\in H}\beta_{c(p)},\qquad
+ \beta_\lambda=\lambda\quad(\lambda\in\Lambda\cap R).
+\]
+\end{lemma}
+\begin{proof}
+Let $T=\{p:c(p)\notin R\}$. Two points of the same local value
+give disjoint small representatives, so $|T|\le s$. At any $p\notin T$
+choose a representative of $c(p)$ avoiding $p$ from a witnessing pair.
+Small neighborhoods of $p$ disjoint from it witness the same value
+in both solutions by $E$. By compactness, every clopen missing $T$
+has the same value in both solutions, in $R$.
+For any finite list of clopens take disjoint small neighborhoods of
+the points of $T$, each contained in or disjoint from every list
+member. Each list value under $m'$ is the join of an element of $R$
+and a subcollection of these neighborhood values. The uniform bound
+on finite lists bounds the entire image. Apply \eqref{local} to
+$m'$ and use the uniqueness of the position of each nonrepeatable
+local value.
+\end{proof}
+
+\section{Upper bound in Theorem~\ref{main}}
+If $s=0$, Lemma~\ref{labelsfinite} gives uniqueness. In general a solution
+is encoded by the closure operator on $\Lambda$
+\[
+ C(J)=\{\lambda:\beta_\lambda\le\bigvee_{\nu\in J}\beta_\nu\}.
+\]
+It is extensive, monotone and idempotent because closing $J$ leaves
+its join unchanged. Two joins coincide exactly when their closures
+agree. Hence the closed sets determine all equalities on $B$.
+
+For $J\subseteq P$, $C(J)$ is common to every solution. For
+$\lambda\notin J$ and $J\ne\varnothing$, take two positions of each
+value in $J$ and one of $\lambda$. Choose mutually disjoint clopen
+neighborhoods on which the local minima at these points are attained
+simultaneously for $m,m'$. Let $A,D$ be the unions for the first
+and second copies of $J$, and $Z$ the neighborhood for $\lambda$.
+Then $\lambda\in C(J)$ precisely when $E(A\cup Z,D)$ holds, in
+both solutions. The empty case follows from the zero kernel.
+
+For each $\lambda\in S$ choose $\rho(\lambda)\in P$ whose set of
+positions accumulates at the unique position of $\lambda$. Such
+a choice exists by finiteness and absence of isolated points.
+Small neighborhoods attaining the new minimum at that point show
+$\beta_{\rho(\lambda)}\le\beta_\lambda$. Hence any closed set containing
+$\lambda$ contains $\rho(\lambda)$, uniformly over solutions.
+
+Fixing membership on some coordinates, the remaining $k$ coordinates
+of closed sets form a possibly empty intersection-closed family.
+The number of such families is at most $2^{(1+o(1))B(k)}$ as
+$k\to\infty$. Indeed add the full set and record a bit for this
+change. Complementing gives a union-closed family containing the
+empty set. Its nonempty members that cannot be written as a union
+of two strictly smaller members generate it by induction, allowing
+the empty union. These generators form a union-free family, so the
+bound follows from \cite[Theorem 1.3]{bw}.
+
+For bounded $s\ge1$ put $d=|\rho(S)|$. Fix the coordinates of
+$S\cup\rho(S)$. Sections missing $S$ are already determined.
+Each nonempty choice from $S$ forces at least one of the $d$
+coordinates. Counting the sections independently gives
+\[
+ \log_2 V(m)\le(2^s-1)2^{d-1}(1+o(1))B(q-s-d)
+   =(1-2^{-s}+o(1))B(q-1).
+\]
+Here $B(n-j)/B(n)\to 2^{-j}$ for each fixed $j$.
+
+Suppose $s\to\infty$. If $d\ge3$, fix three pairs
+$(\lambda,\rho(\lambda))$ with distinct second entries. There are
+at most $27$ admissible sections, giving an upper bound
+$(27/32+o(1))B(q-1)$ on the logarithm. Otherwise a single coordinate
+is forced by $t\ge s/2$ different entries. Its presence leaves
+$q-1$ coordinates and its absence at most $q-1-t$. The latter
+section costs $o(B(q-1))$ bits, since $B(n-1)/B(n)\le 2/3$ for
+$n\ge2$ and bounded dimensions cost boundedly many bits. This proves
+the uniform upper bound by passing to subsequences with $s$ bounded
+or tending to infinity.
+
+\section{The matching examples}
+Fix an integer $M_0\ge2$ for the required number of disjoint top
+representatives. Let $n=q-1$ be sufficiently large. Use indices
+$[n]$ and one extra index $b$. Designate $s$ ordinary indices as
+singletons, denoted $S_0$. Partition Cantor space into nonempty
+clopen regions, one for each ordinary nonsingleton index and a
+background region. Assign each ordinary nonsingleton index throughout
+its region. Assign the singleton indices at distinct background
+points and $b$ everywhere else in the background. A clopen meeting a
+singleton also sees $b$.
+
+Take $D\subset[n]$ of size $\lfloor\sqrt n\rfloor$ favoring
+nonsingletons, so $s_* = |S_0\setminus D|=\min(s,n-|D|)$.
+Partition $[n]\setminus D$ as evenly as possible into $M_0$ groups.
+Call an index set full if it contains an entire group.
+For $h=\lfloor n/2\rfloor$ let $\mathcal A$ consist of nonfull
+$h$-sets of ordinary indices that meet $S_0\setminus D$ and omit
+at least one element of $D$.
+
+Choose any $\mathcal Q\subseteq\mathcal A$. Close a full set to the
+whole universe. On a nonfull set with ordinary part $I$ do the following.
+\begin{enumerate}
+\item Add $b$ if $I$ meets $S_0$.
+\item Add all of $D$ if $I$ meets $S_0\setminus D$ and
+either $|I|>h$ or $I\in\mathcal Q$.
+\end{enumerate}
+The second trigger persists under enlargement below fullness, since
+a proper enlargement of an $h$-set of ordinary indices has size
+greater than $h$. Adding $D$ cannot cause fullness or create the
+first hit on $S_0\setminus D$. Whenever it is added the rule for
+$b$ has already applied. These observations prove monotonicity and
+idempotence. Give a clopen the closure of the indices it sees.
+With join defined by closing unions this is a join homomorphism
+onto its image with trivial zero kernel. Disjoint small neighborhoods
+of one point per ordinary index, united by group, give $M_0$ disjoint
+top representatives. Local values are the individual nonsingleton
+indices as singleton sets, $\{b\}$, and $\{i,b\}$ at singleton
+positions $i$. Thus the parameters are exactly $q,s$.
+
+Below the top, no ordinary index outside $D$ can be added. A clopen
+triggering the second rule therefore cannot have the same nontop
+value as any disjoint clopen, since both would hit a particular
+singleton. All other equality tests on disjoint pairs are independent
+of $\mathcal Q$ as well. For $I\in\mathcal A$ realize the two hit
+sets $I\cup\{b\}$ and $I\cup D\cup\{b\}$ by clopens, using disjoint
+small neighborhoods of the required points and an unmarked background
+piece. Their values agree exactly when $I\in\mathcal Q$.
+Hence $V(m)\ge2^{|\mathcal A|}$.
+
+A uniformly random $h$-set contains $D$ or a whole group with
+probability at most $2^{-|D|}+M_0\,2^{-\lfloor(n-|D|)/M_0\rfloor}=o(1)$.
+The probability of missing $S_0\setminus D$ is
+$\binom{n-s_*}{h}/B(n)$. For bounded $s$ this is $2^{-s}+o(1)$.
+For $s\to\infty$ it is at most $(1-h/n)^{s_*}=o(1)$.
+Thus $|\mathcal A|=(1-2^{-s}+o(1))B(n)$ uniformly, completing
+Theorem~\ref{main}.
+
+\section{One point with a nonrepeatable value}
+We give an exact description for the case $T=\{p\}$ in
+Lemma~\ref{labelsfinite}. This allows other local values to occur just
+once provided they have disjoint representatives. Write
+$\lambda=c(p)$ and $\lambda'=\beta_\lambda$. Put
+\[
+ u(H)=\bigvee_{x\in H\setminus\{p\}}c(x)\in R,\qquad
+ a=\min_{H\ni p}u(H),\qquad U=\{u\in R:a\le u\}.
+\]
+The minimum exists by finite intersections. We have $a>0$ by
+nonisolation and $a\le\lambda,\lambda'$ by taking small neighborhoods.
+The map taking $H$ to $F_{u(H)}$ if it misses $p$, or $P_{u(H)}$
+otherwise, is a join surjection onto
+\[
+ (\{0\}\times R)\cup(\{1\}\times U),\qquad
+ F_r=(0,r),\quad P_u=(1,u).
+\]
+Indeed each element of $R$ has a representative avoiding $p$, and
+one can add a neighborhood attaining $a$ to realize the second type.
+The two solutions take $F_r$ to $r$, and $P_u$ to $\lambda\vee u$
+and $\lambda'\vee u$ respectively.
+
+\begin{lemma}
+For $u\in U$ and $r\in R$,
+$\lambda\vee u=r$ if and only if $\lambda'\vee u=r$.
+\end{lemma}
+\begin{proof}
+By \eqref{order} on a common small neighborhood, $\lambda\le u$
+exactly when $\lambda'\le u$. In that case both joins are $u$.
+Otherwise we may assume $u\le r$. Two disjoint representatives
+$D_1,D_2$ of $u$ both miss $p$. Take a representative $A$ of $r$
+missing $p$ and a neighborhood $W$ attaining both minima at $p$
+and disjoint from $A,D_1,D_2$. Then $(A\setminus D_1)\cup D_2$
+has value $r$ in both solutions, since the deleted part has value
+at most $u$. Comparing it with $W\cup D_1$ using $E$ proves the claim.
+\end{proof}
+
+Write $K=\{u\in U:\lambda\vee u\in R\}$, an upset, and
+$L=U\setminus K$. Set $o(u)=\lambda\vee u$ on $K$ and $o(u)=*$
+elsewhere. Define equivalences on $U$ by
+\begin{align*}
+ u\equiv_0 v&\iff u=v\ \text{or}\ (u,v\in K\ \text{and }o(u)=o(v)),\\
+ u\equiv_1 v&\iff o(u\vee t)=o(v\vee t)\quad\text{for all }t\in R .
+\end{align*}
+
+\begin{theorem}
+The solutions up to renaming correspond bijectively to the join
+congruences on $U$ between $\equiv_0$ and $\equiv_1$, ordered by
+inclusion of relations. If the top is repeatable and $r=|R|$,
+then $V(m)\le2^{r-3}$, attained for every $r\ge3$.
+\end{theorem}
+\begin{proof}
+Both endpoints are congruences. On $K$, joining with $t$ replaces
+$o(u)$ by $o(u)\vee t$. In the second relation a further join just
+shifts the test index. Every solution induces a congruence on the
+$P$ symbols containing $\equiv_0$ by the lemma. Joining two
+identified symbols individually with each $F_t$ shows containment in
+$\equiv_1$.
+
+Conversely take an intermediate congruence. Keep the $F$ symbols
+distinct and identify $P_u$ with $F_{o(u)}$ for $u\in K$, using
+the chosen congruence on the $P$ symbols. The test $t=0$ prevents
+any unintended identifications. Joining $P$ symbols with $F_t$
+preserves the congruence since on $U$ this acts by joining $a\vee t$.
+For a mixed identification $P_u=F_{o(u)}$, joining with $F_t$
+respects it by the formula on $K$. Joining with $P_w$ gives
+$P_{u\vee w}$ and $P_{o(u)\vee w}$, both in the same forced class
+since $\lambda\vee u\vee w=o(u)\vee w$. This gives a quotient with
+trivial zero kernel, as $a>0$. Disjoint pairs have at most one
+$P$ symbol, so all tests are correct. Surjectivity onto the symbols
+shows distinct congruences give distinct solutions.
+
+Each congruence class has a greatest element, the join of its
+members. Sending a point to this element is extensive and idempotent,
+and monotone since $u\le v$ implies joining the greatest member of
+the class of $u$ to $v$ stays in the class of $v$. This closure
+operator is determined by its fixed points, each image being the
+least fixed point above the input. Its restriction to $K$ is forced.
+Since $a\in L$, the finite set $L$ has a maximal element, necessarily
+fixed because classes cannot cross to $K$. With repeatable top,
+$K\ne\varnothing$ and $|U|\le r-1$. At most $|L|-1\le r-3$ bits
+are free.
+
+Finally partition Cantor space into $r-1$ nonempty clopen regions
+numbered $1,\ldots,r-1$, and mark $p$ in region $1$. Record the
+largest index met (zero for the empty set) and the bit for containing
+$p$, forgetting the bit at index $r-1$. This is a join map under
+coordinatewise maximum followed by the indicated identification.
+The unmarked types and the top give the chain $R$ of size $r$.
+Here $a=1$, $K=\{r-1\}$ and $L=\{1,\ldots,r-2\}$. All members
+of $L$ have identical tests for $\equiv_1$. Consecutive block
+partitions of $L$ give exactly the chain congruences there, with
+each of the $r-3$ cuts optional. This proves sharpness.
+\end{proof}
+
+\section{Local comparisons on a graph}
+The disjoint equalities just studied also generate a graph by translating
+the triples $(0,a,b)$ with $E(a,b)$. We will apply a general
+local-to-global bound to that graph. The input now includes an extra
+relation on nearby edges. We do not assume that it can be inferred
+from the equality observations alone.
+Let $A$ be a nontrivial atomless Boolean algebra, write $+$ for symmetric
+difference and take a nonempty $V\subseteq A$ with an undirected simple
+graph $\Gamma$ on $V$. Write $x\sim y$ for adjacency and $x\simeq y$
+for adjacency or equality. Our hypothesis is
+\begin{equation}\label{small}
+ \text{for every }x\in V,\ 0<a\in A\text{ there exists }
+ y\sim x\text{ with }0<x+y\le a.
+\end{equation}
+The notation $0<a\in A$ means $a\in A$ and $a>0$.
+For oriented edges $e=(x,y)$ put $h_e=x+y$. Our relational input
+is adjacency together with
+\[
+ L(x,y,z,w)\ \Longleftrightarrow\
+ x\sim y,\quad z\sim w,\quad x\simeq z,\quad
+ (x+y)\wedge(z+w)>0 .
+\]
+We seek to define
+$P(x,y,z,w)\Longleftrightarrow (x+y)\wedge(z+w)>0$
+without any edge restriction. This is a question about the cost of
+passing from local comparisons to global ones. The local comparisons
+are supplied explicitly. An application starting with a smaller
+signature would also have to derive them.
+
+\begin{theorem}\label{rank}
+If the diameter is at most $D\ge1$, then $P$ has a uniform first-order
+definition of quantifier rank at most $2\lceil\log_2 D\rceil+5$.
+Conversely a definition of rank $q$ in even a single model implies
+diameter at most $3\cdot 2^q+2$, counting disconnected graphs as
+having infinite diameter. This necessity persists with fixed
+parameters, unary predicates and a unary quantifier for membership
+in a fixed ultrafilter on $V$.
+\end{theorem}
+
+Thus bounded diameter characterizes uniform definability in this
+signature. The lower bound uses a separation argument in the tradition
+of Gaifman locality. Compare the normal form for unary quantifiers on
+finite structures in \cite{kl} and the far-pair analysis for graph
+transductions in \cite{nos}. Our argument concerns arbitrary structures
+and fixed separated regions, with the ultrafilter treated directly.
+For the upper bound the path doubling is standard. The additional
+step is to track a nonzero Boolean region using just one neighbor at
+each location.
+
+\section{Propagating a comparison}
+For $e=(x,y)$ and $f=(z,w)$ with $x\simeq z$, we can test
+$h_f\le h_e$ by
+\[
+ \forall u\,\big((z\sim u\ \land\ L(z,u,z,w))
+                       \ \longrightarrow\ L(z,u,x,y)\big).
+\]
+If containment fails use \eqref{small} inside $h_f\setminus h_e$
+at $z$. This also allows containment tests between two edges with
+the same initial vertex.
+
+Define a step with bit $b$ from $e$ to $f$ by requiring edges,
+$x\simeq z$, $h_f\le h_e$, and
+\[
+ b=0:\quad h_f\wedge(x+z)=0,\qquad
+ b=1:\quad h_f\le x+z,
+\]
+using the clause for the specified bit. For $x=z$ only zero is
+allowed. Otherwise use $L$ and the containment test on the edge
+$(z,x)$. These definitions have rank at most one. A stationary
+step from an edge to itself is legal with bit zero.
+
+Let $S_0^b$ denote a step. Recursively use
+\[
+ S_{j+1}^b(e,f)=
+ \bigvee_{c+d=b\bmod 2}\exists v\,\exists v'\,
+ \big(S_j^c(e,(v,v'))\land S_j^d((v,v'),f)\big),
+\]
+where $c,d$ range over bits. Thus $S_j^b$ expresses a walk of at
+most $2^j$ steps with parity $b$. Along it the final nonzero
+difference is contained in all earlier differences. Restricted to
+that final region, the change between the initial vertices of the
+first and last edges is constant with bit $b$.
+
+For $x_1,x_2,x_3,x_4$ existentially choose $y_i\sim x_i$ and
+require these three consecutive comparisons on $e_i=(x_i,y_i)$
+with $j=\lceil\log_2 D\rceil$,
+\[
+ S_j^1(e_1,e_2),\qquad S_j^0(e_2,e_3)\lor S_j^1(e_2,e_3),\qquad
+ S_j^1(e_3,e_4).
+\]
+The final region witnesses $P$. Conversely if $P$ holds, connect the
+four vertices in order by paths of at most $D$ edges per segment.
+Inside the desired overlap choose a nonzero cell of the finite Boolean
+algebra generated by all vertices on those paths. On this cell every
+vertex has a constant bit. Starting in the cell, choose an edge at
+each successive vertex with difference inside the preceding difference,
+by \eqref{small}. Use the same edge at the junction of two segments.
+The step bits are the changes on the cell and have the required
+parities. The formula has the asserted rank. This construction also
+works for a fixed Boolean expression in finitely many differences. One need only enumerate the relative vertex bits making it nonzero and prescribe
+their consecutive changes.
+
+\section{A lower bound on separated regions}
+Suppose all true relational tuples have graph diameter at most $r\ge1$.
+For any rank $q$ formula with two groups of free variables, restrict
+the groups to $B^s$ and $C^t$ with $\operatorname{dist}(B,C)>r2^q$.
+The defined relation there is a finite union of rectangles.
+
+Indeed a mixed atomic formula is false and a one-sided atom is a
+rectangle. Finite Boolean operations preserve this property by
+partitioning the two sides by membership patterns. For the next
+quantifier suppose the distance is greater than $2R$, $R=r2^q$.
+Assign the quantified variable to the first group when it lies in the
+closed $R$-neighborhood of $B$, and otherwise to the second group.
+In each case the enlarged regions remain more than $R$ apart.
+After induction and restriction to the appropriate products,
+existential quantification projects the rectangles. For an ultrafilter
+quantifier keep only the part of the split belonging to the ultrafilter.
+A finite union belongs to the ultrafilter just when some term does.
+Taking sections on the side containing the bound variable therefore
+again gives a finite union of rectangles. This proof permits fixed
+parameters throughout.
+
+Here one can take $r=3$. If two vertices $x,z$ are farther than
+$r2^q+2$ apart, their radius-one balls satisfy the separation
+condition. Choose infinitely many pairwise disjoint positive elements
+$a_i$ by successive splitting. At $x$ choose edges $(x,y_i)$
+with differences inside $a_i$. At $z$ choose $(z,w_i)$ with
+differences inside $x+y_i$. Now $P(x,y_i,z,w_j)$ holds exactly
+for $i=j$. Each rectangle contained in this diagonal covers at most
+one entry, a contradiction. This finishes Theorem~\ref{rank}.
+In a signature using only relations whose true tuples are cliques,
+the same necessity reads $D\le2^q+2$.
+
+\section{Graphs from join homomorphisms}
+Take $V=A$ and a surjective join homomorphism $m$ preserving zero,
+with $m^{-1}(0)=\{0\}$. For all disjoint positive $a,b$ of the same
+value and each $x$, join the three vertices $x,x+a,x+b$ pairwise.
+These triangles give a translation-invariant graph. When the image
+is finite, \eqref{small} holds by splitting any positive element into
+more disjoint pieces than there are values. In the smaller language
+of the triangle relation alone the lower bound with $r=1$ applies.
+
+\begin{theorem}
+For connected graphs of this form with at most $K$ values including
+zero, the diameter is at most $2\lfloor\log_2 K\rfloor+2$. Its maximum
+has order $\log K$, so the least uniform quantifier rank for $P$ with
+the local data has order $\log\log K$. With infinite image there is a
+connected example satisfying \eqref{small} with infinite diameter.
+\end{theorem}
+
+\begin{proof}
+Call a positive value repeatable if it has disjoint representatives.
+Such values are join closed. Given disjoint pairs $A_1,A_2$ and
+$B_1,B_2$ witnessing two values,
+$(A_i\setminus(B_1\vee B_2))\vee B_i$ for $i=1,2$ witness their
+join, since the deleted portions have value at most $m(B_i)$.
+All edge differences have repeatable values. A path from zero to
+one thus forces the top value to be repeatable, as the join of the
+differences dominates their symmetric difference.
+
+Represent $A$ by clopens of its Stone space \cite{stone}. With
+finitely many values, each point has a least neighborhood value,
+obtained by intersecting finitely many clopen witnesses. Each clopen
+has value the join of these local values over its points by compactness.
+From two disjoint top representatives choose finite point sets $J,H$
+respectively, each minimal with join of local values equal to the top.
+Distinct subsets of $J$ have distinct joins, since otherwise an index
+in their symmetric difference could be removed from $J$ without loss.
+Hence $|J|,|H|\le\lfloor\log_2 K\rfloor$.
+
+Project all edge differences onto their bits on $J\cup H$. The
+projections span the whole binary space by connectedness and clopen
+separation. By choosing a basis and translating its edges one can
+move in at most $|J|+|H|$ steps to a vertex agreeing with any given
+target on $J\cup H$. A vertex differing from both on $J$ and agreeing
+on $H$ is a common neighbor because each difference and its complement have
+top value. This proves the bound.
+
+For lower examples take Cantor space with $k$ marked pairs of
+distinct points, all $2k$ points different. For a positive clopen
+record the marked points it hits. Starting at the first pair, fill
+both positions of each successive pair until reaching the first
+untouched pair. Leave that pair and everything later unchanged.
+This operation on sets is extensive, monotone and idempotent. Its
+output labels form a join semilattice under closure of unions.
+A positive clopen hitting no marks has a separate value from zero,
+which is used only for the empty clopen. There are exactly
+$2+(4^k-1)/3$ values. Indeed besides zero and the fully filled
+pattern, the first empty pair leaves an arbitrary suffix of
+length $0,\ldots,k-1$.
+
+Two disjoint positive clopens with equal values must hit opposite
+single positions in each pair of the same initial segment and have
+no other hits. Indeed beyond the segment any hit would be common,
+and inside it both sets must hit every pair. Conversely these
+patterns suffice. Take the parity of each pair of bits. An edge
+changes this vector by zero or an initial segment vector. The $k$
+nonempty initial segment vectors form a basis, so their sum takes
+at least $k$ steps to reach from zero.
+
+In fact the diameter is exactly $k$. Any clopen whose pattern is
+a nonempty initial segment with single hits is an edge difference, as one can choose a partner inside the complement at the opposite marks.
+The same holds for double hits throughout such a segment by
+partitioning the clopen into two opposite single-hit patterns.
+Both constructions use clopen separation of finitely many points.
+
+Given a target difference, write its parity as a sum of distinct
+initial segment vectors. Let $t$ be the largest length used, zero
+for the empty sum. Use one single-hit step for each length, leaving
+the choices in the length-$t$ step unspecified when $t>0$. Beyond
+$t$ the target has only empty and double pairs. For each $j>t$
+where the double-hit indicator changes from pair $j$ to pair $j+1$
+(use zero beyond the end), add a double-hit step of length $j$.
+This realizes the suffix in at most $k-t$ further steps. In the
+first $t$ pairs the residual before the length-$t$ step has odd
+parity in every pair. Its single hits specify the remaining choices.
+Whenever at least one step is used, choose clopen representatives
+for all but one, then take the remaining difference itself as the
+last step. Its marks are correct, which suffices by the preceding
+paragraph. A positive clopen missing all marks has a disjoint positive
+partner missing them too, taken in its complement. Hence it costs one
+step. Taking $k=\lfloor\log_4(K-1)\rfloor$ proves the asymptotic claim.
+
+Finally use infinitely many pairs, the two columns converging to
+distinct unmarked limits, with the sequences and limits disjoint
+across columns. Allow an infinite initial segment. Clopens realize
+exactly the patterns eventually constant in each column, by separating
+the limits and adjusting finitely many marks. The same closure rule
+gives a join homomorphism onto its image. Finite segments generate
+all finitely supported patterns as before, and the two constant column
+choices are realized by complementary clopens. The closed set of marks
+and limits has empty interior, so positive clopens missing all marks
+still have partners and \eqref{small} holds everywhere. Hence the graph
+is connected. The sum of the first $k$ finite nonempty initial segment
+vectors still needs at least $k$ steps because an infinite segment must occur
+an even number of times to give an eventually zero parity vector.
+Thus the diameter is infinite.
+\end{proof}
+
+\subsection{A finite connectivity criterion from the local values}
+Return to a finite-image map $m$. In the notation of Section~6 let
+$D$ consist of the $s$ Stone points whose local value occurs just once.
+For a clopen $a$ write $\pi(a)\in\mathbb F_2^D$ for its membership
+vector on $D$. Let $U$ be the span of $\pi(a+b)$ for all edges
+$a\sim b$ in the graph above. The generating differences include
+each member of a disjoint equal pair and their symmetric difference.
+
+\begin{theorem}\label{components}
+Two vertices $x,y$ are connected exactly when $\pi(x+y)\in U$.
+There are $2^{s-\dim U}$ components, each of diameter at most
+$\dim U+2$. In the connected case the local comparison definition
+therefore needs rank at most $2\lceil\log_2(s+2)\rceil+5$.
+\end{theorem}
+\begin{proof}
+For each local value occurring at least twice, choose two distinct
+points realizing it, one red and one blue. Separate the red set
+from the blue set by a clopen. Any clopen missing $D$ thereby splits
+into at most two nonempty parts, each missing a representative of
+every local value occurring in it. For each such value choose a
+missing representative and a sufficiently small clopen neighborhood
+of that value disjoint from the part. The union of these neighborhoods
+is a disjoint partner of equal value by \eqref{local}. Hence each
+nonempty part is an edge difference. Every element of $\ker\pi$ is
+thus reachable from zero in at most two steps.
+
+Necessity follows by adding differences along a path. Conversely,
+select edges projecting to a basis of $U$. By translation invariance,
+at most $\dim U$ steps realize any required projected difference,
+and two more steps suffice for the kernel. The map $\pi$ is onto
+by clopen separation. Counting cosets gives the component formula,
+and Theorem~\ref{rank} gives the rank bound.
+\end{proof}
+To compute $U$ from the finite local-value data, enumerate disjoint
+$A,B\subseteq D$ and arbitrary subsets $L,M$ of the local values
+occurring more than once. Keep both incidence vectors of $A,B$ if
+\[
+ \bigvee(c(A)\cup L)=\bigvee(c(B)\cup M)\ne0.
+\]
+Here $c(A)$ denotes the set of local values on $A$. Every disjoint
+equal pair occurs in this test by \eqref{local}. Conversely choose
+distinct points for each side's repeated values, even when a value
+is used on both sides. Take disjoint clopen neighborhoods realizing
+their local minima and those of the selected points in $D$, avoiding
+all other points of $D$. Their two unions realize the requested
+projected pair. The retained vectors therefore span exactly $U$.
+
+In the preceding finite example with $k$ pairs, the first two marks
+have the same local value. Every later mark has a distinct singleton
+value and unmarked points share a value. Thus $s=2(k-1)$ and the
+diameter $k$ shows that the linear order in $s$ cannot be improved
+uniformly. In particular $s=0$ gives both uniqueness of the hidden
+map up to renaming and diameter at most two.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bks} B. Bodor, K. Kalina and C. Szab\'o.
+Functional reducts of the countable atomless Boolean algebra.
+\href{https://arxiv.org/abs/1506.01314}{arXiv:1506.01314v2}.
+
+\bibitem{fr} K. Friedl and L. R\'onyai. Order shattering and Wilson's theorem.
+\emph{Discrete Math.} 270 (2003), 127--136.
+\href{https://doi.org/10.1016/S0012-365X(02)00869-5}{doi:10.1016/S0012-365X(02)00869-5}.
+
+\bibitem{mir} S. M. Mirafzal. Some other algebraic properties of folded
+hypercubes. \href{https://arxiv.org/abs/1103.4351}{arXiv:1103.4351}.
+
+\bibitem{bw} J. Balogh and A. Zs. Wagner.
+On the number of union-free families.
+\href{https://arxiv.org/abs/1601.03659}{arXiv:1601.03659}.
+
+\bibitem{cm} N. Caspard and B. Monjardet.
+The lattices of closure systems, closure operators, and implicational
+systems on a finite set: a survey.
+\emph{Discrete Applied Mathematics} 127 (2003), 241--269.
+\href{https://doi.org/10.1016/S0166-218X(02)00209-3}{doi:10.1016/S0166-218X(02)00209-3}.
+
+\bibitem{stone} M. H. Stone. The theory of representations for Boolean
+algebras. \emph{Trans. Amer. Math. Soc.} 40 (1936), 37--111.
+\href{https://doi.org/10.2307/1989664}{doi:10.2307/1989664}.
+
+\bibitem{kl} H. J. Keisler and W. B. Lotfallah.
+\href{https://people.math.wisc.edu/~hkeisler/normal16.pdf}{A local
+normal form theorem for infinitary logic with unary quantifiers}.
+
+\bibitem{nos} J. Ne\v{s}et\v{r}il, P. Ossona de Mendez and S. Siebertz.
+Structural properties of the first-order transduction quasiorder.
+\emph{CSL 2022}, 31:1--31:16.
+\href{https://doi.org/10.4230/LIPIcs.CSL.2022.31}{doi:10.4230/LIPIcs.CSL.2022.31}.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

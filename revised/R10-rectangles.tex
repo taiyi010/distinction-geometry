@@ -1,0 +1,231 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Recovering a Boolean algebra from unlabelled rectangle parities},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Rectangle parities}
+\fancyhead[R]{\small\sffamily\color{teal}R10}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathbb F_2}
+\title{Recovering a Boolean algebra from unlabelled rectangle parities}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R10\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Recovering a Boolean algebra\\from unlabelled rectangle parities\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+An event and a two-part partition give a bit according as the event lies in a single part. Keep just the odd rectangles in this table, forgetting even the bipartition of the records. For interval-dense samples of an atomless Boolean algebra, a parameter-free interpretation recovers the algebra and all records. For a countable sample with independent asymmetric errors on four-sets we obtain an exact power-summability threshold for recovery by infinitary formulas. The inverse uses recurrent words on triples, a constant-weight extension and a test for exchanging equal numbers of zeros and ones. The threshold persists under a conditional comparison bound allowing dependent errors.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Revises preprint 10\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{Data and results}
+Let $\B$ be a nontrivial atomless Boolean algebra. A row record $i\in L$ names an element $0<x_i<1$. A column record $j\in R$ names a cut $c_j=\{y_j,\neg y_j\}$, $0<y_j<1$. Allow repetitions. In every interval $(a,b)$ with $a<b$ require a row label and a side of some recorded cut, with endpoints excluded. This includes intervals starting at zero or ending at one. Thus every such interval has infinitely many witnesses by subdivision. Put
+\[
+ D(i,j)=[x_i\le y_j\ \text{or}\ x_i\le\neg y_j].
+\]
+The cut \emph{splits} the row if this bit is zero. The universe is $V=L\sqcup R$ with a single four-uniform hypergraph $Q$. On two rows and two columns put
+\[
+ Q(\{i,i',j,j'\})=D(i,j)+D(i,j')+D(i',j)+D(i',j')\quad\text{in }\F.
+\]
+On all other four-sets put zero. The partition is not supplied.
+\begin{theorem}\label{clean}
+There is a uniform parameter-free first-order interpretation of $\B$, both sorts, the label maps and $D$ in $(V,Q)$. Any isomorphism of such hypergraphs induces a unique compatible Boolean isomorphism.
+\end{theorem}
+Interpretations can use definable tuples modulo definable equivalence. The assertion includes elements that never occur as row labels. We do not choose an orientation for a cut.
+
+For the second assertion fix an enumeration of countably infinite $V$, invisible to the decoder. Flip each four-set independently with probability $q_{n,b}\in[0,1/2]$, where $n$ is its largest index and $b$ its original bit. Put $u_n=\min(q_{n,0},q_{n,1})$. Write $\exists^\infty$ for the quantifier asserting infinitely many distinct witnesses.
+\begin{theorem}\label{noise}
+If $\sum_n u_n^h<\infty$ for some positive integer $h$, almost surely $Q$ and all data of Theorem~\ref{clean} can be recovered by parameter-free first-order formulas with $\exists^\infty$, given $h$. This remains true after any further alterations affecting only finitely many entries through each fixed triple. A single interpretation in $L_{\omega_1\omega}$ works without knowing $h$.
+
+If all these sums diverge, the independently corrupted structure almost surely has a transitive automorphism group. Even the original sides cannot then be recovered equivariantly as named sorts on the given records.
+\end{theorem}
+Section~\ref{dep} extends both conclusions beyond independence. It makes no claim about estimators supplied with external names or the enumeration. Neither direction is a finite-sample rate.
+
+\paragraph{Related work.}
+Rectangle parity is a familiar invariant of switching in a bipartite graph, see Lu~\cite{lu}. The normalization by anchors below is elementary switching theory. Row and column recovery in finite noisy clustered matrices is studied by Xu et al.~\cite{xu}. Our inverse uses one infinite relation and requires no known classes of equal records. The tasks include deriving both sorts, selecting the underlying decision table within a switching class and interpreting unrecorded Boolean elements. The obstruction in the divergent case is the familiar random-structure extension property. We include its short proof to specify the probability model exactly.
+
+\section{Removing the switching ambiguity}
+We repeatedly prescribe that a Boolean element contain certain pieces and avoid others. For finitely many constraints, partition by the elements involved, subdivide nonzero cells using atomlessness, and allocate disjoint nonzero pieces to the requirements. Whenever the union $a$ of the mandatory pieces is strictly below the complement $b$ of the forbidden pieces, interval density supplies infinitely many choices in $(a,b)$. In particular one can split any finite list of nonzero elements simultaneously. One can also find rows confined to the union of two nonzero disjoint cells and meeting both, by requiring a small part of each.
+
+\subsection{Finding the sides}
+Two distinct row labels give columns with both possible values of their XOR, infinitely often. Split both for equality. For inequality, if $x\setminus y>0$, choose a proper nonzero cut side strictly below $x\setminus y$, or interchange the labels. Two distinct cuts likewise give both parities infinitely often. In their joint partition at least three cells are nonzero, since two cells would make the cuts equal. A row in one cell is decided by both. A row meeting two adjacent cells and confined to their union is split by exactly one.
+
+The link graph of two distinct vertices $a,b$ has vertices $V\setminus\{a,b\}$ and edges $cd$ when $Q(abcd)=1$, using juxtaposition for a set. For two vertices on the same side this graph is complete bipartite with possibly isolated vertices, allowing the empty graph. For opposite anchors $a\in L,b\in R$ its matrix on the remaining records is
+\[
+ A(i,j)=D(i,j)+D(i,b)+D(a,j)+D(a,b).
+\]
+There are at least two different nonzero rows, by the preceding parity witnesses applied to three different labels including $x_a$. A bipartite graph with just one nontrivial complete bipartite component cannot have this property in any bipartition. The graph test is first order, for instance by requiring that for some edge the two endpoint neighborhoods be disjoint, with precisely all edges between them, or that no edge exist. Thus we know the two sides up to exchange. Extend the anchor matrix by zeros in the anchor row and column. This gives the same formula on the full table.
+
+\subsection{Words up to complementation}
+On a list from one side, inspect the words over the opposite side modulo simultaneous complementation, in either orientation of the matrix. Switching on the opposite side disappears, and switching list entries translates the set of classes. Two records have the same label exactly when just one class occurs. Pass to the quotient for tests requiring distinct labels.
+
+For three distinct cuts all four classes occur. Indeed the nonzero cells of the joint partition have membership vectors in $\F^3$. In $\F^3/\langle111\rangle$ these occupy at least three points. Otherwise a nonzero linear functional on the quotient is constant on them, making the XOR of two coordinates constant, contrary to distinctness. Pairwise differences and zero then exhaust the quotient. A row in a single cell realizes the constant class. A row meeting two chosen cells and confined to their union gives, up to complementation, the difference of their membership vectors.
+
+For a chain of rows $x<y<z$, decisions are nonincreasing along the chain. Exactly the class of $010$ is missing before switching. Split all three, or choose a nonzero proper part of $y\setminus x$ or $z\setminus y$ as a cut side, to witness the other classes. Consequently the row side is the unique side with a triple of distinct labels missing a class, a test independent of the anchors.
+
+\subsection{Order from missing classes}
+On distinct row labels let $U(x,y,z)$ mean that some class is missing, setting it false for repetitions. Define
+\[
+ E(x,y)=[x\ne y\ \land\ \neg\exists z\, U(x,y,z)].
+\]
+We claim
+\begin{equation}\label{sand}
+ x\wedge y=0,\quad x\vee y<1
+ \ \Longrightarrow\ E(x,y)\ \Longrightarrow\ x\wedge y=0.
+\end{equation}
+For the second implication suppose distinct $x,y$ intersect. Pick a visible $z\ne y$ with $x\setminus y<z<x$. It meets $y$ and $z\le x\le z\vee y$. Deciding $x$ forces deciding $z$, while deciding both $z,y$ forces deciding $x$ since they meet. Thus the class in which $x$ differs from both others is missing.
+
+For the first implication take any distinct third label $z$. The constant class is available. To distinguish $x$ alone when $z\not\le x$, avoid $x$ with one cut side while splitting $y$ and $z\setminus x$. If $z<x$, include $z$, avoid $y$, and miss a nonzero portion of $x\setminus z$, splitting only $x$. Exchange $x,y$ for the second class. To distinguish $z$ alone, if neither $x$ nor $y$ lies below $z$, avoid $z$ while splitting $x\setminus z,y\setminus z$. Otherwise, say $x<z$, include $x$, avoid $y$, and omit a nonzero part of $z\setminus x$. This splits only $z$. When including $x$ and avoiding $y$ the strict inequality $x\vee y<1$ leaves room, and the omitted piece can be taken small enough to preserve that room. This proves \eqref{sand} without deciding $E$ on complementary pairs.
+
+It follows that
+\[
+ x\le y\ \Longleftrightarrow\ \forall r\ (E(y,r)\Rightarrow E(x,r)).
+\]
+For $x<y$ use both implications of \eqref{sand}. For $x\not\le y$ choose a visible $0<r<x\setminus y$. Disjointness can now be read by absence of a common visible lower bound. Every nonzero $w\in\B$ is a join of two visible terms, by taking $0<u<w$ and $w\setminus u<v<w$. A join $u\vee v$ is below $s\vee t$ exactly when neither $u$ nor $v$ has a visible lower bound disjoint from both $s,t$. Indeed any nonzero difference contains a visible element. Quotient pairs by mutual inclusion and add zero (for instance with a separate tag encoded by equality of two records). The order defines all Boolean operations, and each visible row is represented by its diagonal pair.
+
+\subsection{Recovering every column}
+Write $A(i,j)=D(i,j)+a_i+b_j$. The unique missing class on each chain is $010+(a_i,a_{i'},a_{i''})$ modulo $111$, revealing all relative row switches in the chain. Any comparable distinct pair extends to a triple by adding a smaller element. For arbitrary $x,y$ take visible $x'<x$, $y'<y$ with $x'\vee y'<1$ and then $x'\vee y'<z<1$ visible. Such small pieces exist by atomlessness and density. The four comparisons along $x,x',z,y',y$ determine the relative switches even on equal labels.
+
+Fixing one reference row now leaves each column equal to a true column up to a single bit. The interpreted algebra supplies exactly one compatible cut and bit. For two proposed cuts a row in a common cell rules out opposite bits, and for distinct cuts a row bridging adjacent cells rules out equal bits. The cut and true decisions are independent of the reference and anchors, so these parameters can be existentially quantified away. The interpretation of the order by pairs also used no permanent choices. The join representations force uniqueness of the induced Boolean isomorphism. This proves Theorem~\ref{clean}.
+
+\section{Recurrent words in a noisy structure}
+For a triple $T$ of records let $f_T(y)=Q(T\cup\{y\})$, zero on $T$ itself. Use the same construction on the observed hypergraph. For an ordered list $W$ of distinct triples, denote by $K_W$ the set of true bit words occurring for infinitely many $y$ and by $Z_W$ the corresponding observed set. We may always omit the finitely many vertices in the listed triples. The allowed subsequent alterations do not change $Z_W$ for any finite $W$. For words $v,z$ denote the number of changes $0\to1$ by $d_+(v,z)$ and $1\to0$ by $d_-(v,z)$.
+
+\begin{lemma}\label{groups}
+Almost surely, simultaneously for all finite lists,
+\[
+ Z_W=\bigcup_{v\in K_W}G_W(v),\qquad
+ G_W(v)=\left\{z:\ \sum_{n:\, f_W(n)=v}
+ q_{n,0}^{d_+(v,z)}q_{n,1}^{d_-(v,z)}=\infty\right\},
+\]
+where $f_W(n)$ is the true word at index $n$ and $0^0=1$. Each group contains its center $v$ and is closed under decreasing either error count and rearranging errors within a true bit class. In the summable regime every member has $\min(d_+,d_-)<h$ relative to its center.
+\end{lemma}
+\begin{proof}
+Beyond the indices of $W$, distinct positions and distinct test vertices use different four-sets. Correct-bit factors together lie between $2^{-|W|}$ and one. Both Borel--Cantelli implications apply and there are countably many tests. If both counts are at least $h$, the summand is at most $u_n^h$. The other assertions follow directly.
+\end{proof}
+
+Call an observed recurrent word $z$ \emph{isolated at $h$} if it has at least $h$ zeros and $h$ ones, and no word obtained by swapping $h$ zeros with $h$ ones belongs to $Z_W$.
+\begin{lemma}\label{swap}
+For an isolated word in $G_W(v)$ both error counts are less than $h$.
+\end{lemma}
+\begin{proof}
+If there are $h$ erroneous ones, exchange them with any $h$ zeros. Pair by pair we undo two errors or move an error among true zeros. The result still belongs to $G_W(v)$. The same argument works for erroneous zeros.
+\end{proof}
+
+\section{Constructing and recognizing repetitions}
+Regard two triples as true copies if their functions agree outside a finite set. Every triple has infinitely many copies. A triple entirely on one side has zero function. For two rows $a,b$ and one column $c$ the function vanishes on $L$ and on $R$ equals
+\[
+ (D(a,c)+D(b,c))+(D(a,y)+D(b,y)).
+\]
+If the row labels coincide it is zero. Otherwise infinitely many choices of $c$ give each of two functions complementary on $R$ and zero on $L$, by our parity witnesses. The transpose gives the other case. Consequently each triple belongs to a block of at most five distinct triples whose functions sum as integers to one off a finite set. Use a complementary pair on each side, including the designated triple in its pair when nonzero, and add it separately when zero. Choose fresh copies as needed. Different blocks can have disjoint sets of triples even though their vertices may overlap.
+
+\begin{lemma}\label{recover}
+For every fixed positive integer $m$ and admissible $h$, membership in $K_I$ for lists $I$ of length $m$ is definable from the observed predicates $Z_W$ with $|W|\le 10hm$.
+\end{lemma}
+\begin{proof}
+Put $M=10hm$. Say $T\sim T'$ if transposing these two triple indices preserves every recurrent observed word predicate on lists of length at most $M$. This means replacing each occurrence of either by the other on a list and leaving all other indices unchanged. It is a bounded family of first-order tests with $\exists^\infty$. The transposition criterion gives an equivalence relation by conjugation. True copies are equivalent by Lemma~\ref{groups}, since the sets of indices for each true word change only finitely.
+
+Use the following test for a specified word $c$ on $I$. Ask for a list $W$ extending $I$, $|W|\le M$, with an isolated word $z$ extending $c$. For each designated triple require $h$ distinct positions in $W$, including its own, with equivalent triples and the designated bit. These groups must be disjoint.
+
+For necessity extend each designated triple to its block as above, avoiding all other designated triples. Repeat each block entry $2h$ times including the entry itself, using fresh true copies. Every word of $K_W$ now has weight $2hm$ and at least as many zeros. Any two different words of $K_W$ differ in at least $2h$ positions in each direction by repetition and equal weight. A recurrent $c$ has some recurrent extension $z$ on this list, by finiteness. It belongs to $Z_W$. Any balanced swap of size $h$ from $z$ has at least $h$ errors in each direction relative to every center, including $z$ itself. By Lemma~\ref{groups} it cannot recur. This proves necessity.
+
+For sufficiency replace all the additional positions in the designated groups by fresh genuine copies of the respective designated triples, one transposition at a time. Equivalence permits this because true copies are equivalent, and hence the full set of recurrent observed words is unchanged. Thus $z$ remains isolated. Take a generating center from Lemma~\ref{groups} on the modified list. It is constant on each designated group. Disagreement with the designated bit would give at least $h$ errors of one sign, contradicting Lemma~\ref{swap}. Its restriction is $c$, as required.
+\end{proof}
+
+\subsection{Reading back a four-set}
+For a given four-set take its four triples. Require that each has recurrent ones and that no pair has recurrent simultaneous ones. For an invalid shape at least one triple is all on one side. In a rectangle any equal-label pair on one side also gives a zero function, and the parity is then zero. Otherwise the two triples supported on $R$ have identical functions there if the parity is zero and complementary functions there if it is one. Both values recur. The same holds on $L$, and triples supported on opposite sides cannot have recurrent simultaneous ones. This proves the test is exact.
+
+Lemma~\ref{recover} with $m=1,2$ therefore suffices. For unknown $h$ use the assertion that all sufficiently large integer choices of $h$ accept the four-set. This is a countable disjunction of countable conjunctions, with $\exists^\infty$ itself expressible by countably many finite witness requirements. Power summability persists as $h$ increases. The probability-one conclusions hold simultaneously. Composing with Theorem~\ref{clean} proves the positive part of Theorem~\ref{noise}.
+
+\subsection{The obstruction}
+Fix finitely many vertices and prescribe any bits on their triples with one additional vertex. For each later vertex of index $n$ the probability of realizing these $s$ requirements is at least $u_n^s$, since even a prescribed correct answer has probability at least $1/2$. Different later vertices give independent trials. If every positive power sum diverges, every such pattern occurs infinitely often almost surely, simultaneously for all finite prescriptions. Starting with any map of one vertex to another, extend a finite partial isomorphism alternately on the domain and range using these witnesses. The resulting automorphism proves transitivity, completing Theorem~\ref{noise}.
+
+\paragraph{Scope of robustness.}
+Nothing in the proof bounds the first occurrence of a witness. The summability criterion can hold with one error probability constant, because the swap test uses both signs. The independent random changes here are made directly on four-sets. Errors in the decision table before taking parities can correlate infinitely many four-sets through a fixed triple and are outside this model.
+
+\section{A conditional error model}\label{dep}
+The threshold in Theorem~\ref{noise} also holds under a local comparison
+condition. Stage $n$ exposes all four-sets of largest index $n$.
+Let $\mathcal H_{n-1}$ record the previous stages. Keep the deterministic
+reference probabilities $q_{n,b}$.
+
+\begin{theorem}\label{conditional}
+For each fixed $s\ge1$ suppose there are constants $0<c_s\le C_s<\infty$.
+On every choice of $s$ distinct four-sets at stage $n$, require the
+conditional probability given $\mathcal H_{n-1}$ of every prescribed
+pattern of flips to be between $c_s$ and $C_s$ times the independent
+reference probability of that pattern, almost surely. Then both
+conclusions of Theorem~\ref{noise} hold, even after any further
+change of finitely many entries through each fixed triple.
+\end{theorem}
+\begin{proof}
+For a fixed nonempty finite list of distinct triples and a fixed
+target word, start after all vertices of the list. Write $p_n$ for the
+deterministic reference probability of success at stage $n$.
+If $\sum p_n<\infty$, the upper bound gives only finitely many
+successes almost surely. Otherwise the probability of no success on
+$[a,b]$ is at most $\prod_{n=a}^b(1-c_s p_n)$ by successive conditioning,
+reducing $c_s$ to at most one if necessary. This tends to zero for every
+fixed $a$. The argument works on any fixed deterministic subsequence,
+in particular the stages with a prescribed true word. Taking the countable
+intersection needed for Lemma~\ref{groups} gives exactly its recurrent
+words. All subsequent positive tests apply unchanged.
+
+In the divergent regime the same product bound gives infinitely many
+witnesses for every finite extension pattern since $p_n\ge u_n^s$.
+Changing finitely many entries through each of finitely many triples
+removes only finitely many witnesses. The back-and-forth argument
+therefore still applies, simultaneously for all allowed changes.
+\end{proof}
+
+For example, take stage signs $\xi_n\in\{-1,1\}$ from any random
+process independent of the auxiliary uniforms used to generate the flips.
+Conditional on the signs use independent probabilities
+$q_{n,b}(1+\xi_n/2)$. For either a flip or a correct bit the conditional
+factor is between $1/2$ and $3/2$ times the reference factor, including
+the case of zero error. Averaging over the current sign given the past
+gives bounds $2^{-s}$ and $(3/2)^s$. A single common fair sign for
+all stages already allows dependence. Arbitrary correlations need
+not satisfy these comparisons.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{lu} Y. Lu, \emph{Reducts of the random bipartite graph}, Notre Dame J. Formal Logic 54 (2013), \href{https://doi.org/10.1215/00294527-1731371}{doi:10.1215/00294527-1731371}.
+
+\bibitem{xu} J. Xu, R. Wu, K. Zhu, B. Hajek, R. Srikant and L. Ying, \emph{Jointly clustering rows and columns of binary matrices: algorithms and trade-offs}, \href{https://arxiv.org/abs/1310.0512}{arXiv:1310.0512}.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

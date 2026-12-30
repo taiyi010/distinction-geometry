@@ -1,0 +1,664 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Quantifier budgets and the growth of first-order equivalence classes},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Quantifier budgets}
+\fancyhead[R]{\small\sffamily\color{teal}R06b}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZF}{\mathsf{ZF}}
+\newcommand{\hole}{\square}
+\title{Quantifier budgets and the growth of first-order equivalence classes}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R06b\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Quantifier budgets and the growth\\of first-order equivalence classes\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+For sentences in one binary relation with equality, let $S(n,q)$ count
+logical equivalence classes admitting a representative of length at most
+$n$ with at most $q$ quantifier occurrences. For unary indices or any
+fixed radix, $\log(1+S(n,q))$ has order $\min\{n,2^{q^2}\}$ uniformly
+for large $n,q$. The same bounds hold for the subfamily refutable in ZF
+whose models are all finite. We identify the exponential rate at offsets
+bounded away from the ends of each fixed unit interval above $\sqrt{\log_2 n}$ by restricting the
+number of repetitions in assignments to open quantifier-free formulas.
+If $q-\sqrt{\log_2 n}\to+\infty$ and $q=o(n)$, the unrestricted quantifier-free rate is attained. Unrestricted sentences have strictly larger lower
+exponential rate. The lower bound near the threshold uses two universal
+variables both to recognize an ordered list and to read bits of a
+directed graph.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Revises preprint 06b\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{Two budgets and one equivalence relation}
+
+Use a binary relation $R$ and logical equality on all nonempty
+structures. In prefix notation each of
+$R,=,\neg,\land,\lor,\leftrightarrow,\exists,\forall$ costs one
+symbol. Quantifiers carry no name. Number positions from zero, the
+nearest binder first, followed by the external assignment. For a fixed
+integer $B\ge1$ assign names in order of index, with $B^{j-1}$ names
+of length $j$ for each $j\ge1$. Use $j-1$ digits in lexicographic
+order followed by a terminator. Thus $B=1$ gives unary indices and
+the cost of $x_i$ never exceeds $i+1$. Named binders in displays
+are shorthand for this stack notation. Logarithms are natural unless
+marked otherwise.
+
+Let $S(n,q)$ count sentence classes under logical equivalence having
+a single representative meeting both budgets in the abstract. Write
+$F(n,q)$ for the subclass count obtained by requiring that every model
+be finite and that $\ZF$ refute the sentence when $R$ denotes membership.
+One may remove the inconsistent class at an additive cost of at most
+one. Write $S(n),F(n)$ without a quantifier budget. Even in $F$ we
+identify sentences only by agreement over \emph{all} structures.
+
+For a finite tuple its number of \emph{repetitions} is its length
+minus the number of distinct entries. For $h\in\{0,1,\ldots,\infty\}$ let $Q_h(n)$ count open
+quantifier-free classes at cost at most $n$, testing agreement on
+assignments with at most $h$ repetitions. More precisely, compare
+two formulas on the union of their index sets. Every such tuple
+extends to all further indices by adding fresh vertices if necessary,
+preserving the old atomic facts. Equivalently we may test on infinite
+assignments all of whose finite restrictions meet the bound. Thus
+the comparison is transitive. The value $h=\infty$ means ordinary
+open equivalence. In particular $Q_0$ tests only injective assignments.
+
+For example, $x_0=x_1$ and $\neg(x_0=x_0)$ agree at $h=0$.
+Assigning both positions the same vertex separates them for $h\ge1$.
+
+\newpage
+\begin{theorem}\label{all}
+Fix $B$ and put $L=\log_2 n$. Let $q=q(n)$ be a nonnegative integer.
+\begin{enumerate}
+\item Uniformly for sufficiently large integers $n,q$,
+\begin{equation}\label{theta}
+ \log(1+F(n,q))\asymp_B \log(1+S(n,q))
+                  \asymp_B \min\{n,2^{q^2}\}.
+\end{equation}
+\item The limits $\gamma_h=\lim_n Q_h(n)^{1/n}$ exist, with
+$1<\gamma_0\le\gamma_1\le\cdots$ and $\gamma_h\to\gamma_\infty=\gamma$.
+For fixed finite $h\ge0$ we have
+\begin{align}
+ (q-h)^2-L\to+\infty
+ &\quad\Longrightarrow\quad
+ \liminf_n F(n,q)^{1/n}\ge\gamma_h,\label{lowerh}\\
+ (q-h-1)^2+2(h+1)\log_2(q+1)-L\to-\infty
+ &\quad\Longrightarrow\quad
+ \limsup_n S(n,q)^{1/n}\le\gamma_h.\label{upperh}
+\end{align}
+\item If $q-\sqrt L\to+\infty$ and $q=o(n)$, then
+$F(n,q)^{1/n}$ and $S(n,q)^{1/n}$ both tend to $\gamma$.
+\item $\liminf_n F(n)^{1/n}>\gamma$. There are $\delta,c>0$ such that
+\[
+ S(\lfloor(1+\delta)n\rfloor,\lfloor\delta n\rfloor)/F(n)
+       \le e^{-cn}
+\]
+for all sufficiently large $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{offset}
+For arbitrary nonnegative integer budgets the growth of $S(n,q)$ is
+subexponential, in the sense $\log(1+S(n,q))=o(n)$, if and only if
+$L-q^2\to+\infty$. The same holds for $F$. Along any sequence with
+\[
+ h+\epsilon\le q-\sqrt L\le h+1-\epsilon
+\]
+for a fixed integer $h\ge0$ and $0<\epsilon<1/2$, both $n$th roots
+converge to $\gamma_h$.
+\end{corollary}
+\begin{proof}
+In \eqref{theta} the upper bound extends to bounded $q$ by
+monotonicity. If $L-q^2$ stays bounded above on a subsequence,
+then $q$ diverges there and the lower bound applies. For the second
+claim the two squared differences in \eqref{lowerh} and
+\eqref{upperh} have opposite signs and magnitudes at least of order
+$\sqrt L$, which dominates the logarithmic correction.
+\end{proof}
+
+For example, when $n=2^{t^2}$, increasing $q$ from $t-1$ to $t$
+raises the order of the logarithm from $n2^{1-2t}$ to $n$.
+When $n=2^{t^2+t}$ and $q=t+h+1$, the rate is $\gamma_h$.
+We do not establish strict increases among the $\gamma_h$ or exact
+rates throughout the remaining boundary ranges.
+
+The last clause of Theorem~\ref{all} allows a fixed relative increase
+in length. Except for an exponentially small fraction of the full
+ball, every representative within this allowance needs linearly many
+quantifiers. The same conclusion holds within the classes decided by
+any fixed extension of $\ZF$, since they include those counted by
+$F(n)$. Their proportion in the full ball remains undetermined.
+
+\paragraph{Comparison.}
+Fagin et al.\ \cite{fagin} study quantifier number via multi-structural
+games and Carmosino et al.\ \cite{carmosino} study it on ordered binary
+strings. Kim et al.\ \cite{kim} treat quantifier depth for defining
+individual random graphs. Bendkowski \cite{bend} counts syntactic
+expressions of set theory. Here we count properties on all structures
+under simultaneous length and quantifier bounds. Expanding a
+biconditional can duplicate quantifiers, so our upper bound works
+directly on the original syntax tree.
+
+\section{Diagrams and the quantifier skeleton}\label{sec:cut}
+
+The number of atomic diagrams on $j$ positions is
+\[
+ D_j=\sum_{b=0}^j S_2(j,j-b)\,2^{(j-b)^2},
+\]
+where the Stirling number $S_2(j,j-b)$ counts equality partitions with $b$
+repetitions. Each is obtainable by $b$ pair identifications, giving
+at most $j^{2b}$ choices. For fixed $a\ge0$ the sum over $b\ge a$ is
+\begin{equation}\label{tail}
+ O_a\big((j+1)^{2a}2^{(j-a)^2}\big).
+\end{equation}
+Indeed $(j-a)^2-(j-b)^2\ge (j-a)(b-a)$ for $a\le b\le j$,
+so for large $j$ a geometric sum with ratio $j^2 2^{-(j-a)}$
+suffices. In particular $D_j=O(2^{j^2})$.
+
+Retain each quantifier and each binary gate whose two branches both
+contain quantifiers. For $p>0$ quantifiers there are fewer than $p$
+retained gates. The remaining chains with their side trees are
+quantifier-free contexts with one Boolean input. Also record the
+ordinary quantifier-free body of each terminal quantifier. For each
+context record both sections obtained by setting the input to false
+and to true. At depth $j$, measured in enclosing quantifiers, at most
+$2D_j$ bits per piece suffice. These tables determine truth pointwise
+even if the input varies with the assignment. The ordered skeleton
+and gate labels take $O(p+1)$ bits.
+
+At depth $q$ there can be only one piece, a terminal body with every
+quantifier above it. The other $O(q+1)$ pieces use at most $q-1$
+positions. Thus $\log(1+S(n,q))=O(2^{q^2})$, and the finite symbol
+alphabet gives the other upper bound in \eqref{theta}. More generally,
+if we store only entries on tuples with at least $a$ repetitions,
+the total bits for these entries are
+\begin{equation}\label{exception}
+ O_a\big((q+1)^{2a}2^{(q-a)^2}\big).
+\end{equation}
+For $q$ large, the extra factor $O(q+1)$ for shallower pieces is
+absorbed by the ratio $2^{(q-1-a)^2-(q-a)^2}$. Bounded $q$ can be
+covered by the constant.
+
+\section{The open growth rates}\label{sec:open}
+
+Merge a word of $l$ formulas by pairing neighbors in rounds, carrying
+any last unpaired item forward. In round $j$ use the gate
+\[
+                    U\leftrightarrow(b_j\land V).
+\]
+As a function of the control bits the output recovers every original
+truth value. At the final gate the settings zero and one give
+$\neg U$ and $U\leftrightarrow V$, recovering both child functions
+of earlier bits. Continue recursively, skipping byes. There are at
+most $l/2^j+1$ gates in round $j$, and $r=\lceil\log_2 l\rceil$
+rounds.
+
+\begin{lemma}\label{open}
+The limits in Theorem~\ref{all}(2) exist and have the stated order
+and convergence. Put $g(m)=\sqrt{m+1}$ in unary and
+$g(m)=\log(m+2)$ otherwise. For any $h$, both the ordinary and
+the one-hole quantifier-free counts under the repetition restriction
+are bounded at cost $m$ by
+$\exp(m\log\gamma_h+O_B(g(m)))$.
+\end{lemma}
+\begin{proof}
+Fix one shortest representative of each class in $Q_h(m)$ for
+$m\ge4$. We first reserve cheap names unused by a large subalphabet.
+For unary indices each representative uses at most $\sqrt{2m}$
+different names. The number of possible support sets is at most
+\[
+ e^{tm}\prod_{j\ge1}(1+e^{-tj})\le\exp(tm+1/t)
+\]
+for $t>0$. Keep a largest group by support, taking $t=1/\sqrt m$,
+and compress that common support in order to an initial segment.
+This preserves distinctness and never increases cost. Put
+$k=\lceil\sqrt{2m}\rceil$ and reserve every position starting at $k$.
+
+For $B\ge2$ let $H$ be minimal with $B^{H-1}\ge2m$. Choose one
+name uniformly from each length $H,\ldots,H+m-1$. The probability
+that a representative hits any chosen name is at most $1/2$ by the
+union bound over its at most $m$ names. Keep a choice missing at least
+half the representatives, and keep those representatives. Let $k$
+count all positions of length at most $H+m-1$. Reserve the chosen
+names followed by every position starting at $k$.
+
+In both cases all letters use the first $k$ positions. The alphabet
+$\mathcal A$ and the reserved names $y_1,y_2,\ldots$ satisfy
+\begin{equation}\label{reservation}
+ \log|\mathcal A|\ge\log Q_h(m)-O_B(g(m)),\qquad
+ |y_j|\le O_B(g(m))+j .
+\end{equation}
+The same cost bound holds if the first two names of the consecutive
+tail starting at $k$ are skipped. This detail will allow two universal
+binders without shifting any letter.
+
+Merge words with $b_j=R(y_j,y_j)$. If two words differ, choose a
+permitted assignment separating a differing letter pair. Extend to
+all other letter positions and controls with fresh distinct vertices,
+prescribing the loops independently. The repetition bound is preserved,
+so the words are inequivalent. Summing the round costs bounds length by
+$l(m+C_Bg(m))+O_{B,m}((1+\log l)^2)$ for a constant $C_B$.
+Taking $l$ just below $n/(m+C_Bg(m))$ with room for this error gives
+\begin{equation}\label{dictionary}
+ \liminf_n n^{-1}\log Q_h(n)\ge
+ \frac{\log Q_h(m)-O_B(g(m))}{m+C_Bg(m)} .
+\end{equation}
+A limsup subsequence in $m$ proves existence, since the alphabet of
+symbols is finite. Two fixed letters $x_0=x_0$ and $\neg(x_0=x_0)$
+with fresh controls give $\gamma_0>1$. Rearranging
+\eqref{dictionary} gives the ordinary count bound. The rates are
+nondecreasing in $h$. For $h\ge2m$ we have $Q_h(m)=Q_\infty(m)$
+by considering the union of two supports. The constants in
+\eqref{dictionary} are uniform in $h$, so $\gamma_h\to\gamma$.
+
+A context uses a zero-cost input once and is identified by its two
+sections. Fill the input with $R(x_i,x_i)$ for a fresh name of cost
+$O_B(g(m))$. In unary the first unused index works, and otherwise
+one of the first $m+1$ names is free. Recording $i$ takes
+$O(\log(m+2))$ bits. The open class and $i$ recover both sections
+by assigning that position a new vertex with its loop set as needed.
+This gives the context bound.
+\end{proof}
+
+Apply Lemma~\ref{open} to the $O(p+1)$ pieces of Section~\ref{sec:cut}
+with $p\le q\le n$ quantifiers. Their costs sum to at most $n$,
+so length allocations number at most
+$\binom{n+C(p+1)}{C(p+1)}$ for a fixed integer $C$. Use
+Cauchy--Schwarz for the sum of square roots or concavity for the sum
+of logarithms. Including the skeleton and summing over $p$ gives
+\begin{align}
+ \log(1+S(n,q))&\le n\log\gamma+O_B(E(n,q)),\label{upper}\\
+ E(n,q)&=
+ \begin{cases}
+ \sqrt{n(q+1)}& B=1,\\
+ (q+1)\log(2+n/(q+1))&B\ge2.
+ \end{cases}\notag
+\end{align}
+In unary, $\log(2+x)=O(\sqrt x)$ for $x\ge1/2$ absorbs the
+allocation cost. With finite $h$, record the restricted classes
+instead and add \eqref{exception} with $a=h+1$ to cover the missing
+entries. The resulting bound is
+\[
+ n\log\gamma_h+O_B(E(n,q))
+       +O_h\big((q+1)^{2(h+1)}2^{(q-h-1)^2}\big).
+\]
+This proves \eqref{upperh}. These codes use the original stack
+positions. Agreement on the permitted tuples suffices to recover each
+piece there, since unused positions can be extended by fresh values
+for the comparison. No change of binders is made in the sentence.
+
+\section{A finite graph with an ordered list}\label{sec:labels}
+
+The challenge in the lower bound is to use essentially every ordered
+pair of positions as a bit. We first show how to recognize a long
+ordered list without spending any of its internal edges. Two universal
+variables suffice, and they too will carry bits.
+
+Fix a finite set of $M$ labels. Assign each a different binary
+string of length $t$ which is \emph{not} of the form $1^i0^{t-i}$.
+Choose $t$ large enough that $2^t-t-1\ge M$. Take $v\ge t$ large
+enough that $2^v\ge v+M+1$. For distinct vertices $s_1,\ldots,s_v$,
+call a vertex outside this list \emph{ordinary} if its outgoing row
+on the list is a string of ones followed by zeros, allowing either
+part to be empty. An outside vertex has a given label if its outgoing
+row on the first $t$ entries is the assigned string. The two types
+are disjoint.
+
+Use a quantifier-free test $P(\mathbf s,u,w)$ whose universal closure
+in $u,w$ imposes the following conditions.
+\begin{enumerate}
+\item The list is distinct. Each outside vertex is ordinary or has a
+label. Each label occurs at most once.
+\item Every outgoing edge of an ordinary vertex ends in the list.
+Two ordinary vertices with the same outgoing and incoming rows on
+the list are equal.
+\end{enumerate}
+For example, the edge condition says that if $u$ is ordinary and
+$R(u,w)$ holds, then $w$ equals some $s_i$. The row condition for
+ordinary vertices uses the adjacent implications
+$R(u,s_{i+1})\Rightarrow R(u,s_i)$. Equality of two rows is a
+conjunction of biconditionals. All abbreviations expand with
+polynomial cost in $v$ for fixed labels. Any model has size at most
+\begin{equation}\label{size}
+                        v+M+(v+1)2^v.
+\end{equation}
+
+\begin{lemma}\label{list}
+Prescribe any subset of the labels, one vertex for each, and all edges
+on these vertices and the list, subject only to the required label
+strings. There is a finite extension in which the list passes the
+universal test and is the unique ordered list passing it. Exactly
+the prescribed labels occur.
+\end{lemma}
+\begin{proof}
+For each $1\le i\le v$ add $v+M+1$ ordinary vertices whose entire
+outgoing neighborhood is $\{s_1,\ldots,s_i\}$. Give them different
+incoming rows from the list within each group, possible by the choice
+of $v$. Add no other edges. The intended list passes.
+
+Suppose a competing list also passes. Then at most $v$ members of any group lie in that
+list, and at most $M$ others can have labels. At least one is ordinary
+relative to the competing list. For $i=v$ all its outgoing neighbors
+must lie in that list, so the underlying sets of the two lists agree.
+For every smaller $i$ the same reasoning forces the first $i$ entries
+as a set, since an ordinary row is a prefix. All entries are therefore
+fixed in order.
+\end{proof}
+
+For example, three labels may use $001,010,011$. With $v=3$ there
+are seven ordinary vertices for each of the three nonempty prefixes.
+Even if a competing triple contains three of the seven and gives
+labels to three more, the last one still witnesses that prefix.
+
+\section{Using the full quantifier budget}\label{sec:lower}
+
+Fix a finite repetition bound $h$, a letter budget $m$, and the
+alphabet from \eqref{reservation}. Among the first $k$ positions
+let $a$ be the number reserved, so $a=0$ in unary and $a=m$
+otherwise. Call the remaining $k-a$ positions data positions,
+including any unused ones. We will realize every diagram on the data
+positions with at most $h$ repetitions. The $a$ reserved positions
+are always distinct from each other and from the data.
+
+\begin{lemma}\label{word}
+There is a constant $D$ depending only on $B,m,h$ with the following
+property for every sufficiently large $q$. Put $v=q-k-2$. If
+$r=\lceil\log_2 l\rceil\le(q-h)^2-D$, all $|\mathcal A|^l$ words
+have pairwise inequivalent sentence encodings counted by $F$, each
+using $q$ quantifiers and length at most
+\begin{equation}\label{cost}
+ l(m+C_Bg(m))+O_{B,m,h}\big((v+1)^4(1+l2^{-v^2})\big),
+\end{equation}
+where $C_B$ is independent of $m,h$ and may be enlarged from \eqref{dictionary}.
+\end{lemma}
+\begin{proof}
+Let $\pi$ range over partitions of the $k$ positions in which the
+reserved positions are singletons and the data have at most $h$
+repetitions. Take two labels $+$ and $-$, and a separate label
+$(\pi,A)$ for every block $A$ of each such partition. These form
+a fixed finite set for Section~\ref{sec:labels}. Write $T_c(z)$
+for the test that $z$ is outside the list and has label $c$. Put
+\[
+ H_\pi(\mathbf x)=
+ \bigwedge_{A\in\pi}\ \bigwedge_{i\in A} T_{(\pi,A)}(x_i),
+ \qquad H=\bigvee_\pi H_\pi.
+\]
+The dependence on the list is implicit. Use the sentence
+\begin{equation}\label{sentence}
+\begin{split}
+ \exists s_v\cdots\exists s_1\ \forall w\,\forall u\
+ \exists x_{k-1}\cdots\exists x_0\ \big[
+ P(\mathbf s,u,w)\ \land {}\\[-2pt]
+ \big(\neg(T_+(u)\land T_-(w))\ \lor\ (H\land W)\big)\big],
+\end{split}
+\end{equation}
+where $W$ is the merged word. The stack in $W$ starts with the
+$k$ positions in their original order, then $u,w,s_1,\ldots,s_v$.
+The test $P$ is independent of the inner witnesses. Hence
+\eqref{size} holds in every model. In particular $\ZF$ refutes
+the sentence since it proves the existence of more than any fixed
+finite number of distinct sets.
+
+For a prescribed data diagram extend its partition by the reserved
+singletons to get $\pi$. In Lemma~\ref{list} use just the labels
+$+,-$ and $(\pi,A)$ for $A\in\pi$. The ordered list is forced,
+and exactly one pair $(u,w)$ triggers $H\land W$. For this pair
+exactly one tuple satisfies $H$, since no labels from a different
+partition occur. On all other pairs the inner existential witnesses
+are arbitrary. The sentence therefore evaluates precisely the word
+on this diagram and the chosen bits. In other models the triggering
+pair could be absent, which has no bearing on separation or finiteness.
+
+\paragraph{Available bits.}
+There are at least $d=\max\{k-a-h,0\}$ distinct data values.
+For each $\pi$ take representatives of the first $d$ data blocks in
+order of least position. Together with the $a$ reserved positions,
+$u,w$ and the $v$ list entries these give $p=v+a+d+2\ge q-h$
+distinct vertices on the triggering tuple. Among their $p^2$ ordered
+pairs, omit the $d^2$ data-to-data pairs and the $(a+d+2)t$ edges
+from labelled vertices to the first $t$ list entries. By
+Lemma~\ref{list} every remaining bit, including any remaining loop,
+is freely assignable independently of the data diagram. Thus
+$D=k^2+(k+2)t$ suffices. Any other data edges required by the
+diagram can also be set, since their endpoints are both data values.
+
+\paragraph{Cost of reading bits.}
+Use first all available pairs among the $a$ reserved positions and
+the $v$ list entries. Order these names as in \eqref{reservation},
+skipping the two universal positions. Order pairs by increasing
+maximum rank of an endpoint, breaking ties arbitrarily. All diagonal
+pairs survive, so at the $j$th pair the maximum rank is at most $j$.
+Its atom costs $O_B(g(m)+j)$ independently of the dictionary size.
+There are $(a+v)^2-at\ge v^2$ such pairs. These early controls are
+the same atoms for every partition.
+
+For each remaining round use the next available pair in a fixed
+ordering of the remaining slots, taking the chosen data representatives
+for that partition. Its bit is a disjunction over $\pi$ of $H_\pi$
+conjoined with the corresponding atom. Each outside-list test compares a vertex to all $v$
+list names. Allowing unary costs gives $O_{B,m,h}((v+1)^2)$
+per occurrence of this disjunction. There are at most $O_{B,m,h}((v+1)^2)$ rounds.
+Summing $l/2^j+1$ for the late rounds gives
+$O_{B,m,h}(l2^{-v^2}+(v+1)^2)$ occurrences. The early rounds cost
+$O_B(lg(m))+O_{B,m,h}((v+1)^4)$ beyond the letters, by the weighted
+sum of $g(m)+j$. Outside $W$, the tests in \eqref{sentence} have at most
+$O_{B,m,h}((v+1)^2)$ atomic occurrences of cost $O_{B,m,h}(v+1)$.
+This proves \eqref{cost}.
+
+Finally two differing words admit a permitted assignment separating
+one pair of letters. Extend it to the data positions with fresh
+values. The merge argument gives a control vector separating the two
+lists of truth values. The graph just built realizes that vector and
+diagram, so the sentences are inequivalent.
+\end{proof}
+
+\paragraph{Consequences.}
+To prove \eqref{lowerh}, replace $q$ by
+$\min\{q,\lceil\sqrt L\rceil+h+1\}$, preserving the hypothesis.
+Then $v\to\infty$ and $v=O(\sqrt L)$ for fixed $m,h$. For any
+$0<\eta<1$ take $l=\lfloor(1-\eta)n/(m+C_Bg(m))\rfloor$.
+Eventually the bit condition of Lemma~\ref{word} holds and the error
+in \eqref{cost} is $o(n)$. Thus
+\[
+ \liminf_n n^{-1}\log F(n,q)\ge
+ \frac{(1-\eta)(\log Q_h(m)-O_B(g(m)))}{m+C_Bg(m)}.
+\]
+Let $m$ grow and then $\eta$ decrease to zero. This proves
+\eqref{lowerh}. Taking all fixed $h$ and using \eqref{upper} for
+$q=o(n)$ proves Theorem~\ref{all}(3).
+
+For the uniform lower bound in \eqref{theta} fix $h=0$ and one
+alphabet with at least two letters, possible by \eqref{reservation}
+and $\gamma_0>1$. Write $q'=\min\{q,\lceil\sqrt L\rceil\}$ and
+$X=\min\{n,2^{q^2}\}=\min\{n,2^{(q')^2}\}$. Set
+$l=\lfloor c_0 X\rfloor$, with $0<c_0\le 2^{-D}$ small enough that
+$c_0(m+C_Bg(m))\le1/2$. Then $r\le(q')^2-D$, and
+$X\ge 2^{(q'-1)^2}$ for large $q'$. With $v=q'-k-2$ the error in
+\eqref{cost} is $o(X)$ uniformly as $q'\to\infty$. The resulting
+$2^l$ or more sentences establish the lower bound.
+
+\section{A divergent series at the quantifier-free rate}\label{sec:series}
+
+Let $W(z)$ sum $z^{\lambda(C)}$ over one-hole quantifier-free
+context classes at minimum cost $\lambda(C)$, with $h=\infty$. Put $R_0=1/\gamma$.
+Lemma~\ref{open} gives convergence for $0<z<R_0$. We claim
+\[
+                              W(R_0)=\infty .
+\]
+First $\gamma\ge B$ by the open letters $R(x_i,x_0)$.
+If $B\ge2$ and $\gamma=B$, the contexts
+$R(x_i,x_0)\land\hole$ alone give divergence. Otherwise
+$R_0<1/B$. Fix $k$. Let $Q^{[k]}(z),W^{[k]}(z)$ be the minimum cost sums
+for ordinary open expressions and contexts restricted to the first
+$k$ positions. These are polynomials by finiteness of atomic diagrams.
+Restricting the names can only increase minimum costs, so
+$W^{[k]}(z)\le W(z)$ for $0<z<1$. Write $A_k(z)$ for the sum of
+syntactic weights $z^{|\alpha|}$ for atoms $\alpha$ with some
+index at least $k$, counting both equality and relation. Since
+the name sum is $z/(1-Bz)$, $A_k$ is continuous on $(0,1/B)$
+and tends to zero at $R_0$ as $k\to\infty$.
+
+For each shortest ordinary expression retain those large-index atoms
+and the binary gates connecting them. With $p\ge1$ retained leaves
+there are $p-1$ branches and $2p-1$ context positions, including
+the site above the root. Every context uses only the first $k$
+positions except for its input. The resulting data determine the
+original truth value pointwise. Hence the minimum cost series for
+ordinary classes at $0<z<1/B$ is bounded above by
+\[
+ Q^{[k]}(z)+\sum_{p\ge1}(12z)^{p-1}A_k(z)^p W^{[k]}(z)^{2p-1}.
+\]
+Here the plane full binary tree shapes number at most $4^{p-1}$
+and there are three binary gates. If $W(R_0)<\infty$, for some
+$k$ the ratio $12R_0 A_k(R_0)W^{[k]}(R_0)^2$ would be below one. It would remain
+so just to its right, forcing convergence
+of the ordinary series at some $R_0<z<1$. Its partial sum through
+cost $n$ is at least $z^nQ_\infty(n)$, which diverges. This proves
+the claim.
+
+\section{Turning divergence into a strict gap}
+
+We now allow unrestricted quantification. The construction in
+Section~\ref{sec:lower} spends an amount per gate depending on the dictionary.
+For the critical series we need that cost bounded independently of it.
+
+Call vertices twins if they have identical incoming and outgoing
+neighborhoods, loops included. Let $G_j$ assert that some twin class
+has exactly $j+2$ vertices. It has length $g_j=O((j+2)^3)$.
+Existentially list the vertices, check distinctness and twinhood,
+and universally require that the class has no others. Twinhood itself
+uses a universal comparison of rows and columns. All indices have
+cost at most linear in the list length.
+
+Take a finite alphabet of shortest contexts from Section~\ref{sec:series}.
+For a word of $l$ letters fill every hole by $G_0$ and merge using
+$b_j=G_j$ in round $j$. Its open length is at most
+\[
+ \sum_{i=1}^l(\lambda(C_i)+c)+O((1+\log l)^4),
+ \qquad c=\left\lceil g_0+\sum_{j\ge1}2^{-j}(2+g_j)\right\rceil .
+\]
+The integer $c$ is independent of the alphabet. The following
+outer test and closure cost only a polynomial in $1+r$, with
+coefficients depending on the fixed alphabet.
+
+Suppose the old positions are among the first $k$, taking $k\ge1$.
+For each nonempty subset $A$ of them choose a different integer
+$a_A$ in $[1,2^k-1]$, and put $m_A=r+2+a_A$.
+Require a loop and a domain of size at most
+\[
+ M=k(r+2+2^k)+k+1+\sum_{j=0}^r(j+2).
+\]
+The latter is expressible by an existential list with repetitions
+and one covering universal quantifier. Disjoin over all partitions
+of the old positions. Require this equality partition on the tuple.
+For each of its blocks $A$ require that its common vertex belong to
+a twin class of size $m_A$, that there be only one such class,
+and that the sizes for all nonblocks be absent. Each uniqueness
+test quantifies two representatives and checks that if both have the
+given class size they are twins. Conjoin this outer condition and
+close the $k$ original positions by $\exists x_{k-1}\cdots\exists x_0$.
+
+To realize any atomic diagram on the old positions, start with one
+vertex $p$ per equality block, with prescribed edges. For each $p$
+add a private vertex $t_p$ and only the edge $p\to t_p$ involving
+that private vertex. This separates rows of block vertices, columns
+of private vertices, and private from block vertices. Add an isolated
+looped vertex, and for each required true $G_j$ a separate complete
+reflexive component of size $j+2$. Components have no edges between
+them. Replace each block vertex by $m_A$ copies, pulling all edges
+back along the resulting surjection. Distinct twin classes stay
+distinct, since any distinguishing row or column entry still has a
+preimage. The desired large twin classes are now unique, the
+small ones give exactly the prescribed bits, and the bound $M$
+holds. All qualifying tuples realize the specified diagram and at
+least one qualifies. Thus the two sections and all the merge
+bits can be read independently, separating words of equal length.
+The loop ensures refutability in $\ZF$, and the bound ensures
+finiteness in every model.
+
+By divergence a finite alphabet has total weight greater than
+one at $\gamma$ even after the fixed surcharge $c$. By continuity
+choose $b>\gamma$ with
+$\sum_C b^{-(\lambda(C)+c)}>1$. Draw letters independently with
+probabilities proportional to these weights. Stop at the first time
+the total charged cost exceeds $N-m$, where $m$ is the maximum
+charged cost. The stopped cost is at most $N$, and each stopped
+word has probability at most $b^{-(N-m)}$. Since all charged costs
+are positive integers, there are at most $N$ possible word lengths.
+Some fixed letter count therefore supplies at least $b^{N-m}/N$
+distinct words. Take
+$N=\lfloor(1-\eta)n\rfloor$ for fixed $0<\eta<1$. For large $n$
+the additional polylogarithmic cost fits within the budget. Letting
+$\eta$ decrease to zero proves $\liminf_n F(n)^{1/n}\ge b$.
+For $N'=\lfloor(1+\delta)n\rfloor$ and $q'=\lfloor\delta n\rfloor$,
+\eqref{upper} gives
+\[
+ \limsup_n n^{-1}\log(1+S(N',q'))\le (1+\delta)\log\gamma+
+ \begin{cases}
+ O(\sqrt\delta)& B=1,\\
+ O_B(\delta\log(2+1/\delta))& B\ge2 .
+ \end{cases}
+\]
+Choose $\delta$ small enough that this is strictly below $\log b$.
+This proves clause 4.
+
+\paragraph{Finite checks.}
+The companion program \texttt{check\_growth.py} tests injectivity of the
+merge truth tables for all binary words of lengths one through eleven.
+For one to three old positions and three control bits it constructs
+every atomic diagram with every control pattern, then recomputes the
+twin classes from the adjacency matrix. These checks concern the merge
+and twin constructions only. The ordered-list lemma and asymptotic
+bounds above have independent proofs.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bend} M.~Bendkowski, A note on the asymptotic expressiveness
+of ZF and ZFC, \href{https://arxiv.org/abs/2010.10155}{arXiv:2010.10155}.
+
+\bibitem{carmosino} M.~Carmosino, R.~Fagin, N.~Immerman, P.~Kolaitis,
+J.~Lenchner and R.~Sengupta, On the number of quantifiers needed to define
+Boolean functions, \href{https://arxiv.org/abs/2407.00688}{arXiv:2407.00688}.
+
+\bibitem{fagin} R.~Fagin, J.~Lenchner, K.~W.~Regan and N.~Vyas,
+Multi-structural games and number of quantifiers,
+\href{https://arxiv.org/abs/2104.14709}{arXiv:2104.14709}.
+
+\bibitem{kim} J.~H.~Kim, O.~Pikhurko, J.~Spencer and O.~Verbitsky,
+How complex are random graphs in first order logic?,
+\href{https://arxiv.org/abs/math/0401247}{arXiv:math/0401247}.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}

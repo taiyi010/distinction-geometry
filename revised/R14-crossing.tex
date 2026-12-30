@@ -1,0 +1,416 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[hmargin=1in,top=1.04in,bottom=1.02in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor,fancyhdr}
+\definecolor{navy}{HTML}{183650}
+\definecolor{teal}{HTML}{096664}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,bookmarksnumbered]{hyperref}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\hypersetup{pdftitle={Reconstructing modal algebras from crossing graphs with few variables},pdfauthor={},pdfcreator={}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{navy}QRFT\enspace/\enspace Modal reconstruction}
+\fancyhead[R]{\small\sffamily\color{teal}R14}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\labelitemi}{$\bullet$}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Th}{\operatorname{Th}}
+\newcommand{\PA}{\mathrm{PA}}
+\newcommand{\ZF}{\mathrm{ZF}}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\bx}{\mathord{\Box}}
+\newcommand{\C}{\mathcal C}
+\title{Reconstructing modal algebras from crossing graphs with few variables}
+\author{Research initiated by RAY}
+\date{December 2026}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\bfseries\color{teal}QRFT\quad R14\hfill REVISED PREPRINT\quad / \quad DECEMBER 2026}\par
+\vspace{4pt}{\color{teal}\hrule height .7pt}
+\vspace{14pt}
+{\raggedright\color{navy}\LARGE\bfseries Reconstructing modal algebras\\from crossing graphs with few variables\par}
+\vspace{9pt}
+{\noindent\small\sffamily Research initiated by RAY\\[2pt]
+Mathematical development and manuscript preparation by OpenAI's ChatGPT\par}
+\vspace{12pt}
+\noindent{\small\sffamily\bfseries\color{teal}Abstract}\par\nobreak
+\begingroup\small\noindent
+On the proper nonzero elements of a Boolean algebra, record whether two elements are disjoint and at least one meets the modal image of the other. Retain only the graph in which two columns of this table are adjacent if all four bit pairs occur. Under a separation axiom, three first-order variables without equality recover the order and the modal operation on the given vertices. Two variables fail even with finite threshold counting. We give bounds for two ternary observations and prove that the graphs of $r$-fold meet and join require exactly $r+2$ variables for every $r\ge2$ in all three languages. The upper bounds use replayable deductive certificates. For ordinary provability algebras, under the stated soundness and reflection hypotheses, Shavrukov's theorems yield elementarily inequivalent crossing graphs for PA and ZF and a mutual interpretation of each graph theory with true arithmetic.\par
+\endgroup
+\vspace{8pt}
+\noindent{\footnotesize\sffamily\color{navy}Revises preprint 14\par}
+\vspace{6pt}{\color{teal}\hrule height .3pt}
+\section{The observation and the results}
+
+A column in a yes-or-no table partitions its rows into two classes. Knowing which pairs of partitions cross usually discards a great deal of information. For example, reversing every answer in a single column preserves every crossing. We ask when an algebraic rule for generating the table lets us recover even the \emph{direction} of the original modal relation. The rule uses the modal map at the outset. The result concerns information that survives these losses. We make no claim that order alone determines a modal map.
+
+Let $\B$ be a nontrivial Boolean algebra. Write $+$ for join, juxtaposition for meet, $\bar a$ for complement and $a\setminus b=a\bar b$. Let $d$ satisfy
+\[
+ d(0)=0,\qquad d(a+b)=d(a)+d(b),\qquad a>0\ \Longrightarrow\ d(a)>0 .
+\]
+Write $\bx a=\overline{d(\bar a)}$. Call $u$ closed if $u\le\bx u$, equivalently $u\,d(\bar u)=0$. Impose the following separation axiom on every pair $a,b>0$, including $a=b$. There must be closed $u,v$ with
+\begin{equation}\label{race}
+ uv=0,\quad u\le\overline{d(a)},\quad v\le\overline{d(b)},\quad
+ u+v=\overline{d(a)}+\overline{d(b)},\quad au>0,\quad bv>0.
+\end{equation}
+We call nontriviality, the three laws for $d$ and \eqref{race} the five assumptions. No size or completeness condition is imposed. Let $P=\B\setminus\{0,1\}$. For $x,p\in P$ set
+\[
+ D(x,p)=[x d(p)>0],\quad
+ S(x,p)=[xp=0]\land(D(x,p)\lor D(p,x)),\quad
+ C_p=\{x\in P:S(x,p)\}.
+\]
+The row and column indices belong to the same set. The graph $G$ has vertex set $P$ and the single adjacency predicate
+\begin{equation}\label{graph}
+ p\sim q\quad\longleftrightarrow\quad \{(S(x,p),S(x,q)):x\in P\}=\{0,1\}^2 .
+\end{equation}
+Truth values are read as bits. The four witnesses range independently over $P$. No extra distinctness conditions are imposed. This is a simple undirected graph. The observer sees neither the entries of $S$ nor the witnesses. In particular $p\sim q$ is a statement about \emph{two columns}, whereas $S(p,q)$ is a single entry. Two alternative inputs, each on the same vertex set, are the following relations on distinct triples, false on repetitions.
+\begin{itemize}
+\item $W(p,q,r)$ holds when, for each choice of one of the three, some graph vertex is nonadjacent to it and adjacent to both others. The witnessing vertex can coincide with the chosen one.
+\item $\C(p,q,r)$ holds if after some permutation $C_p\cap C_r\subseteq C_q\subseteq C_p\cup C_r$. The middle position is forgotten.
+\end{itemize}
+
+\begin{theorem}[Binary predicates]\label{main}
+On every structure above, each of the following binary predicates on the original vertices is uniformly parameter-free definable from $G$ with three variable names and without equality.
+\[
+ p\le q,\quad p=\bar q,\quad pq=0,\quad pq>0,\quad
+ S(p,q),\quad D(p,q),\quad d(p)=q,\quad \bx p=q .
+\]
+The same upper bound holds from $W$ alone. From $\C$ alone four variable names with equality suffice. On every individual structure, each displayed predicate requires at least three names in each of the three languages, even with equality and finite threshold counting.
+\end{theorem}
+
+\begin{theorem}[Graphs of Boolean operations]\label{arity}
+For each $r\ge2$, the relations on $P^{r+1}$ given by
+\[
+ z=\bigwedge_{i=1}^r x_i\qquad\text{and}\qquad z=\bigvee_{i=1}^r x_i
+\]
+each require exactly $r+2$ variable names from any one of $G,W,\C$. The upper bounds for $G,W$ dispense with equality. The lower bounds hold on each individual structure even when all three observations are supplied together, with equality and finite threshold counting.
+\end{theorem}
+
+We count all distinct variable names, including free ones. A quantifier may bind a name used elsewhere. Counting means quantifiers $\exists^{\ge m}$ for an arbitrary fixed finite $m$ at each occurrence. The variable budgets concern the observation formulas. Their proofs can use more variables. For $\C$ we leave open whether three names suffice for all eight binary predicates. For $r=2$ the test $pq>0$ is binary, while identifying the actual value of $pq$ is ternary. If that value is zero, no proper vertex satisfies the latter relation.
+
+Section~\ref{geom} proves the binary lower bounds and gives a direct recovery of direction from $S$ and order. Section~\ref{proof} describes the computer-assisted part of the proof, including the precise locations of the formulas. Section~\ref{higher} proves Theorem~\ref{arity}. The transfer to arithmetic in Section~\ref{arithmetic} requires additional hypotheses and results outside the certificates.
+
+\paragraph{Related questions.}
+The four-pattern condition is the usual incompatibility of two splits, as in the work on Buneman graphs by Dress et al.~\cite{dress}. Crossing graphs are classical in partial cube theory~\cite{km}. Genevois~\cite{genevois} treats an inverse problem for finite median graphs. Gruszczy\'nski and Mench\'on~\cite{gm} study a modal operator on complete Boolean contact algebras with a strengthened contact axiom. Here the Boolean order is initially absent, $S$ is irreflexive, and even $S$ is hidden. Our claim is limited to the stated generating rule. We make no assertion of unique recovery for arbitrary systems of splits.
+
+\section{Geometry and the binary lower bounds}\label{geom}
+Monotonicity of $d$ follows from additivity. Using $a=b>0$ in \eqref{race} gives disjoint positive $au,av\le a\setminus d(a)$. Thus $\B$ is atomless and $a\setminus d(a)>0$ for every positive $a$. A join of two closed elements is closed by monotonicity. Thus $\overline{d(a)}$ is closed and $dd(a)\le d(a)$. In particular, with $H=d(1)$ and $k=\bar H$, both $H,k$ belong to $P$. For $p\in P$, both $d(p)$ and $\bx p$ belong to $P$ as well.
+
+In fact $d(a)=d(a\setminus d(a))$. Put $m=a\setminus d(a)$ and $z=d(a)\setminus d(m)$. Since $a\le m+z+d(m)$ and $dd(m)\le d(m)$, one gets $z\le d(z)$, so $z=0$. In particular $d(k)=H$. On the interval $0<t\le k$ the directed relation $D(t,p)$ is always false. The certificates use this asymmetry to locate a distinguished part of the order.
+
+\begin{lemma}\label{point}
+For $a,b>0$ there is $0<c\le a$ with $d(c)\le d(a)d(b)$. All $d(a)$ with $a>0$ belong to one ultrafilter. Every vertex has infinitely many neighbors and infinitely many distinct nonneighbors.
+\end{lemma}
+\begin{proof}
+For $a,b>0$ choose $u,v$ in \eqref{race} and put $c=au>0$. Its image misses $u$ by monotonicity and misses $v$ since $c\le\bar v$ and $v$ is closed. Hence $d(c)\le d(a)d(b)$. Iteration and positivity give the finite intersection property. Use the Boolean prime ideal theorem to extend the resulting filter to an ultrafilter $F$.
+
+If $q\in P\cap F$, then $q d(x)>0$ for all $x>0$, so
+\begin{equation}\label{principal}
+ C_q=\{x:0<x\le\bar q\}.
+\end{equation}
+ For any $p\in P$ there is $0<c_p\le\bar p$ whose nonzero parts all belong to $C_p$. Take $\bar p d(p)$ if positive. Otherwise $d(p)\le p$ forces $p\in F$ and $c_p=\bar p$ works.
+Choose $t$ splitting both $p$ and $c_p$, with $t\notin F$. Split each atom of their finite subalgebra and take one piece from each, avoiding the ultrafilter on its chosen atom. There are infinitely many choices by atomlessness. For $q=\bar t$ the witnesses
+\[
+ c_pt,\quad c_p\bar t,\quad pt,\quad p\bar t
+\]
+give $11,10,01,00$ respectively. Conversely $\bar a$ for $0<a<p$ cannot be adjacent to $p$ since the two positive sides have empty intersection.
+\end{proof}
+
+In two variables every parameter-free formula on $G$ is constant on each of the three ordered pair types given by equality, adjacency and distinct nonadjacency. This follows inductively since the numbers of replacements for either coordinate in these classes are one, infinity and infinity, independently of the retained vertex. Thus finite threshold counting does not help. For $W$ and $\C$, all two-name observation atoms are false by repetition, so only equality and inequality remain.
+
+The order fails symmetry since $P$ contains strict comparable pairs. $D(H,k)$ holds and $D(k,H)$ fails. Also $d(k)=H$ while $d(H)\ne k$. Since $0<d(H)<H$, one has $k<\bx k<1$ and $\bx\bx k\ge\bx k$, excluding symmetry for the box graph as well.
+
+For the remaining symmetric predicates compare $(k,H)$ with $(H,q)$ for $H<q<1$. The first pair is complementary and satisfies $S$. The second intersects and fails $S$. Both are distinct nonedges, the first by disjoint positive sides, the second by nesting of positive sides since $H,q\in F$. This proves the lower bounds in Theorem~\ref{main}.
+
+\subsection{Recovering a direction by hand}\label{direction}
+The last step of the inverse can be seen directly. Suppose $S$ and order have been recovered. With all quantifiers over $P$, put
+\[
+ L(x,y)\ \longleftrightarrow\
+ S(x,y)\ \land\ \forall z\le y\ \exists t\le z\ \neg S(x,t).
+\]
+Then
+\begin{equation}\label{orientation}
+ D(p,q)\ \longleftrightarrow\ \exists x\le p\ \exists y\le q\ L(x,y).
+\end{equation}
+Indeed if $L(x,y)$ and $y d(x)>0$, every positive part of $z=y d(x)$ contacts $x$, a contradiction. Thus $x d(y)>0$, giving one implication by monotonicity.
+
+Conversely suppose $a=p d(q)>0$. Take $x=a\setminus d(a)$ and $y=q\setminus d(q)$. These are positive and disjoint. By the identity $d(y)=d(q)$ proved above, $x\le d(y)$, while $y d(x)=0$ since $d(x)\le dd(q)\le d(q)$. For any $0<z\le y$, Lemma~\ref{point} gives $0<t\le z$ with $d(t)\le d(a)$. Now $x d(t)=t d(x)=0$. This proves $L(x,y)$.
+
+Finally,
+\[
+ d(p)=q\quad\longleftrightarrow\quad
+ \forall x\in P\ \bigl(D(x,p)\leftrightarrow xq>0\bigr).
+\]
+A nonzero difference of unequal candidates would distinguish them. These formulas use only three names after rebinding. For example, in $L$ the inner existential can reuse $y$ once $z$ has been chosen. In \eqref{orientation} the binder for $y$ can reuse $p$ inside the scope following $x\le p$.
+
+\section{Finite proof of the inverse}\label{proof}
+The upper bounds in Theorem~\ref{main} use finite deductions in \texttt{algebra\_certificates.zip}. The archive and the checker run by \texttt{check\_algebra.py} form part of the proof. We describe the calculus, the statements checked and how to extract the formulas. No search over finite models is involved.
+
+\subsection{A sound finite calculus}
+Each deduction file is an array of a version tag, closed assumptions, ordered predicate definitions and ordered named deductions. The language has Boolean terms, a unary symbol $d$ and optionally a second unary function $e$. The test \texttt{n} means nonzero. Formula equality in this format means equivalence. Term equality abbreviates vanishing symmetric difference. Definitions use only previously introduced symbols. They are universally closed equivalences, so any model of the premises expands uniquely. Bound references use offsets from the nearest binder, starting at zero. Free proof parameters have separate names.
+
+There are seven rules. Implication introduction discharges one local assumption. Universal introduction uses a fresh parameter, universal elimination a term. Existential introduction supplies a witness term and existential elimination opens a subordinate proof with a fresh witness absent from its conclusion. Substitution uses proved term equality in a one-place formula context. The last rule checks local Boolean consequence. For this rule, conjoin the cited formulas with the negation of the proposed output and test the resulting formula as follows.
+\begin{enumerate}
+\item Treat quantified formulas and predicate calls as opaque propositional letters. Keep nonzero tests on terms. Regard each distinct parameter or whole application of $d$ or $e$ in the Boolean part of these terms as a separate Boolean generator.
+\item For each propositional branch, form all bit cells on the generators. Discard the cells belonging to any term required to vanish. Require that a cell remain and that for each required nonzero term at least one remaining cell belong to it. Different positive tests may use different cells.
+\item Accept the inference only if no branch succeeds.
+\end{enumerate}
+Indeed every countermodel gives a branch and a nonempty family of realized cells in its finitely generated Boolean subalgebra. Ignoring dependencies of the opaque letters and generators can add spurious counterexamples but cannot remove a real one. This proves soundness of the last rule. By induction on subordinate proofs, then on closed theorems, successful replay proves all checked statements. Citations are limited to earlier local lines in scope and previously closed names.
+
+One implementation uses a decision diagram and bit sets of cells, naming binders internally by subtree height (strictly decreasing along a branch). The other uses signed formula decomposition, exhaustive bit assignments and direct binder offsets. Both compare the output of each deduction with the declared theorem. The separate interface checks below are essential. A correct deduction of an unrelated statement would not give a decoder.
+
+\subsection{From the graph}
+Here is a guide to the construction recorded in \texttt{graph.json}. Positive sides $C_p$ can be compared by inclusion. The $00$ cell is automatic. If $pq>0$ take a nonzero part of the intersection, and otherwise join small nonzero proper pieces of $p$ and $q$. Thus a missing edge means positive-side inclusion in one direction or disjointness. Do not confuse $C_p$ with the graph neighborhood $N(p)$. The latter is visible, whereas the former must be recovered.
+
+For a sample of the actual decoder, the first four program bodies in \texttt{formulas.json} are equivalent to
+\[
+\begin{aligned}
+ M(p,q)&\ \longleftrightarrow\ p\ne q\land
+   \forall x\,(x\sim p\ \to\ x\sim q),\\
+ L_0(p)&\ \longleftrightarrow\ \exists q\,M(p,q),\\
+ L_1(p)&\ \longleftrightarrow\ L_0(p)\land
+       \exists q\,(L_0(q)\land p\ne q\land p\nsim q),\\
+ \texttt{TermD}(p,q)&\ \longleftrightarrow\ M(q,p)\land L_1(q).
+\end{aligned}
+\]
+The first test compares $N(p),N(q)$. The last one picks out precisely $0<p\le k$ and $q=d(p)$, as proved in the certificate under \texttt{graph\_TermD}. Its first projection thus recovers an entire interval. The later programs \texttt{End} and \texttt{High} single out $k$ and $H$. The root \texttt{Full} recognizes vertices whose columns consist of every positive part of their complement, as in \eqref{principal}. For every $p\in P$, either $p$ or $\bar p$ is full, since one belongs to $F$. Consequently every element can be represented by an endpoint, a full vertex or the complement of a full vertex. The program uses four cases for these representations and tests the two components under $k,H$ to identify the element named by each input vertex. The central work of the deduction is to justify this identification. Once order and $S$ have been recovered, Section~\ref{direction} explains the step back to $D$.
+
+The following is the finite deduction step of the proof, with sizes included to make the computation reproducible.
+\begin{enumerate}
+\item Compare the five expanded premises with \eqref{race} and the four preceding assumptions. Check \texttt{CrossingGraph} against the conjunction of the four existential bit-pair conditions with witnesses in $P$. Replay 511 definitions and 723 theorems, comprising 79,848 steps. Compare the final universally quantified implications on $P$ against the specified targets. The proof checks 30 named roots, including the ones below. The table gives zero-based node indices and quantifier ranks of the equality-free formulas, with the $W$ columns obtained by the substitutions in the next subsection. The rank is zero at atoms, the maximum of child ranks at connectives and one plus the body rank at binders.
+\[
+\begin{array}{llrrrr}
+\toprule
+\text{Root} & \text{Meaning on }P & G\text{ node}& \text{Rank} & W\text{ node} & \text{Rank} \\
+\midrule
+\texttt{TermD} &p\le k,\ d(p)=q&30&3&501&13\\
+\texttt{End} &p=k&83&6&542&16\\
+\texttt{High} &p=H&89&7&548&17\\
+\texttt{Sub} &C_p\subseteq C_q&1193&29&1646&39\\
+\midrule
+\texttt{Order}&p\le q&9890&46&10340&56\\
+\texttt{Complement}&p=\bar q&9973&46&10423&56\\
+\texttt{Disjoint}&pq=0&9921&46&10371&56\\
+\texttt{Meet}&pq>0&9922&46&10372&56\\
+\texttt{S}&S(p,q)&9985&46&10435&56\\
+\texttt{D}&D(p,q)&11604&50&12054&60\\
+\texttt{Diamond}&d(p)=q&11885&51&12335&61\\
+\texttt{Box}&\bx p=q&12009&53&12459&63\\
+\bottomrule
+\end{array}
+\]
+\item For the 415 program definitions compare the guarded algebraic bodies to the lexical source in \texttt{formulas.json}. Removing guards is permitted exactly for quantification over $P$. The remaining primitives are equality, the supplied graph, truth constants, connectives and quantifiers. Ancillary calls use only earlier program definitions. Inspect every instantiated call from the roots against the ordinary syntax array. Maintain a map from lexical variables to slots $0,1,2$, invalidating any previous assignment to a rebound slot. At each atom check the ordered arguments, rejecting a reference to an invalidated variable. This proves by structural induction that the supplied three-name formulas have the proved meanings.
+\item A separate proved conclusion, \texttt{row\_equality}, gives
+\[
+ p=q\quad\longleftrightarrow\quad
+ \forall x\,(x\sim p\leftrightarrow x\sim q).
+\] The second syntax array replaces each equality by this test, with the quantified slot distinct from both arguments. Check this replacement recursively. The two arrays have 14,050 and 14,066 nodes respectively.
+\end{enumerate}
+For direct use, number the arrays from zero. In \texttt{formulas.json}, fields 4 and 5 are the equality-free node list and named root list. For instance, the graph order formula starts at node 9890 in field 4. An edge node has tag \texttt{\#} and two slots. Negation and binary connectives point to earlier nodes. Quantifier nodes consist of \texttt{A} or \texttt{E}, a slot and a body index. Evaluate by ordinary first-order semantics. Binary roots use slots 0 and 1 in that order. These finite arrays specify the formulas without an exponential printout of repeated subexpressions.
+
+\subsection{From the ternary observations}
+For $W$, the file \texttt{ir\_proof.json} checks the same five premises and reuses the first 12 definitions and 117 theorems of the graph proof, replayed from the beginning. It has 35 definitions, 244 theorems and 7,280 steps including this prefix. First check the observed ternary relation against the three witness requirements and distinctness. The two relevant conclusions are \texttt{ir\_final}, equivalence of the program \texttt{Cross} with the original graph on $P$, and \texttt{ir\_equal}, equivalence of \texttt{Twin} with equality. More explicitly, set $R(x,y)\leftrightarrow\forall z\,\neg W(x,y,z)$. The twin test is $\forall z\,(R(x,z)\leftrightarrow R(y,z))$, with local rebinding inside $R$.
+
+Check the lexical programs as before. In \texttt{ir\_formulas.json} verify the replacement of each graph atom of the ordinary graph formulas by the appropriate crossing program for its slots, including coincident slots. Then replace each equality by the indicated twin formula. All nine ordered assignments of its two arguments are checked for each substitution scheme. The resulting arrays have 14,492 and 14,516 nodes. For the pure $W$ decoder use the root indices in field 5 translated by the index map in field 8, with nodes in field 6. Structural induction on replacements proves the second upper bound.
+
+For $\C$, let $e$ be zero on the ultrafilter $F$ in Lemma~\ref{point} and one outside it. The nine premises in \texttt{raw.json} say that the algebra is atomless, $d$ preserves zero and joins and is monotone, and $e(x)\ne0$ defines a downward and join closed proper ideal containing exactly one of $x,\bar x$ and no $d(a)$ for $a>0$. These have just been established. Here the formula parameter is $a=\bar p$. The answers to a test $x$ are
+\[
+ x\le a\quad\text{and}\quad (x d(\bar a)>0\ \lor\ \bar a d(x)>0).
+\]
+On $P$ these are exactly $S(x,p)$. The tests $0,1$ add two constant false coordinates, so do not affect betweenness. Compare the definitions of \texttt{Answer}, \texttt{Middle}, \texttt{Col} and \texttt{Raw} with these conditions. The last relation is false on repetitions and if any argument is an endpoint.
+
+The replay has 28 definitions, 96 theorems and 3,791 steps. Its final theorem gives, on $p,q\in P$,
+\begin{align*}
+ \texttt{CapOrder}(\bar q,\bar p)&\ \longleftrightarrow\ p\le q,\\
+ \texttt{Compl}(\bar p,\bar q)&\ \longleftrightarrow\ p=\bar q,\\
+ \texttt{Recovered}(\bar p,\bar q)&\ \longleftrightarrow\ S(p,q).
+\end{align*}
+The program segment starting at \texttt{Below} uses only \texttt{Raw}, previous calls within the segment, equality, endpoint tests and zero. The syntactic check verifies this and that arity plus internal quantifier depth of each body is at most four. Replace a full-domain quantifier by the two endpoint cases and the proper-domain case, evaluating endpoint tests and equalities with endpoints directly. A raw atom with an endpoint is false. In the remaining proper-domain case the records themselves stand for the complemented labels, so no complement operation is needed to run the program. Inline each call with fresh slots relative to its actual arguments, reusing slots not passed to the call. The four-slot bound is preserved. We now have $S$, so the defining four-pattern test gives $G$ using three outer names and four inside the tests for $S$. For example, within $S(x,p)$ the name for $q$ may be rebound because the other column is tested in a separate conjunct. Substitution at the graph atoms proves the last upper bound in Theorem~\ref{main}.
+
+\subsection{Reproduction and scope of verification}
+From the repository root run \texttt{python3 -I -B check\_algebra.py} with Python 3.10 or later and assertions enabled. Keep the five \texttt{algebra\_*.py} modules and \texttt{algebra\_certificates.zip} beside the driver. The archive contains only JSON arrays. The driver replays each deduction with both \texttt{algebra\_logic.py} and \texttt{algebra\_kernel.py}. Identifiers in the archive serve as labels and do not import outside lemmas.
+
+The two implementations check the deduction rules separately. They share the input data, and the correspondence with this paper's premises, observations and targets is checked by further code. In particular \texttt{algebra\_graph.py} compares the graph specifications and program bodies, \texttt{algebra\_syntax.py} checks the graph syntax, and \texttt{algebra\_triples.py} checks the $W$ translation. The $\C$ specification is in \texttt{algebra\_logic.py} and the four-slot syntax test in the driver. The driver also checks rejection of 479 graph mutations and 66 ternary mutations. These are regression tests. They cannot establish soundness of the software.
+
+The computational argument requires correct implementation of the calculus, correspondence checks and syntax tests, as well as correct execution by the runtime. There is no independent formal verification of that code. The reductions to the premises for $\C$, elimination of its endpoint cases, variable lower bounds, interpretation arguments and arithmetization are mathematical arguments in this paper. The replay proves none of those steps.
+
+\section{The cost of naming an operation value}\label{higher}
+
+\begin{proof}[Proof of Theorem~\ref{arity}]
+For meet, use the order definition from Theorem~\ref{main} in
+\[
+ \forall t\ \left(t\le z\ \longleftrightarrow\
+                 \bigwedge_{i=1}^r t\le x_i\right).
+\]
+The positive proper lower bounds determine the meet, including the case of no such bounds. Reverse order for join. Each inserted binary test can bind any name other than its two arguments locally, so $r+2\ge4$ names suffice.
+
+For the lower bound, consider a formula with only the $r+1$ names $x_1,\ldots,x_r,z$. Cut its syntax tree at the first quantifier along every branch. What remains is a Boolean combination of atoms and subformulas each beginning with a quantifier. Each of the latter depends on at most $r$ coordinates, since the bound name has ceased to be free. The same holds for counting quantifiers. Let the \emph{color} of a tuple be the list of truth values of all pieces depending syntactically on at most $r$ coordinates. Only finitely many colors occur. The only possible omitted pieces are $W$ or $\C$ atoms with all three names when $r=2$. We handle them below.
+
+\paragraph{A family of valid tuples.}
+Represent elements by unions of cells of a finite partition of $1$ into nonzero elements. On a cell the membership bits of a tuple form a word of length $r+1$, with the output bit last. For meet, use an alphabet consisting of
+\[
+ (1,\ldots,1,1),\qquad
+ (\underbrace{1,\ldots,1}_{i-1},0,\underbrace{1,\ldots,1}_{r-i},0)
+ \quad(1\le i\le r).
+\]
+All letters are valid. The invalid letter $b=(1,\ldots,1,0)$ agrees with one of the valid letters on every specified set of $r$ coordinates. For join, complement every bit in this construction, including those of $b$.
+
+Use $n$ cells for an arbitrary sequence of the valid letters. Reserve additional cells with fixed valid patterns to keep every element in $P$ and to control the ternary atoms. For now one can reserve the all-zero and all-one patterns and one copy of each letter. Atomlessness permits any finite number of cells. The number of colors depends only on the proposed formula. Choose $n$ large enough for the finite Hales--Jewett theorem~\cite{hj}. It gives a nonempty set of positions such that, with all other letters fixed, inserting any one valid letter throughout those positions gives the same color.
+
+Insert $b$ throughout those positions instead. This tuple fails the proposed operation identity. Each piece recorded in the color sees exactly the same arguments as on \emph{some} valid member of the line, since it omits at least one coordinate. Thus it has the common truth value of that piece on the line. This proves the contradiction whenever there are no omitted atoms, in particular for $G$ at every arity and for all three observations when $r\ge3$.
+
+\paragraph{Three-name atoms when $r=2$.}
+Write $x,y,z$ for the three entries, $X=\bar x$, $Y=\bar y$, $Z=\bar z$. We specify the reserved cells so that every omitted atom has a fixed truth value on the valid words and the invalid replacement. Both ternary predicates are symmetric, so one order of the arguments suffices.
+
+For $W$ and for the meet case of $\C$, use the reservations just described and assign the all-one pattern to the unique cell of the partition in $F$ from Lemma~\ref{point}. Thus $x,y,z\in F$, $X,Y$ are incomparable and the three entries are distinct. For meet we have $X+Y\le Z$, and for join $Z\le XY$, even after replacement. By \eqref{principal}, two vertices in $F$ are adjacent exactly when their complements overlap and are incomparable. Indeed these are precisely the three nonzero regions needed for $11,10,01$, and $00$ is automatic.
+
+For $W$, choose $0<U<X\setminus Y$ and $0<V<Y\setminus X$. In the meet case take $0<K<\bar Z$ outside $F$, possible by splitting $\bar Z$. In the join case take $0<K<Z$. Each entry of the table is the \emph{complement} of a witnessing vertex.
+\[
+\begin{array}{c|ccc}
+ \text{vertex missed}&x&y&z\\ \hline
+ \text{meet}&V+K&U+K&U+V\\
+ \text{join}&U+K&V+K&U+V
+\end{array}
+\]
+All entries lie outside $F$, so their complements are in $F$. For example, in the meet row $V+K$ misses $X$ and overlaps both $Y$ and $Z$ incomparably. In the join row $U+K$ lies inside $X$ and overlaps both $Y$ and $Z$ incomparably. Interchanging $X,Y$ checks the second column. In the last column $U+V$ crosses both $X,Y$ and is contained in $Z$ for meet or disjoint from $Z$ for join. Hence $W$ always holds.
+
+For $\C$ and meet, $C_x,C_y$ are incomparable subsets of $C_z$ by \eqref{principal}, and $Z$ itself lies in $C_z\setminus(C_x\cup C_y)$. No middle position works.
+
+For $\C$ and join, use a different partition. Assign $101$ to the whole of $H$, with bits ordered as $x,y,z$. Inside $k$ reserve cells $000$ and $011$ and use the other $n$ cells for the join alphabet. The replacement letter here is $001$. Throughout we have
+\[
+ H\le x<z<1,\qquad 0<y\le k,\qquad y\le z.
+\]
+Thus $x,z\in F$ and $C_z\subseteq C_x$. Also $C_x\cap C_y=\varnothing$, since a test in $C_x$ is below $k$ and neither of two elements below $k$ can meet the image of the other. Hence $z$ is always a middle position. This keeps $\C$ true throughout. It also forces $W$ false. Indeed, if
+a column crosses both $C_y$ and $C_z$, it meets $C_x$ since it meets
+$C_z$. It has an entry outside $C_x$ where it meets $C_y$, and misses
+an entry of $C_x$ where it misses part of $C_z$. The $00$ cell is automatic.
+Thus every vertex adjacent to both $y,z$ is adjacent to $x$.
+
+In the combined language use the all-ultrafilter construction for meet
+and the mixed $H,k$ construction for join. Both ternary atoms on three
+distinct names keep their respective truth values. This completes the
+contradiction.
+\end{proof}
+
+\section{Recovering the full algebra}
+
+Let $O$ denote any one of $G,W,\C$. There is a small distinction between recovering a binary predicate on $P$ and interpreting the algebra with its two missing points.
+
+\begin{proposition}\label{transfer}
+Every isomorphism of observations of the same kind extends uniquely to an isomorphism of the Boolean algebras with $d$. Conversely any such algebra isomorphism restricts to an observation isomorphism. The full algebra and its observation have effective parameter-free first-order interpretations in both directions.
+\end{proposition}
+\begin{proof}
+Theorem~\ref{main} recovers order and the graph of $d$ on $P$. Adjoin a least and a greatest point. Order now determines the lattice operations and the unique Boolean complements. Put $d(0)=0$ and take $d(1)$ to be the greatest value of $d$ on $P$. This value is $H$ by monotonicity and $d(k)=H$. Every isomorphism of the input preserves all the defining formulas, so the extension fixing the roles of the two endpoints works and is forced. The converse follows directly from the definitions.
+
+For an explicit interpretation, use triples of vertices. A triple $(p,p,p)$ represents $p$. All triples $(p,p,q)$ with $p\ne q$ represent one bottom point and all $(p,q,q)$ with $p\ne q$ one top point. Exclude the remaining triples. This gives a definable domain and equivalence relation, with both new classes present by atomlessness. The preceding order and operation definitions translate into first-order formulas on representatives. In the other direction restrict to $P$ and use the defining observation formulas. Both translations are effective by substitution. We impose no variable budget on these interpretations.
+\end{proof}
+
+One consequence is a first-order test for membership in the class generated by the five assumptions. Require at least two vertices, total single-valued interpreted operations on the quotient, a finite axiom basis for Boolean algebras and the five assumptions there. Finally require that generating the observation again on the diagonal representatives gives precisely the input relation. These are finitely many first-order conditions. Necessity follows from Proposition~\ref{transfer}. For sufficiency the interpreted algebra itself is a witness, since its proper part consists exactly of the diagonal classes. This is a logical characterization, with no decision algorithm for infinite inputs asserted.
+
+\section{Ordinary provability algebras}\label{arithmetic}
+
+Fix $T=\PA$ or $\ZF$ with standard primitive-recursive axiom and Hilbert-proof checks. Use arithmetic on $\omega$ for $\ZF$. Write $\bx_T A$ for the assertion that a $T$-proof of the sentence $A$ exists. Throughout this section assume \emph{externally} that $T$ is arithmetically $\Sigma_1$-sound, meaning every arithmetical $\Sigma_1$ sentence it proves is true in $\NN$. This hypothesis is stronger than consistency. We use the usual presentations in which the proof transformations are formalizable in arithmetic. In particular for arithmetical $\Sigma_1$ sentences $U$,
+\begin{equation}\label{sig}
+ T\vdash U\to\bx_T U .
+\end{equation}
+This is formalized $\Sigma_1$ completeness. In the standard proof, the witness and finite verification of a bounded matrix give a proof of that instance, followed by existential introduction. The construction of these proof codes is itself verified in arithmetic.
+
+Let $\mathcal D_T$ be the Lindenbaum algebra of \emph{all} $T$-sentences modulo $T$-provable equivalence, equipped with $\bx[A]=[\bx_T A]$. Put $d(a)=\overline{\bx\bar a}$. This is the algebraic signature of Shavrukov~\cite[pp.~161--162]{sha}, up to the definable duality of the two unary operations.
+
+\begin{proposition}\label{arith}
+The Boolean algebra underlying $\mathcal D_T$, with this $d$, satisfies the five assumptions.
+\end{proposition}
+\begin{proof}
+Consistency gives nontriviality. Formalized proof transformations show that $\bx$ is well defined and preserves $1$ and binary meets. Dually $d$ preserves $0$ and joins. If $[A]>0$, then $T\nvdash\neg A$. Consequently the arithmetical $\Sigma_1$ sentence $\bx_T\neg A$ is false. Soundness excludes a proof of it, giving $d([A])>0$. This last inference explains the external hypothesis.
+
+\paragraph{The two tagged proofs.}
+Let $a_i=[A_i]>0$ for $i=1,2$, allowing $a_1=a_2$. Obtain simultaneous arithmetical $\Sigma_1$ fixed points $U_1,U_2$ as follows. A candidate number codes a tag $j\in\{1,2\}$ and a proof of
+\begin{equation}\label{tag}
+ A_j\longrightarrow\neg U_j .
+\end{equation}
+Use an injective pairing with unique decoding. The assertion $U_i$ says that a least valid candidate exists and has tag $i$.
+
+For precision, write two arithmetic templates with number parameters $s_1,s_2$. For each $j$, compute the code obtained by substituting the numerals for $s_1,s_2$ in the template coded by $s_j$, using a fixed default on invalid codes. Translate the resulting sentence to the language of $T$ by the fixed interpretation of arithmetic. Use these two translated codes for the $U_j$ in the proof test for \eqref{tag}. The $i$th template asserts that some candidate with tag $i$ passes and all smaller candidates fail. This finite check is primitive recursive, so it has a $\Sigma_1$ presentation by a computation history with correctness and totality of the check provable in PA. Substitute the two template codes into both templates and take their translations as $U_1,U_2$. Verification of the fixed code computations in $T$ gives precisely the stated equivalences. For $\ZF$ the $A_i$ may be set-theoretic sentences. Only their syntax enters the arithmetic computation, with the fixed points translated to the chosen arithmetic of $T$.
+
+\paragraph{Internal reasoning.}
+The theory proves that $U_1,U_2$ are incompatible by uniqueness of the least candidate. Each $U_i$ entails $\bx_T U_i$ by \eqref{sig} and also $\bx_T(A_i\to\neg U_i)$ by the candidate test. Combining the two proofs gives $\bx_T\neg A_i$. Conversely a proof of $\neg A_i$ can be transformed by weakening into a tagged proof of \eqref{tag}. The least-number principle then yields some winning tag, possibly the other one. Thus
+\[
+ T\vdash (U_1\lor U_2)\ \leftrightarrow\
+                (\bx_T\neg A_1\lor\bx_T\neg A_2).
+\]
+Taking $u=[U_1]$ and $v=[U_2]$ gives closedness, disjointness, the two upper bounds and the covering identity in \eqref{race}.
+
+\paragraph{External reasoning.}
+If any actual valid candidate existed, the least standard one would have a tag $i$. The theory could verify this specific finite computation and prove $U_i$. Combining it with the actual proof of \eqref{tag} would give $T\vdash\neg A_i$, contrary to $a_i>0$. Thus there is no actual candidate of either tag. In particular $T\nvdash(A_i\to\neg U_i)$, precisely $[A_i\land U_i]>0$. This proves the two remaining requirements without using any internal reflection rule.
+\end{proof}
+
+Write $O_T$ for the observation on $\mathcal D_T$ generated by the definitions in Section~1. For the comparison of the two theories we specify the conventional reflection hypothesis used in~\cite[p.~162]{sha}. The chosen PA proof predicate admits uniform arithmetical $\Sigma_1$ reflection for PA in ZF. In the usual coding, ZF proves that every $\Sigma_1$ sentence proved in PA is true under the partial $\Sigma_1$ truth predicate. For the standard presentation one verifies the PA axioms in the set structure $\omega$ and proves soundness by induction on PA proofs inside ZF. This concerns PA proofs. Arithmetical $\Sigma_1$-soundness of ZF remains an external assumption.
+
+\begin{corollary}[Distinguishing the theories]\label{comparison}
+Under these hypotheses $G_{\PA}\not\cong G_{\ZF}$. In fact the two graphs are not elementarily equivalent. The same conclusions hold separately for $W$ and $\C$.
+\end{corollary}
+\begin{proof}
+By Proposition~\ref{arith} both algebras are in the domain of the inverse. An observation isomorphism would extend by Proposition~\ref{transfer} to a Boolean isomorphism preserving $d$, hence preserving $\bx a=\overline{d(\bar a)}$. This contradicts Shavrukov's nonisomorphism theorem for the diagonalizable algebras of PA and ZF~\cite[Theorem, p.~162]{sha}.
+
+For the stronger conclusion use the distinction between first-order
+theories in \cite[Theorem~105]{ab}. Its hypotheses are
+arithmetical $\Sigma_1$-soundness on both sides, elementary arithmetic
+in the indicated interpretations and uniform $\Sigma_1$ reflection
+for the first theory in the second. These hold here under the
+stated assumptions, using arithmetic on $\omega$ for $\ZF$.
+Translate a distinguishing sentence of the two provability algebras
+by the same parameter-free interpretation of Proposition~\ref{transfer}
+on both sides. This gives a distinguishing sentence in each observation
+language. This step uses the stronger result independently of
+nonisomorphism.
+\end{proof}
+
+\begin{corollary}[First-order theories]\label{TA}
+For each $T$ as above, $\Th(O_T)$ and true first-order arithmetic $\Th(\NN,0,S,+,\times)$ are mutually interpretable. In particular the set of true first-order sentences of $O_T$ is not arithmetical.
+\end{corollary}
+\begin{proof}
+Shavrukov's interpretation theorem~\cite[Theorem~2.9 and Corollary~2.10]{ta}, see also~\cite{jsl}, applies to these recursively presented, arithmetically $\Sigma_1$-sound theories with their specified arithmetic. It interprets true arithmetic in $\Th(\mathcal D_T)$. Compose with the interpretation of the full algebra in $O_T$ from Proposition~\ref{transfer}. Conversely true arithmetic interprets $\mathcal D_T$ on sentence codes, using provable equivalence as the quotient relation, syntactic operations for the Boolean connectives and the code of $\bx_T A$ for the modal operation. Restricting to proper classes and applying the observation definition gives the reverse interpretation. If the set of true observation sentences were arithmetical, its inverse image under the effective translation of arithmetic sentences would be arithmetical too, contrary to the undefinability of arithmetical truth.
+\end{proof}
+
+The last corollary concerns unrestricted first-order theories. It gives no corresponding hardness claim for the three-variable fragment. Neither corollary identifies particular sentence codes from an unlabelled graph.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{dress} A. W. M. Dress, K. T. Huber, J. Koolen and V. Moulton, \emph{Blocks and cut vertices of the Buneman graph}, \href{https://arxiv.org/abs/1101.4927}{arXiv:1101.4927}.
+
+\bibitem{km} S. Klav\v zar and H. M. Mulder, \emph{Partial cubes and crossing graphs}, \href{https://doi.org/10.1137/S0895480101383202}{doi:10.1137/S0895480101383202}.
+
+\bibitem{genevois} A. Genevois, \emph{A median degree from crossing graphs of median graphs}, \href{https://arxiv.org/abs/2608.24725}{arXiv:2608.24725}.
+
+\bibitem{gm} R. Gruszczy\'nski and P. Mench\'on, \emph{From contact relations to modal operators, and back}, Studia Logica 111 (2023), 717--748, \href{https://doi.org/10.1007/s11225-023-10036-7}{doi:10.1007/s11225-023-10036-7}.
+
+\bibitem{hj} A. W. Hales and R. I. Jewett, \emph{Regularity and positional games}, Transactions of the American Mathematical Society 106 (1963), 222--229, \href{https://doi.org/10.2307/1993764}{doi:10.2307/1993764}.
+
+\bibitem{sha} V. Yu. Shavrukov, \emph{A note on the diagonalizable algebras of PA and ZF}, Annals of Pure and Applied Logic 61 (1993), 161--173, \href{https://doi.org/10.1016/0168-0072(93)90202-O}{doi:10.1016/0168-0072(93)90202-O}.
+
+\bibitem{ta} V. Yu. Shavrukov, \emph{Undecidability in diagonalizable algebras}, ILLC report \href{https://eprints.illc.uva.nl/id/eprint/1337/1/ML-1993-13.text.pdf}{ML-1993-13}, University of Amsterdam, 1993. Theorem numbers in Corollary~\ref{TA} follow this version.
+
+\bibitem{ab} S. N. Artemov and L. D. Beklemishev,
+\emph{Provability logic}, Theorems 102 and 105 in the
+\href{https://sartemov.ws.gc.cuny.edu/files/2012/10/Artemov-Beklemishev.-Provability-logic.pdf}{authors' version}, p.~70.
+
+\bibitem{jsl} V. Yu. Shavrukov, \emph{Undecidability in diagonalizable algebras}, Journal of Symbolic Logic 62 (1997), 79--116, \href{https://doi.org/10.2307/2275733}{doi:10.2307/2275733}.
+\end{thebibliography}
+
+\par\bigskip\noindent{\sffamily\bfseries\color{teal}Authorship and status}\par\nobreak
+\small\noindent
+RAY proposed the questions and guided the investigation.
+OpenAI's ChatGPT developed the mathematical arguments, searched the literature,
+prepared the manuscript and conducted the internal checks.
+This independent preprint has not undergone external peer review.
+It is not an official publication of OpenAI.
+\end{document}
